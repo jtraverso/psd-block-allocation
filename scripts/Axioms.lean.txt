@@ -1,0 +1,29 @@
+import PSDBlockAllocationSolution
+
+#print axioms BlockAllocation.heterogeneous_rpow_budget
+#print axioms BlockAllocation.allocated_barycenter
+#print axioms BlockAllocation.allocated_signed_selection
+#print axioms BlockAllocation.categorical_composition
+#print axioms BlockAllocation.exists_supported_signed_selection
+#print axioms BlockAllocation.supported_common_budget_principle
+#print axioms BlockAllocation.exists_gram_cut_split
+#print axioms BlockAllocation.exists_unit_gram_cut_split
+#print axioms BlockAllocation.c4_poisson_iff_capacity
+#print axioms BlockAllocation.c4_budget_seven_eighths_poisson
+#print axioms BlockAllocation.c4_no_law_above_retention
+#print axioms BlockAllocation.c4_gram_seven_eighths_poisson
+#print axioms BlockAllocation.c4_sharp_gram_witness
+#print axioms BlockAllocation.book_one_third_poisson
+#print axioms BlockAllocation.book_power_one_third_poisson
+#print axioms BlockAllocation.gem_objective_le
+#print axioms BlockAllocation.gemQ_gemH_eq_zero
+#print axioms BlockAllocation.gem_positive_root_endpoint
+#print axioms BlockAllocation.house_global_sos
+#print axioms BlockAllocation.house_scalar_maximum_from_sos
+#print axioms BlockAllocation.house_scalar_equality_iff
+#print axioms BlockAllocation.house_coordinate_witness
+#print axioms BlockAllocation.c5_four_edge_numerator
+#print axioms BlockAllocation.c5_four_edge_nonneg
+#print axioms BlockAllocation.c5_full_support_nonneg
+#print axioms BlockAllocation.c5_half_cube_nonneg
+#print axioms BlockAllocation.k2m_three_column_nonneg

@@ -1,0 +1,301 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Block allocation for sparse semidefinite images: rational optimization and Poisson matching laws"
+  description: >-
+    Main formalized results of Paper IV (Preprint 1.0) of the PSD series, stated with Mathlib
+    definitions and the definitions module PSDBlockAllocationSpec. A finite Poisson law
+    (HasPoissonLaw states z) is a finite probability weight on outcomes omega carrying edge
+    sets states(omega), with exact edge marginals z and E prod_{e in M} (1 + a_e) <= exp(sum_e
+    z_e a_e) for every a >= 0. Vertices v choose a piece b with probability alpha_{vb} >= 0,
+    sum_b alpha_{vb} <= 1, independently, or no piece with the remaining probability; edges are
+    given by two distinct endpoints left e, right e. (1) Lemma 2.1, first moment: the expected
+    allocated coordinate is sum_b alpha_{ub} alpha_{vb} q^b_e. (2) Deterministic selection: for
+    every real (signed) weight vector some assignment reaches the target objective. (3) Theorem
+    2.2: local Poisson laws supported on matchings compose into a Poisson law with marginals
+    sum_b alpha_{ub} alpha_{vb} z^b_e whose outcomes are matchings. (4) For an explicitly
+    supplied finite family of supported correlation matrices R^b of a graph G (PSD, unit
+    diagonal, zero on non-edges), some supported correlation matrix T of G has signed squared
+    objective at least the allocated target sum_b alpha_{ub} alpha_{vb} (R^b_e)^2; the common
+    budget principle gives this together with the composed law for local laws with marginals
+    rho_b (R^b_e)^2. (5) Lemma 2.6, scalar and one-cut parts: budgets d_b >= 0 with sum <= 1
+    stay budgets after d_b^(p_b) with p_b >= 1; a Gram vector split across one cut of two
+    mutually orthogonal families. (6) Corollary 4.5: z >= 0 on the four-cycle is
+    Poisson-admissible iff z_0 + z_1 + z_2 + z_3 - 1 <= cap(z_0, z_2) + cap(z_1, z_3), cap(x, y)
+    = min(x, y, 2xy). (7) Theorem 4.6: (7/8) z is admissible for every z in the matching polytope
+    of C_4, also for squared Gram correlations of unit vectors with v_0, v_2 and v_1, v_3
+    orthogonal; t (5/7, 2/7, 5/7, 2/7) is not admissible for 7/8 < t <= 1, realized by unit
+    Gram vectors. (8) Proposition 4.1, lower bound: one third of the squared, and of the powered
+    (real r >= 2), Gram coordinates of a book with orthonormal leaves is admissible. (9)
+    Appendix A, scalar part: the uniform bound 2 - p - q - y^2 + l <= H(l) for l > 0 under the
+    displayed constraints; P(l) = 0, l != -2 implies Q(H(l)) = 0; Corollary A.2: P has exactly
+    one nonnegative root and each such root has 13/20 < l < 2/3, 9/4 < H(l) < 5/2, H(l)
+    irrational. (10) Appendix C.3, scalar part: for 0 <= p, q <= 1 the identity D (V - S) = (Dt -
+    B)^2 + 2q (p - y)^2 + 2p (q - y)^2, S <= V = 20 - 12 sqrt 2 with equality iff (p, q, t) = (y,
+    y, sqrt 2 - 1), V irrational, and the explicit five-vector witness in R^3. (11) Appendix D:
+    the four-edge pentagon numerator identity and inequality (including the boundary x = 0),
+    F_5 >= 0 under adjacent sums <= 1/2 and on [0, 1/2]^5, and the three-column inequality for
+    K_{2,m}.
+  authors:
+    - "Juan Pablo Traverso Gianini"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Juan Pablo Traverso Gianini"
+
+classification:
+  arxiv: ["math.CO", "math.OC", "math.PR"]
+  msc2020: ["05C50", "90C22", "05C70", "60C05", "68V20"]
+
+repository:
+  role: "substantive-development"
+
+sources:
+  - title: "Block allocation for sparse semidefinite images: rational optimization and Poisson matching laws"
+    authors:
+      - "Juan Pablo Traverso Gianini"
+    id: "https://github.com/jtraverso/lovasz-theta/tree/42bb920360ece109f8959f82b72b53eae06855a9/preprints/PSD-QUADRATIC-IV"
+    type: "preprint"
+    location: >-
+      Paper IV, Preprint 1.0 (December 10, 2026): Lemma 2.1, Section 2.1 (deterministic
+      selection), Theorem 2.2, Lemma 2.6 (scalar budget and one-cut parts), Proposition 4.1 (lower
+      bound), Corollary 4.5, Theorem 4.6, Appendix A (scalar part, Corollary A.2), Appendix C.3
+      (scalar part and attaining configuration), Appendix D (polynomial certificates); Section 6
+      and the formal companion
+    relationship: "formalizes"
+    note: >-
+      The author's own preprint, release tag paper-iv-v1.0 (commit
+      42bb920360ece109f8959f82b72b53eae06855a9) of jtraverso/lovasz-theta, directory
+      preprints/PSD-QUADRATIC-IV/ (manuscript, formal companion, validation). The DOI
+      10.5281/zenodo.25058093 is reserved for this preprint and not yet registered (it becomes
+      active on publication of the Zenodo record). Manuscripts CC-BY-4.0, the author's code
+      Apache-2.0. The library of this repository is the Lean snapshot of the release
+      (05_formalization/source/lean), ported to the Lean module system.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+
+status:
+  scope: >-
+    Twenty-seven compared statements; the proofs are in the library PSDBlockAllocation of this
+    repository (19 modules, namespace UnifiedPSD, Mathlib only). Hypotheses and caps: all
+    finite types are arbitrary (possibly empty); edges need two distinct endpoints (left e !=
+    right e); budgets alpha_{vb} >= 0 with sum_b alpha_{vb} <= 1 for every vertex; the
+    selection results allow any real weights; the composition needs every local outcome to be
+    a matching for the endpoint incidence; heterogeneous budgets need p_b >= 1; the C_4
+    retention needs z >= 0 and the four adjacent sums <= 1, its sharpness 7/8 < t <= 1; the
+    Gram statements need unit vectors (and, for the square, v_0 orthogonal to v_2 and v_1 to
+    v_3; for the book, orthonormal leaves and r >= 2); the gem bound needs l > 0, p, q, y >= 0,
+    y^2 <= pq, p, q <= l^2 and (l^2 - p)(l^2 - q) = y^2 (l + 1)^2; the house statements need
+    0 <= p, q <= 1; the pentagon and K_{2,m} inequalities carry their displayed sign and budget
+    hypotheses. The matrix family R^b and the budgets alpha are explicit inputs, as are the
+    local laws: the recursive extraction of the family from an arbitrary graph-supported
+    matrix by PSD block splitting and normalization (Lemma 2.6 beyond one cut) is not
+    formalized, and neither are Proposition 2.7 (locality of universal rationality), Theorem
+    2.8 and Corollary 2.9 (global exact retention region and uniform constant). Edges are
+    abstract (an index type with two endpoint maps), not identified with the edge set of a
+    concrete graph and its blocks. Not formalized: Lemma 2.5, Corollary 2.3, Lemma 3.1,
+    Propositions 3.2, 3.3 and 3.6 (graph level), Theorems 3.4 and 3.5, the upper bound
+    kappa_r(B_m) <= 1/3 of Proposition 4.1, Lemma 4.2, Theorem 4.3 and Corollary 4.4 in general
+    (only the C_4 case, Corollary 4.5), Theorem 4.7 (powered curve), Proposition 4.8 and
+    Corollaries 4.9 to 5.5, Appendix B, the graph-to-scalar reductions of the gem (spectral
+    reduction, Appendix A.1, A.3) and of the house (Lemma C.1, Proposition C.2), and the Gram
+    reductions and complete law criteria for the pentagon and K_{2,m} (they remain in the
+    written proof; only the scalar polynomial certificates are formalized). The scalar equality
+    case for the house concerns the parameters (p, q, t), not uniqueness of Gram realizations.
+    The three Certo-generated identity modules (HouseWeightedSos, C5FourEdge, C5FullSupport)
+    are in the library but not compared.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code (Anthropic)"
+      tool_setup: >-
+        The library is the author's Lean snapshot of the Paper IV release (Lean 4.35.0-rc3,
+        Mathlib c55e6e786f49471c72fbddbec5415808896aec1e), produced under the direction of the
+        author with Claude Code and Certo-generated polynomial identities. For this package the
+        agent ported it to the Lean module system under PSDBlockAllocation.*, wrote the
+        Mathlib-only definitions module PSDBlockAllocationSpec, the Challenge and the thin
+        Solution wrappers, compiled locally and checked #print axioms.
+      cost:
+        wall_time: "several sessions, not tracked precisely"
+        spend_usd: "subscription-based"
+        hardware: "author's Windows workstation"
+      prompting_notes: "Instructions from the author."
+  spend_usd: "not tracked"
+
+fidelity:
+  divergences: >-
+    Probabilities are finite real weights: the independent categorical labels are the product
+    weight over V -> Option B of the completed vertex weights (none receives 1 - sum_b
+    alpha_{vb}), and expectations are finite sums. Poisson admissibility is HasPoissonLaw on an
+    explicit finite outcome type (for the composition, assignments times local outcomes; for
+    C_4, its seven matchings; for books, outcomes with at most one edge); the source's
+    FinitePoissonLaw structure is bridged by an equivalence. Edges of the allocation are an
+    abstract finite type with endpoint maps left, right; a matching is matchingSupport for the
+    incidence v in {left e, right e}; the composed state keeps e from piece b when e is in the
+    local state of b and both endpoints chose b. Blocks are the indices b of the supplied
+    family, which may overlap; the alpha_{vB} = 0 convention for v outside B is not imposed (it
+    is a special case). The selection matrix T is the diagonal masking of the supplied R^b
+    plus the identity on unassigned vertices. The C_4 edges are 0, 1, 2, 3 in cyclic order
+    (edges 01, 12, 23, 30 of the Gram statement); its matching polytope is written by z >= 0
+    and the four adjacent budgets. Books have spine uv and edges BookEdge i = Option (i + i).
+    The gem and house statements are the scalar problems with the displayed functions (gemH,
+    gemP, gemQ; houseSide, houseD, houseB, houseV); identifying them with graph optima is not
+    formalized. The house witness uses the Euclidean dot product on R x R x R. The pentagon
+    slack F_5 is written for the cyclic coordinates (a, b, c, d, e).
+
+related_formalizations:
+  - id: "PALOMAR-2026-12-10-000051"
+    relationship: "builds-on"
+    note: >-
+      Paper II of the series (sparse positive semidefinite cones and matching polytopes): the
+      supported correlation matrices and squared images studied here. No code imported.
+  - id: "github.com/jtraverso/psd-powered-images (Paper III of the series)"
+    relationship: "builds-on"
+    note: >-
+      Paper III (powered images of sparse PSD cones and their block decompositions): the block
+      assignment images that the allocation of Paper IV composes. No code imported.
+  - id: "PALOMAR-2026-12-11-000022"
+    relationship: "builds-on"
+    note: >-
+      Poisson bounds for marked matchings (jtraverso/poisson-matchings): the Poisson product
+      comparison E prod (1 + a_e) <= exp(sum z_e a_e) used as the admissibility notion. No code
+      imported.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (AI agent in Claude Code, acting for the author)"
+  notes: >-
+    The agent compared each statement with Paper IV 1.0, its formal companion and the scope
+    report of the release, and checked degenerate cases: empty vertex, piece or edge types
+    (the composition is the one-point law; the barycenter identity is a sum over one
+    assignment), zero budgets (target zero, the empty assignment), negative weights in the
+    selection, z = 0 on C_4 (admissible), t = 1 in the sharpness statement, books with no
+    leaves (ι empty), r = 2 for books, the zero-budget case p = q = 0 for the house (D = 0, S = 3
+    < V) and the boundary x = 0 of the pentagon numerator. Local builds with lean (no lake
+    build of Mathlib) and #print axioms: no sorry in the Solution or the library, no
+    native_decide, only propext, Classical.choice and Quot.sound. The author wrote the paper
+    and directed the work. No independent human review.
+
+alignment:
+  namespace: "BlockAllocation"
+  statements:
+    - source: "Lemma 2.6 (heterogeneous exponent budgets)"
+      lean: "BlockAllocation.heterogeneous_rpow_budget"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Lemma 2.1 (first moment)"
+      lean: "BlockAllocation.allocated_barycenter"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Section 2.1 (deterministic selection, coordinates)"
+      lean: "BlockAllocation.allocated_signed_selection"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Theorem 2.2 (categorical composition)"
+      lean: "BlockAllocation.categorical_composition"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Section 2.1 (deterministic selection by a supported correlation matrix)"
+      lean: "BlockAllocation.exists_supported_signed_selection"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Section 6, common allocation (matrix and law from the same budgets)"
+      lean: "BlockAllocation.supported_common_budget_principle"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Lemma 2.6 (Gram split at one cut)"
+      lean: "BlockAllocation.exists_gram_cut_split"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Lemma 2.6 (unit Gram split at one cut, diagonal budgets)"
+      lean: "BlockAllocation.exists_unit_gram_cut_split"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Corollary 4.5"
+      lean: "BlockAllocation.c4_poisson_iff_capacity"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Theorem 4.6 (retention 7/8 on the matching polytope)"
+      lean: "BlockAllocation.c4_budget_seven_eighths_poisson"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Theorem 4.6 (no larger uniform factor)"
+      lean: "BlockAllocation.c4_no_law_above_retention"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Theorem 4.6 (retention 7/8 on Q_2(C_4))"
+      lean: "BlockAllocation.c4_gram_seven_eighths_poisson"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Theorem 4.6 (sharp Gram witness)"
+      lean: "BlockAllocation.c4_sharp_gram_witness"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Proposition 4.1 (lower bound 1/3, r = 2)"
+      lean: "BlockAllocation.book_one_third_poisson"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Proposition 4.1 (lower bound 1/3, real r >= 2)"
+      lean: "BlockAllocation.book_power_one_third_poisson"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Appendix A.2 (uniform scalar bound)"
+      lean: "BlockAllocation.gem_objective_le"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Appendix A.4, identity (A.10)"
+      lean: "BlockAllocation.gemQ_gemH_eq_zero"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Corollary A.2"
+      lean: "BlockAllocation.gem_positive_root_endpoint"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Appendix C.3 (sum-of-squares identity)"
+      lean: "BlockAllocation.house_global_sos"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Appendix C.3 (scalar maximum, attainment, irrationality)"
+      lean: "BlockAllocation.house_scalar_maximum_from_sos"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Appendix C.3 (scalar equality case)"
+      lean: "BlockAllocation.house_scalar_equality_iff"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Appendix C.3 (attaining coordinate configuration)"
+      lean: "BlockAllocation.house_coordinate_witness"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Appendix D.2 (four-edge numerator identity)"
+      lean: "BlockAllocation.c5_four_edge_numerator"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Appendix D.2 (four-edge inequality)"
+      lean: "BlockAllocation.c5_four_edge_nonneg"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Appendix D.2 (full-support slack)"
+      lean: "BlockAllocation.c5_full_support_nonneg"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Appendix D.2 (half cube)"
+      lean: "BlockAllocation.c5_half_cube_nonneg"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+    - source: "Appendix D.3 (three-column corner for K_{2,m})"
+      lean: "BlockAllocation.k2m_three_column_nonneg"
+      module: "PSDBlockAllocationChallenge"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib and the Lean community; Certo for the exported polynomial identities.

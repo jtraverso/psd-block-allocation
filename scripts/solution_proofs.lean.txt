@@ -1,0 +1,94 @@
+@@ heterogeneous_rpow_budget
+  exact UnifiedPSD.AllocationPrinciple.heterogeneous_rpow_budget d p hd hbudget hp
+@@ allocated_barycenter
+  exact UnifiedPSD.AllocationPrinciple.allocated_barycenter α q left right hdistinct e
+@@ allocated_signed_selection
+  exact UnifiedPSD.AllocationPrinciple.allocated_signed_selection α q left right hdistinct
+    hα hbudget w
+@@ categorical_composition
+  have hl : ∀ b, Nonempty (UnifiedPSD.PoissonRankTwo.FinitePoissonLaw (states b) (z b)) :=
+    fun b => (hasPoissonLaw_iff _ _).1 (laws b)
+  refine ⟨?_, ?_⟩
+  · simp only [gluedState_eq, hasPoissonLaw_iff]
+    exact ⟨UnifiedPSD.AllocationPrinciple.allocatedPoissonLaw α hα hbudget states left right
+      hdistinct hmatch z (fun b => Classical.choice (hl b))⟩
+  · intro ω
+    simp only [gluedState_eq]
+    exact UnifiedPSD.MatchingGenerating.gluedState_matching states (fun e => {left e, right e})
+      hmatch ω.1 ω.2
+@@ exists_supported_signed_selection
+  exact UnifiedPSD.GraphAllocation.exists_supported_signed_selection G R hR α hα hbudget
+    left right hdistinct w
+@@ supported_common_budget_principle
+  have hl : ∀ b, Nonempty (UnifiedPSD.PoissonRankTwo.FinitePoissonLaw (states b)
+      (fun e => ρ b * (R b (left e) (right e)) ^ 2)) :=
+    fun b => (hasPoissonLaw_iff _ _).1 (laws b)
+  obtain ⟨h1, h2, h3⟩ := UnifiedPSD.GraphAllocation.supported_common_budget_principle G R hR
+    α hα hbudget left right hdistinct states hmatch ρ (fun b => Classical.choice (hl b)) w
+  refine ⟨h1, ?_, ?_⟩
+  · simp only [gluedState_eq, hasPoissonLaw_iff]
+    exact h2
+  · simp only [gluedState_eq]
+    exact h3
+@@ exists_gram_cut_split
+  exact UnifiedPSD.GramSplit.exists_gram_cut_split U W x hcross
+@@ exists_unit_gram_cut_split
+  exact UnifiedPSD.GramSplit.exists_unit_gram_cut_split U W x hcross hx
+@@ c4_poisson_iff_capacity
+  rw [c4State_eq, hasPoissonLaw_iff]
+  exact UnifiedPSD.PoissonRankTwo.c4_poisson_iff_capacity z hz
+@@ c4_budget_seven_eighths_poisson
+  rw [c4State_eq, hasPoissonLaw_iff]
+  exact UnifiedPSD.C4Gram.c4_budget_seven_eighths_poisson z hz h01 h12 h23 h30
+@@ c4_no_law_above_retention
+  rw [c4State_eq, hasPoissonLaw_iff]
+  exact UnifiedPSD.PoissonRankTwo.c4_no_law_above_retention t ht ht1
+@@ c4_gram_seven_eighths_poisson
+  rw [c4State_eq, c4GramSquares_eq, hasPoissonLaw_iff]
+  exact UnifiedPSD.C4Gram.c4_gram_seven_eighths_poisson v hunit h02 h13
+@@ c4_sharp_gram_witness
+  obtain ⟨v, h1, h2, h3, h4, h5⟩ := UnifiedPSD.C4Gram.c4_sharp_gram_witness e f he hf hef
+  refine ⟨v, h1, h2, h3, ?_, ?_⟩
+  · rw [c4GramSquares_eq]
+    exact h4
+  · intro t ht ht1
+    rw [c4State_eq, c4GramSquares_eq, hasPoissonLaw_iff]
+    exact h5 t ht ht1
+@@ book_one_third_poisson
+  rw [singleState_eq, bookSquares_eq, hasPoissonLaw_iff]
+  exact UnifiedPSD.BookPoisson.book_one_third_poisson u v leaves hu hv hleaves
+@@ book_power_one_third_poisson
+  rw [singleState_eq, bookPowers_eq, hasPoissonLaw_iff]
+  exact UnifiedPSD.BookPoisson.book_power_one_third_poisson r hr u v leaves hu hv hleaves
+@@ gem_objective_le
+  exact UnifiedPSD.GemAlgebra.gem_objective_le l p q y hl hp hq hy hpq hlp hlq hdet
+@@ gemQ_gemH_eq_zero
+  exact UnifiedPSD.GemPolynomial.gemQ_gemH_eq_zero l hl hp
+@@ gem_positive_root_endpoint
+  refine ⟨UnifiedPSD.GemPositiveRoot.gemP_existsUnique_nonneg_root,
+    fun l hl hp => ⟨?_, ?_, ?_⟩⟩
+  · exact UnifiedPSD.GemPositiveRoot.gemP_nonneg_root_bracket l hl hp
+  · exact UnifiedPSD.GemPositiveRoot.gemP_nonneg_root_value_bracket l hl hp
+  · exact UnifiedPSD.GemPositiveRoot.gemH_irrational_of_nonneg_root l hl hp
+@@ house_global_sos
+  exact UnifiedPSD.HouseCertificate.house_global_sos t p q hp0 hp1 hq0 hq1
+@@ house_scalar_maximum_from_sos
+  exact UnifiedPSD.HouseCertificate.house_scalar_maximum_from_sos
+@@ house_scalar_equality_iff
+  exact UnifiedPSD.HouseCertificate.house_scalar_equality_iff t p q hp0 hp1 hq0 hq1
+@@ house_coordinate_witness
+  exact ⟨UnifiedPSD.HouseScalar.house_coordinate_unit_norms,
+    UnifiedPSD.HouseScalar.house_coordinate_nonedges,
+    UnifiedPSD.HouseScalar.house_coordinate_objective⟩
+@@ c5_four_edge_numerator
+  exact UnifiedPSD.RetentionCertificates.c5_four_edge_numerator a b c d
+@@ c5_four_edge_nonneg
+  exact UnifiedPSD.RetentionCertificates.c5_four_edge_nonneg a b c d ha hb hc hd hx hu hv
+@@ c5_full_support_nonneg
+  exact UnifiedPSD.RetentionCertificates.c5_full_support_nonneg a b c d e ha hb hc hd he
+    hab hbc hcd hde hea
+@@ c5_half_cube_nonneg
+  exact UnifiedPSD.RetentionCertificates.c5_half_cube_nonneg a b c d e ha hb hc hd he
+    ha1 hb1 hc1 hd1 he1
+@@ k2m_three_column_nonneg
+  exact UnifiedPSD.RetentionCertificates.k2m_three_column_nonneg a b u v hb hv hA hcapA hcapB hu

@@ -1,0 +1,56 @@
+
+/-! ## Bridges to the library `PSDBlockAllocation` (namespace `UnifiedPSD`) -/
+
+namespace BlockAllocation
+
+section Bridges
+
+theorem hasPoissonLaw_iff {E Ω : Type*} [Fintype E] [DecidableEq E] [Fintype Ω]
+    (states : Ω → Finset E) (z : E → ℝ) :
+    HasPoissonLaw states z ↔
+      Nonempty (UnifiedPSD.PoissonRankTwo.FinitePoissonLaw states z) := by
+  constructor
+  · rintro ⟨w, h0, h1, h2, h3⟩
+    exact ⟨⟨w, h0, h1, h2, h3⟩⟩
+  · rintro ⟨L⟩
+    exact ⟨L.weight, L.nonneg, L.normalized, L.marginal, L.poisson⟩
+
+theorem gluedState_eq {V E B S : Type*} [Fintype V] [DecidableEq V] [Fintype E]
+    [DecidableEq E] [Fintype B] [DecidableEq B] [Fintype S]
+    (states : B → S → Finset E) (resources : E → Finset V)
+    (choice : V → Option B) (x : B → S) :
+    gluedState states resources choice x =
+      UnifiedPSD.MatchingGenerating.gluedState states resources choice x := by
+  ext e
+  rw [UnifiedPSD.MatchingGenerating.gluedState_mem_iff]
+  simp [gluedState]
+
+theorem c4State_eq : c4State = UnifiedPSD.PoissonRankTwo.c4State := by
+  funext ω
+  fin_cases ω <;> rfl
+
+theorem c4GramSquares_eq {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    (v : Fin 4 → H) : c4GramSquares v = UnifiedPSD.C4Gram.c4GramSquares v := by
+  funext e
+  fin_cases e <;> rfl
+
+theorem singleState_eq {E : Type*} [Fintype E] [DecidableEq E] :
+    (singleState : Option E → Finset E) = UnifiedPSD.BookPoisson.singleState := by
+  funext ω
+  cases ω <;> rfl
+
+theorem bookSquares_eq {ι H : Type*} [Fintype ι] [DecidableEq ι] [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] (u v : H) (leaves : ι → H) :
+    bookSquares u v leaves = UnifiedPSD.BookPoisson.bookSquares u v leaves := by
+  funext e
+  rcases e with _ | i | i <;> rfl
+
+theorem bookPowers_eq {ι H : Type*} [Fintype ι] [DecidableEq ι] [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] (r : ℝ) (u v : H) (leaves : ι → H) :
+    bookPowers r u v leaves = UnifiedPSD.BookPoisson.bookPowers r u v leaves := by
+  funext e
+  rcases e with _ | i | i <;> rfl
+
+end Bridges
+
+end BlockAllocation
