@@ -19,6 +19,7 @@ decomposition are separate statements, not hidden premises of a graph theorem.
 
 @[expose] public section
 
+
 open scoped BigOperators
 
 namespace UnifiedPSD.AllocationPrinciple

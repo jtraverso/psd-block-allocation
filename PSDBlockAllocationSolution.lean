@@ -6,441 +6,528 @@ Authors: Juan Pablo Traverso Gianini
 module
 
 public import PSDBlockAllocationSpec
-public import PSDBlockAllocation.AllocationPrinciple
-public import PSDBlockAllocation.GraphAllocation
-public import PSDBlockAllocation.UnifiedPSD.GramSplit
 public import PSDBlockAllocation.UnifiedPSD.PoissonRankTwo
-public import PSDBlockAllocation.UnifiedPSD.C4Gram
-public import PSDBlockAllocation.UnifiedPSD.BookPoisson
-public import PSDBlockAllocation.UnifiedPSD.GemAlgebra
-public import PSDBlockAllocation.GemPolynomial
+public import PSDBlockAllocation.GraphPairCapacity
+public import PSDBlockAllocation.GraphRetention
+public import PSDBlockAllocation.GraphPoweredRetention
+public import PSDBlockAllocation.GraphFullThreshold
+public import PSDBlockAllocation.FiniteBlockDecomposition
+public import PSDBlockAllocation.GraphCliqueBlocks
+public import PSDBlockAllocation.GraphChordalRationality
+public import PSDBlockAllocation.BookStructure
+public import PSDBlockAllocation.GeneralPairCapacity
+public import PSDBlockAllocation.C4Curve
+public import PSDBlockAllocation.GraphPoissonAllocation
+public import PSDBlockAllocation.GraphPoissonTopology
+public import PSDBlockAllocation.GraphPoissonThinning
+public import PSDBlockAllocation.GraphBlockExtraction
+public import PSDBlockAllocation.GraphRationalityInduced
+public import PSDBlockAllocation.GraphLocalityTheorems
+public import PSDBlockAllocation.GraphBlockLocality
+public import PSDBlockAllocation.GraphC4Nonconvex
+public import PSDBlockAllocation.DiagonalCouplingMaximum
+public import PSDBlockAllocation.GraphHouse
+public import PSDBlockAllocation.TableOneConsequences
+public import PSDBlockAllocation.GraphBookRetention
+public import PSDBlockAllocation.GraphC4
+public import PSDBlockAllocation.C4PoweredCurve
+public import PSDBlockAllocation.C4ThresholdEnclosure
+public import PSDBlockAllocation.GraphPentagon
+public import PSDBlockAllocation.GraphK2m
+public import PSDBlockAllocation.RankTwoBlockRetention
+public import PSDBlockAllocation.PoissonChernoff
+public import PSDBlockAllocation.GraphThresholdLocality
+public import PSDBlockAllocation.LocalMinimumRetention
+public import PSDBlockAllocation.GraphOddClique
+public import PSDBlockAllocation.GraphSmallCliques
+public import PSDBlockAllocation.GraphCliqueArithmetic
+public import PSDBlockAllocation.GraphSubquadraticObstruction
+public import PSDBlockAllocation.GraphGemRationality
 public import PSDBlockAllocation.GemPositiveRoot
-public import PSDBlockAllocation.HouseScalar
-public import PSDBlockAllocation.HouseCertificate
-public import PSDBlockAllocation.RetentionCertificates
 
 /-!
 # Block allocation for sparse semidefinite images: Solution
 
 Proofs of the statements of `PSDBlockAllocationChallenge`. The definitions come from
 `PSDBlockAllocationSpec` (identical to those of the Challenge); the proofs are thin wrappers over
-the library `PSDBlockAllocation` (namespace `UnifiedPSD`), whose definitions have the same bodies
-(bridged by unfolding, by case splits for the definitions by pattern matching, by the membership
-characterization `gluedState_mem_iff`, and by the equivalence between `HasPoissonLaw` and
-`Nonempty` of the structure `UnifiedPSD.PoissonRankTwo.FinitePoissonLaw`).
+the library `PSDBlockAllocation` (namespace `UnifiedPSD`), the Lean source of the Paper IV
+release 1.0.1 ported to the module system, whose definitions have the same bodies (bridged in
+`BlockAllocation.Bridge`).
 -/
 
 @[expose] public section
 
 noncomputable section
 
-open scoped BigOperators InnerProductSpace
-
-set_option linter.unusedSectionVars false
-
-/-! ## Bridges to the library `PSDBlockAllocation` (namespace `UnifiedPSD`) -/
+open scoped BigOperators ENNReal
 
 namespace BlockAllocation
 
-section Bridges
+/-! ## Bridges between the definitions of `PSDBlockAllocationSpec` and the library
+
+Each definition of the Spec has the same body as the corresponding library definition
+(namespace `UnifiedPSD`); the structures of the library (`FinitePoissonLaw`, `Separation`,
+`BookOn`, `FeasiblePairMasses`) correspond to the Spec propositions field by field. -/
+
+namespace Bridge
+
+open UnifiedPSD
 
 theorem hasPoissonLaw_iff {E Ω : Type*} [Fintype E] [DecidableEq E] [Fintype Ω]
     (states : Ω → Finset E) (z : E → ℝ) :
-    HasPoissonLaw states z ↔
-      Nonempty (UnifiedPSD.PoissonRankTwo.FinitePoissonLaw states z) := by
+    HasPoissonLaw states z ↔ Nonempty (PoissonRankTwo.FinitePoissonLaw states z) := by
   constructor
   · rintro ⟨w, h0, h1, h2, h3⟩
     exact ⟨⟨w, h0, h1, h2, h3⟩⟩
   · rintro ⟨L⟩
     exact ⟨L.weight, L.nonneg, L.normalized, L.marginal, L.poisson⟩
 
-theorem gluedState_eq {V E B S : Type*} [Fintype V] [DecidableEq V] [Fintype E]
-    [DecidableEq E] [Fintype B] [DecidableEq B] [Fintype S]
-    (states : B → S → Finset E) (resources : E → Finset V)
-    (choice : V → Option B) (x : B → S) :
-    gluedState states resources choice x =
-      UnifiedPSD.MatchingGenerating.gluedState states resources choice x := by
-  ext e
-  rw [UnifiedPSD.MatchingGenerating.gluedState_mem_iff]
-  simp [gluedState]
+/-- `HasPoissonLaw` is invariant under a relabelling of the outcomes. -/
+theorem hasPoissonLaw_equiv {E Ω Ω' : Type*} [Fintype E] [DecidableEq E] [Fintype Ω]
+    [Fintype Ω'] (σ : Ω ≃ Ω') (states : Ω' → Finset E) (z : E → ℝ) :
+    HasPoissonLaw (fun ω => states (σ ω)) z ↔ HasPoissonLaw states z := by
+  constructor
+  · rintro ⟨w, h0, h1, h2, h3⟩
+    refine ⟨fun ω' => w (σ.symm ω'), fun _ => h0 _, ?_, ?_, ?_⟩
+    · rw [← h1]
+      exact Fintype.sum_equiv σ.symm _ _ (fun _ => rfl)
+    · intro e
+      rw [← h2 e]
+      exact Fintype.sum_equiv σ.symm _ _ (fun ω' => by simp)
+    · intro a ha
+      refine le_trans (le_of_eq ?_) (h3 a ha)
+      exact Fintype.sum_equiv σ.symm _ _ (fun ω' => by simp)
+  · rintro ⟨w, h0, h1, h2, h3⟩
+    refine ⟨fun ω => w (σ ω), fun _ => h0 _, ?_, ?_, ?_⟩
+    · rw [← h1]
+      exact Fintype.sum_equiv σ _ _ (fun _ => rfl)
+    · intro e
+      rw [← h2 e]
+      exact Fintype.sum_equiv σ _ _ (fun _ => rfl)
+    · intro a ha
+      refine le_trans (le_of_eq ?_) (h3 a ha)
+      exact Fintype.sum_equiv σ _ _ (fun _ => rfl)
 
-theorem c4State_eq : c4State = UnifiedPSD.PoissonRankTwo.c4State := by
-  funext ω
-  fin_cases ω <;> rfl
+variable {V : Type*} [Fintype V] [DecidableEq V]
 
-theorem c4GramSquares_eq {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    (v : Fin 4 → H) : c4GramSquares v = UnifiedPSD.C4Gram.c4GramSquares v := by
-  funext e
-  fin_cases e <;> rfl
+theorem poissonAdmissible_iff (G : SimpleGraph V) [DecidableRel G.Adj] (z : G.edgeSet → ℝ) :
+    PoissonAdmissible G z ↔ GraphPairCapacity.PoissonAdmissible G z := by
+  let σ : MatchingState G ≃ GraphPairCapacity.MatchingState G :=
+    Equiv.subtypeEquivRight (fun _ => Iff.rfl)
+  unfold PoissonAdmissible GraphPairCapacity.PoissonAdmissible
+  rw [← hasPoissonLaw_iff]
+  exact hasPoissonLaw_equiv σ (fun s : GraphPairCapacity.MatchingState G => s.val) z
 
-theorem singleState_eq {E : Type*} [Fintype E] [DecidableEq E] :
-    (singleState : Option E → Finset E) = UnifiedPSD.BookPoisson.singleState := by
-  funext ω
-  cases ω <;> rfl
+theorem matchingNumber_eq (G : SimpleGraph V) [DecidableRel G.Adj] :
+    matchingNumber G = GraphPairCapacity.matchingNumber G := rfl
 
-theorem bookSquares_eq {ι H : Type*} [Fintype ι] [DecidableEq ι] [NormedAddCommGroup H]
-    [InnerProductSpace ℝ H] (u v : H) (leaves : ι → H) :
-    bookSquares u v leaves = UnifiedPSD.BookPoisson.bookSquares u v leaves := by
-  funext e
-  rcases e with _ | i | i <;> rfl
+theorem retentionFactors_eq (G : SimpleGraph V) [DecidableRel G.Adj]
+    (Q : Set (G.edgeSet → ℝ)) :
+    retentionFactors G Q = GraphRetention.retentionFactors G Q := by
+  ext t
+  simp only [retentionFactors, GraphRetention.retentionFactors, Set.mem_ofPred_eq,
+    poissonAdmissible_iff]
 
-theorem bookPowers_eq {ι H : Type*} [Fintype ι] [DecidableEq ι] [NormedAddCommGroup H]
-    [InnerProductSpace ℝ H] (r : ℝ) (u v : H) (leaves : ι → H) :
-    bookPowers r u v leaves = UnifiedPSD.BookPoisson.bookPowers r u v leaves := by
-  funext e
-  rcases e with _ | i | i <;> rfl
+theorem poweredImage_eq (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℝ) :
+    poweredImage G r = GraphPoweredRetention.poweredImage G r := rfl
 
-end Bridges
+theorem kappa_eq (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℝ) :
+    kappa G r = GraphPoweredRetention.kappa G r := by
+  unfold kappa GraphPoweredRetention.kappa GraphRetention.retentionConstant
+  rw [retentionFactors_eq, poweredImage_eq]
 
-end BlockAllocation
+theorem fullRetentionExponents_eq (G : SimpleGraph V) [DecidableRel G.Adj] :
+    fullRetentionExponents G = GraphPoweredRetention.fullRetentionExponents G := by
+  ext r
+  simp only [fullRetentionExponents, GraphPoweredRetention.fullRetentionExponents,
+    Set.mem_ofPred_eq, kappa_eq]
 
-/-! # Statements -/
+theorem fullRetentionThreshold_eq (G : SimpleGraph V) [DecidableRel G.Adj] :
+    fullRetentionThreshold G = GraphFullThreshold.fullRetentionThreshold G := by
+  unfold fullRetentionThreshold GraphFullThreshold.fullRetentionThreshold
+  rw [fullRetentionExponents_eq]
 
-namespace BlockAllocation
+theorem irreducible_iff {W : Type*} [DecidableEq W] (G : SimpleGraph W) (S : Finset W) :
+    Irreducible G S ↔ FiniteBlockDecomposition.Irreducible G S := by
+  unfold Irreducible FiniteBlockDecomposition.Irreducible
+  constructor
+  · rintro h ⟨c⟩
+    exact h ⟨c.left, c.right, c.left_strict, c.right_strict, c.union_eq, c.inter_small,
+      c.no_cross⟩
+  · rintro h ⟨l, r, h1, h2, h3, h4, h5⟩
+    exact h ⟨⟨l, r, h1, h2, h3, h4, h5⟩⟩
 
-/-! ## Allocation (Section 2: Lemma 2.1, deterministic selection, Theorem 2.2, Lemma 2.6) -/
+theorem isBlock_iff {W : Type*} [DecidableEq W] (G : SimpleGraph W) (S B : Finset W) :
+    IsBlock G S B ↔ FiniteBlockDecomposition.IsBlock G S B := by
+  simp only [IsBlock, FiniteBlockDecomposition.IsBlock, irreducible_iff]
 
-/-- Heterogeneous power budgets: nonnegative diagonal masses `d b` with total at most one stay
-a budget after raising each to its own exponent `p b ≥ 1` (in the paper `p b = r_b / 2`). -/
-theorem heterogeneous_rpow_budget {B : Type*} [Fintype B] (d p : B → ℝ)
-    (hd : ∀ b, 0 ≤ d b) (hbudget : ∑ b, d b ≤ 1) (hp : ∀ b, 1 ≤ p b) :
-    (∀ b, 0 ≤ (d b) ^ (p b)) ∧ (∑ b, (d b) ^ (p b)) ≤ 1 := by
-  exact UnifiedPSD.AllocationPrinciple.heterogeneous_rpow_budget d p hd hbudget hp
+theorem blocks_eq {W : Type*} [DecidableEq W] (G : SimpleGraph W) (S : Finset W) :
+    blocks G S = FiniteBlockDecomposition.blocks G S := by
+  ext B
+  have h : B ∈ blocks G S ↔ B ∈ S.powerset ∧ IsBlock G S B :=
+    @Finset.mem_filter _ (IsBlock G S) (fun _ => Classical.propDecidable _) S.powerset B
+  rw [h, FiniteBlockDecomposition.mem_blocks_iff, ← isBlock_iff, Finset.mem_powerset]
+  exact ⟨fun h => h.2, fun h => ⟨h.1, h⟩⟩
 
-/-- Lemma 2.1 (first moment): under independent categorical vertex labels, the expected
-allocated coordinate of an edge with distinct endpoints is `∑_b α_{ub} α_{vb} q^b_e`. -/
-theorem allocated_barycenter {B V E : Type*} [Fintype B] [Fintype V] [DecidableEq B]
-    [DecidableEq V] (α : V → B → ℝ) (q : B → E → ℝ)
-    (left right : E → V) (hdistinct : ∀ e, left e ≠ right e) (e : E) :
-    (∑ choice : V → Option B,
-      independentWeight (fun v => categoricalWeight (α v)) choice *
-        allocatedCoordinate q left right choice e) =
-      targetCoordinate α q left right e := by
-  exact UnifiedPSD.AllocationPrinciple.allocated_barycenter α q left right hdistinct e
+theorem largestBlockOrder_eq (G : SimpleGraph V) [DecidableRel G.Adj] :
+    largestBlockOrder G = GraphCliqueBlocks.largestBlockOrder G := by
+  unfold largestBlockOrder GraphCliqueBlocks.largestBlockOrder
+  rw [blocks_eq]
 
-/-- Deterministic selection: for nonnegative budgets with `∑_b α_{vb} ≤ 1` and every real
-(signed) edge weight `w`, some assignment has allocated objective at least the target. -/
-theorem allocated_signed_selection {B V E : Type*} [Fintype B] [Fintype V] [Fintype E]
-    [DecidableEq B] [DecidableEq V] (α : V → B → ℝ) (q : B → E → ℝ)
-    (left right : E → V) (hdistinct : ∀ e, left e ≠ right e)
-    (hα : ∀ v b, 0 ≤ α v b) (hbudget : ∀ v, ∑ b, α v b ≤ 1) (w : E → ℝ) :
-    ∃ choice : V → Option B,
-      (∑ e, w e * targetCoordinate α q left right e) ≤
-        ∑ e, w e * allocatedCoordinate q left right choice e := by
-  exact UnifiedPSD.AllocationPrinciple.allocated_signed_selection α q left right hdistinct
-    hα hbudget w
+theorem bookBlocks_iff (G : SimpleGraph V) :
+    BookBlocks G ↔ GraphChordalRationality.BookBlocks G := by
+  have hbook (S : Finset V) (a b : V) :
+      BookOn G S a b ↔ ChordalBookStructure.BookOn G S a b :=
+    ⟨fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2⟩, fun h => ⟨h.1, h.2, h.3, h.4⟩⟩
+  simp only [BookBlocks, GraphChordalRationality.BookBlocks, blocks_eq, hbook]
 
-/-- Theorem 2.2 (categorical composition): local Poisson matching laws with marginals `z b`,
-supported on matchings, compose through the categorical vertex labels into a Poisson law with
-exact marginals `∑_b α_{ub} α_{vb} z^b_e`, all of whose outcomes are matchings. -/
-theorem categorical_composition {B V E S : Type*} [Fintype B] [Fintype V] [Fintype E]
-    [Fintype S] [DecidableEq B] [DecidableEq V] [DecidableEq E] (α : V → B → ℝ)
+theorem hasFeasiblePairMasses_iff (G : SimpleGraph V) [DecidableRel G.Adj]
+    (z : G.edgeSet → ℝ) :
+    HasFeasiblePairMasses G z ↔
+      Nonempty (GeneralPairCapacity.FeasiblePairMasses (GraphPairCapacity.EdgeCompatible G) z) := by
+  constructor
+  · rintro ⟨q, h1, h2, h3, h4, h5, h6⟩
+    exact ⟨⟨q, h1, h2, h3, h4, h5, h6⟩⟩
+  · rintro ⟨F⟩
+    exact ⟨F.q, F.symmetric, F.supported, F.nonneg, F.cap, F.incidence, F.total⟩
+
+theorem rayDenom_eq : rayDenom = C4Curve.rayDenom := rfl
+
+end Bridge
+
+open UnifiedPSD Bridge
+
+/-! ## Statements
+
+`G` is a finite simple graph on a finite type `V` (possibly empty). Exponents `r` are real. -/
+
+section Statements
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+/-! ### Section 2: allocation, compactness and block locality -/
+
+/-- Theorem 2.2 on a graph: vertex budgets `α v b ≥ 0` with `∑_b α v b ≤ 1` allocate
+Poisson-admissible local vectors `z b` into the Poisson-admissible vector
+`e ↦ ∑_b α_{left e, b} α_{right e, b} z_b(e)`. -/
+theorem poissonAdmissible_allocate {B : Type*} [Fintype B] [DecidableEq B]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (α : V → B → ℝ)
     (hα : ∀ v b, 0 ≤ α v b) (hbudget : ∀ v, ∑ b, α v b ≤ 1)
-    (states : B → S → Finset E) (left right : E → V)
-    (hdistinct : ∀ e, left e ≠ right e)
-    (hmatch : ∀ b s, matchingSupport (fun v e => v ∈ ({left e, right e} : Finset V))
-      (fun e => e ∈ states b s))
-    (z : B → E → ℝ) (laws : ∀ b, HasPoissonLaw (states b) (z b)) :
-    HasPoissonLaw
-      (fun ω : (V → Option B) × (B → S) =>
-        gluedState states (fun e => {left e, right e}) ω.1 ω.2)
-      (targetCoordinate α z left right) ∧
-    ∀ ω : (V → Option B) × (B → S),
-      matchingSupport (fun v e => v ∈ ({left e, right e} : Finset V))
-        (fun e => e ∈ gluedState states (fun e => {left e, right e}) ω.1 ω.2) := by
-  have hl : ∀ b, Nonempty (UnifiedPSD.PoissonRankTwo.FinitePoissonLaw (states b) (z b)) :=
-    fun b => (hasPoissonLaw_iff _ _).1 (laws b)
-  refine ⟨?_, ?_⟩
-  · simp only [gluedState_eq, hasPoissonLaw_iff]
-    exact ⟨UnifiedPSD.AllocationPrinciple.allocatedPoissonLaw α hα hbudget states left right
-      hdistinct hmatch z (fun b => Classical.choice (hl b))⟩
-  · intro ω
-    simp only [gluedState_eq]
-    exact UnifiedPSD.MatchingGenerating.gluedState_matching states (fun e => {left e, right e})
-      hmatch ω.1 ω.2
+    (z : B → G.edgeSet → ℝ) (hz : ∀ b, PoissonAdmissible G (z b)) :
+    PoissonAdmissible G (fun e =>
+      ∑ b, α (edgeLeft G e) b * α (edgeRight G e) b * z b e) := by
+  exact (poissonAdmissible_iff G _).2
+    (GraphPoissonAllocation.poissonAdmissible_allocate G α hα hbudget z
+      (fun b => (poissonAdmissible_iff G _).1 (hz b)))
 
-/-- Signed selection by an actual supported correlation matrix: for supplied supported
-correlation matrices `R b` of `G` and budgets `α`, some supported correlation matrix `T` of
-`G` has signed squared objective at least the allocated target. -/
-theorem exists_supported_signed_selection {B V E : Type*} [Fintype B] [Fintype V]
-    [Fintype E] [DecidableEq B] [DecidableEq V] (G : SimpleGraph V)
-    (R : B → Matrix V V ℝ) (hR : ∀ b, SupportedCorrelation G (R b))
-    (α : V → B → ℝ) (hα : ∀ v b, 0 ≤ α v b)
-    (hbudget : ∀ v, ∑ b, α v b ≤ 1)
-    (left right : E → V) (hdistinct : ∀ e, left e ≠ right e) (w : E → ℝ) :
-    ∃ T : Matrix V V ℝ, SupportedCorrelation G T ∧
-      (∑ e, w e * targetCoordinate α
-        (fun b e => (R b (left e) (right e)) ^ 2) left right e) ≤
-      ∑ e, w e * (T (left e) (right e)) ^ 2 := by
-  exact UnifiedPSD.GraphAllocation.exists_supported_signed_selection G R hR α hα hbudget
-    left right hdistinct w
+/-- Lemma 2.5: the Poisson-admissible vectors form a compact set. -/
+theorem isCompact_poissonAdmissible (G : SimpleGraph V) [DecidableRel G.Adj] :
+    IsCompact {z | PoissonAdmissible G z} := by
+  have h : {z | PoissonAdmissible G z} = {z | GraphPairCapacity.PoissonAdmissible G z} := by
+    ext z
+    exact poissonAdmissible_iff G z
+  rw [h]
+  exact GraphPoissonTopology.isCompact_poissonAdmissible G
 
-/-- The common budget principle: the same supplied matrices and budgets give a feasible signed
-selection, a composed Poisson law with marginals `∑_b α_{ub} α_{vb} ρ_b (R^b_e)²` from local
-laws with marginals `ρ_b (R^b_e)²`, and matching support of every composed outcome. -/
-theorem supported_common_budget_principle {B V E S : Type*} [Fintype B] [Fintype V]
-    [Fintype E] [Fintype S] [DecidableEq B] [DecidableEq V] [DecidableEq E]
-    (G : SimpleGraph V) (R : B → Matrix V V ℝ)
-    (hR : ∀ b, SupportedCorrelation G (R b))
-    (α : V → B → ℝ) (hα : ∀ v b, 0 ≤ α v b)
-    (hbudget : ∀ v, ∑ b, α v b ≤ 1)
-    (left right : E → V) (hdistinct : ∀ e, left e ≠ right e)
-    (states : B → S → Finset E)
-    (hmatch : ∀ b s, matchingSupport (fun v e => v ∈ ({left e, right e} : Finset V))
-      (fun e => e ∈ states b s))
-    (ρ : B → ℝ)
-    (laws : ∀ b, HasPoissonLaw (states b)
-      (fun e => ρ b * (R b (left e) (right e)) ^ 2)) (w : E → ℝ) :
-    (∃ T : Matrix V V ℝ, SupportedCorrelation G T ∧
-      (∑ e, w e * targetCoordinate α
-        (fun b e => (R b (left e) (right e)) ^ 2) left right e) ≤
-        ∑ e, w e * (T (left e) (right e)) ^ 2) ∧
-    HasPoissonLaw
-      (fun ω : (V → Option B) × (B → S) =>
-        gluedState states (fun e => {left e, right e}) ω.1 ω.2)
-      (targetCoordinate α (fun b e => ρ b * (R b (left e) (right e)) ^ 2) left right) ∧
-    (∀ ω : (V → Option B) × (B → S),
-      matchingSupport (fun v e => v ∈ ({left e, right e} : Finset V))
-        (fun e => e ∈ gluedState states (fun e => {left e, right e}) ω.1 ω.2)) := by
-  have hl : ∀ b, Nonempty (UnifiedPSD.PoissonRankTwo.FinitePoissonLaw (states b)
-      (fun e => ρ b * (R b (left e) (right e)) ^ 2)) :=
-    fun b => (hasPoissonLaw_iff _ _).1 (laws b)
-  obtain ⟨h1, h2, h3⟩ := UnifiedPSD.GraphAllocation.supported_common_budget_principle G R hR
-    α hα hbudget left right hdistinct states hmatch ρ (fun b => Classical.choice (hl b)) w
-  refine ⟨h1, ?_, ?_⟩
-  · simp only [gluedState_eq, hasPoissonLaw_iff]
-    exact h2
-  · simp only [gluedState_eq]
-    exact h3
+/-- Lemma 2.5: thinning, `0 ≤ y ≤ z` with `z` admissible gives `y` admissible. -/
+theorem poissonAdmissible_downward (G : SimpleGraph V) [DecidableRel G.Adj]
+    {z y : G.edgeSet → ℝ} (hz : PoissonAdmissible G z) (hy₀ : ∀ e, 0 ≤ y e)
+    (hyz : ∀ e, y e ≤ z e) :
+    PoissonAdmissible G y := by
+  rw [poissonAdmissible_iff] at hz ⊢
+  exact GraphPoissonThinning.poissonAdmissible_downward (G := G) hz hy₀ hyz
 
-/-! ## Gram split at a cut vertex (Lemma 2.6, one cut) -/
+/-- Lemma 2.5: the retention factors of the powered image form the closed interval
+`[0, κ_r(G)]` (the supremum is attained). -/
+theorem retentionFactors_eq_Icc (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℝ) :
+    retentionFactors G (poweredImage G r) = Set.Icc 0 (kappa G r) := by
+  rw [retentionFactors_eq, poweredImage_eq, kappa_eq]
+  exact GraphPoweredRetention.powered_retentionFactors_eq_Icc G r
 
-/-- A cut-vertex Gram split: if the families `U` and `W` are orthogonal, every `x` splits as
-`p + q` with `p` in the span of `U`, `q ⟂ U`, `p ⟂ W`, preserving the inner products of `x`
-with `U` (by `p`) and with `W` (by `q`), and `‖p‖² + ‖q‖² = ‖x‖²`. -/
-theorem exists_gram_cut_split {ι κ H : Type*} [Fintype ι] [NormedAddCommGroup H]
-    [InnerProductSpace ℝ H] (U : ι → H) (W : κ → H) (x : H)
-    (hcross : ∀ i j, inner ℝ (U i) (W j) = 0) :
-    ∃ p q : H,
-      x = p + q ∧ p ∈ Submodule.span ℝ (Set.range U) ∧
-      (∀ i, inner ℝ q (U i) = 0) ∧
-      (∀ j, inner ℝ p (W j) = 0) ∧
-      (∀ i, inner ℝ p (U i) = inner ℝ x (U i)) ∧
-      (∀ j, inner ℝ q (W j) = inner ℝ x (W j)) ∧
-      inner ℝ p q = 0 ∧ ‖p‖ ^ 2 + ‖q‖ ^ 2 = ‖x‖ ^ 2 := by
-  exact UnifiedPSD.GramSplit.exists_gram_cut_split U W x hcross
+/-- Lemma 2.6: every PSD matrix supported on the edges of `G` is a nonnegative diagonal plus a
+sum of PSD matrices, one supported on each block. -/
+theorem exists_block_psd_decomposition (G : SimpleGraph V) (M : Matrix V V ℝ)
+    (hM : M.PosSemidef) (hG : GraphSupported G M) :
+    ∃ (D : Matrix V V ℝ) (P : Finset V → Matrix V V ℝ),
+      D.PosSemidef ∧ (∀ u v, u ≠ v → D u v = 0) ∧
+      (∀ B, (P B).PosSemidef) ∧ (∀ B, RowSupported (P B) B) ∧
+      (∀ B, GraphSupported G (P B)) ∧
+      M = D + ∑ B ∈ blocks G Finset.univ, P B := by
+  obtain ⟨D, P, h1, h2, h3, h4, h5, h6⟩ :=
+    GraphBlockExtraction.exists_block_psd_decomposition G M hM hG
+  exact ⟨D, P, h1, h2, h3, h4, h5, by rw [blocks_eq]; exact h6⟩
 
-/-- The unit version: for `‖x‖ = 1` the two diagonal budgets `‖p‖², ‖q‖²` are nonnegative and
-sum to one. -/
-theorem exists_unit_gram_cut_split {ι κ H : Type*} [Fintype ι] [NormedAddCommGroup H]
-    [InnerProductSpace ℝ H] (U : ι → H) (W : κ → H) (x : H)
-    (hcross : ∀ i j, inner ℝ (U i) (W j) = 0) (hx : ‖x‖ = 1) :
-    ∃ p q : H,
-      x = p + q ∧
-      (∀ i, inner ℝ q (U i) = 0) ∧
-      (∀ j, inner ℝ p (W j) = 0) ∧
-      (∀ i, inner ℝ p (U i) = inner ℝ x (U i)) ∧
-      (∀ j, inner ℝ q (W j) = inner ℝ x (W j)) ∧
-      inner ℝ p q = 0 ∧
-      0 ≤ ‖p‖ ^ 2 ∧ 0 ≤ ‖q‖ ^ 2 ∧
-      ‖p‖ ^ 2 + ‖q‖ ^ 2 = 1 ∧ ‖p‖ ^ 2 ≤ 1 ∧ ‖q‖ ^ 2 ≤ 1 := by
-  exact UnifiedPSD.GramSplit.exists_unit_gram_cut_split U W x hcross hx
+/-- Proposition 2.7: `G` is universally rational iff every block (as an induced subgraph) is. -/
+theorem universallyRational_iff_induced_blocks (G : SimpleGraph V) [DecidableRel G.Adj] :
+    UniversallyRational G ↔
+      ∀ B ∈ blocks G Finset.univ, UniversallyRational (G.induce (B : Set V)) := by
+  rw [blocks_eq]
+  exact GraphRationalityInduced.universallyRational_iff_induced_blocks G
 
-/-! ## The square (Corollary 4.5, Theorem 4.6) -/
+/-- Corollary 2.9: for `r ≥ 2` the retention constant is the minimum over the blocks. -/
+theorem kappa_eq_min_induced_blocks (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℝ)
+    (hr : 2 ≤ r) (hne : (blocks G (Finset.univ : Finset V)).Nonempty) :
+    kappa G r = (blocks G Finset.univ).inf' hne (fun B => kappa (G.induce (B : Set V)) r) := by
+  have hne' : (FiniteBlockDecomposition.blocks G (Finset.univ : Finset V)).Nonempty := by
+    rw [← blocks_eq]
+    exact hne
+  rw [kappa_eq, GraphLocalityTheorems.kappa_eq_min_induced_blocks G r hr hne']
+  exact Finset.inf'_congr hne' (blocks_eq G _).symm (fun B _ => (kappa_eq _ r).symm)
 
-/-- Corollary 4.5: a nonnegative vector `z` on the edges of the four-cycle is
-Poisson-admissible iff `z₀ + z₁ + z₂ + z₃ - 1 ≤ cap(z₀, z₂) + cap(z₁, z₃)`. -/
-theorem c4_poisson_iff_capacity (z : Fin 4 → ℝ) (hz : ∀ e, 0 ≤ z e) :
-    HasPoissonLaw c4State z ↔
-      z 0 + z 1 + z 2 + z 3 - 1 ≤
-        pairCapacity (z 0) (z 2) + pairCapacity (z 1) (z 3) := by
-  rw [c4State_eq, hasPoissonLaw_iff]
-  exact UnifiedPSD.PoissonRankTwo.c4_poisson_iff_capacity z hz
+/-- Corollary 2.9, empty case: without blocks (no edges) the constant is one. -/
+theorem kappa_eq_one_of_no_blocks (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℝ)
+    (h : blocks G (Finset.univ : Finset V) = ∅) : kappa G r = 1 := by
+  rw [kappa_eq]
+  exact GraphBlockLocality.kappa_eq_one_of_no_blocks G r (by rw [← blocks_eq]; exact h)
 
-/-- Theorem 4.6 (retention): for every point `z` of the matching polytope of the four-cycle
-(nonnegative, adjacent sums at most one), `(7/8) z` is Poisson-admissible. -/
-theorem c4_budget_seven_eighths_poisson (z : Fin 4 → ℝ)
-    (hz : ∀ e, 0 ≤ z e)
-    (h01 : z 0 + z 1 ≤ 1) (h12 : z 1 + z 2 ≤ 1)
-    (h23 : z 2 + z 3 ≤ 1) (h30 : z 3 + z 0 ≤ 1) :
-    HasPoissonLaw c4State (fun e => (7 / 8) * z e) := by
-  rw [c4State_eq, hasPoissonLaw_iff]
-  exact UnifiedPSD.C4Gram.c4_budget_seven_eighths_poisson z hz h01 h12 h23 h30
+/-- Example 2.4: the Poisson-admissible vectors of the four-cycle do not form a convex set. -/
+theorem square_poissonAdmissible_not_convex :
+    ¬ Convex ℝ {z : square.edgeSet → ℝ | PoissonAdmissible square z} := by
+  have h : {z : square.edgeSet → ℝ | PoissonAdmissible square z} =
+      {z | GraphPairCapacity.PoissonAdmissible GraphC4.square z} := by
+    ext z
+    exact poissonAdmissible_iff square z
+  rw [h]
+  exact GraphC4Nonconvex.poissonAdmissible_not_convex
 
-/-- Theorem 4.6 (sharpness): for `7/8 < t ≤ 1`, the vector `t (5/7, 2/7, 5/7, 2/7)` is not
-Poisson-admissible. -/
-theorem c4_no_law_above_retention (t : ℝ) (ht : 7 / 8 < t) (ht1 : t ≤ 1) :
-    ¬ HasPoissonLaw c4State (c4Alternating ((5 / 7) * t) ((2 / 7) * t)) := by
-  rw [c4State_eq, hasPoissonLaw_iff]
-  exact UnifiedPSD.PoissonRankTwo.c4_no_law_above_retention t ht ht1
+/-! ### Section 3: rationality -/
 
-/-- Theorem 4.6 on `Q₂(C₄)`: for unit vectors with `v₀ ⟂ v₂` and `v₁ ⟂ v₃`, `7/8` of the
-squared edge correlations is Poisson-admissible. -/
-theorem c4_gram_seven_eighths_poisson {H : Type*} [NormedAddCommGroup H]
-    [InnerProductSpace ℝ H] (v : Fin 4 → H)
-    (hunit : ∀ i, ‖v i‖ = 1)
-    (h02 : inner ℝ (v 0) (v 2) = 0) (h13 : inner ℝ (v 1) (v 3) = 0) :
-    HasPoissonLaw c4State (fun e => (7 / 8) * c4GramSquares v e) := by
-  rw [c4State_eq, c4GramSquares_eq, hasPoissonLaw_iff]
-  exact UnifiedPSD.C4Gram.c4_gram_seven_eighths_poisson v hunit h02 h13
+open Matrix in
+/-- Lemma 3.1 / Lemma C.1: the two-vector diagonal coupling problem over unit vectors has a
+global maximizer `(u, v)` with joint support of size at most two. -/
+theorem exists_two_coordinate_matrix_maximum {ι : Type*} [Fintype ι] [DecidableEq ι]
+    [Nonempty ι] (a b d : ι → ℝ) (c : ℝ) :
+    ∃ u v : ι → ℝ,
+      ‖(WithLp.toLp 2 u : EuclideanSpace ℝ ι)‖ = 1 ∧
+      ‖(WithLp.toLp 2 v : EuclideanSpace ℝ ι)‖ = 1 ∧
+      (Finset.univ.filter (fun i => u i ≠ 0 ∨ v i ≠ 0)).card ≤ 2 ∧
+      ∀ x y : ι → ℝ,
+        ‖(WithLp.toLp 2 x : EuclideanSpace ℝ ι)‖ = 1 →
+        ‖(WithLp.toLp 2 y : EuclideanSpace ℝ ι)‖ = 1 →
+        x ⬝ᵥ (Matrix.diagonal a *ᵥ x) +
+          (y ⬝ᵥ (Matrix.diagonal b *ᵥ y) + c * (x ⬝ᵥ (Matrix.diagonal d *ᵥ y)) ^ 2) ≤
+        u ⬝ᵥ (Matrix.diagonal a *ᵥ u) +
+          (v ⬝ᵥ (Matrix.diagonal b *ᵥ v) + c * (u ⬝ᵥ (Matrix.diagonal d *ᵥ v)) ^ 2) := by
+  exact DiagonalCouplingMaximum.exists_two_coordinate_matrix_maximum a b d c
 
-/-- Theorem 4.6 (sharp Gram witness): from any orthonormal pair there are unit vectors on the
-four-cycle with squared correlations `(5/7, 2/7, 5/7, 2/7)` such that no factor `t ∈ (7/8, 1]`
-of them is Poisson-admissible. -/
-theorem c4_sharp_gram_witness {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    (e f : H) (he : ‖e‖ = 1) (hf : ‖f‖ = 1) (hef : inner ℝ e f = 0) :
-    ∃ v : Fin 4 → H,
-      (∀ i, ‖v i‖ = 1) ∧
-      inner ℝ (v 0) (v 2) = 0 ∧ inner ℝ (v 1) (v 3) = 0 ∧
-      c4GramSquares v = c4Alternating (5 / 7) (2 / 7) ∧
-      ∀ t : ℝ, 7 / 8 < t → t ≤ 1 →
-        ¬ HasPoissonLaw c4State (fun i => t * c4GramSquares v i) := by
-  obtain ⟨v, h1, h2, h3, h4, h5⟩ := UnifiedPSD.C4Gram.c4_sharp_gram_witness e f he hf hef
-  refine ⟨v, h1, h2, h3, ?_, ?_⟩
-  · rw [c4GramSquares_eq]
-    exact h4
-  · intro t ht ht1
-    rw [c4State_eq, c4GramSquares_eq, hasPoissonLaw_iff]
-    exact h5 t ht ht1
+/-- Theorem 3.5: for a chordal graph, universal rationality, rational optimizers, book blocks,
+and the absence of `K₄` and of the gem are equivalent. -/
+theorem chordal_four_conditions {G : SimpleGraph V} [DecidableRel G.Adj] (hch : IsChordal G) :
+    (UniversallyRational G ↔ RationalOptimizers G) ∧
+    (UniversallyRational G ↔ BookBlocks G) ∧
+    (UniversallyRational G ↔ NoK4 G ∧ NoGem G) := by
+  obtain ⟨h1, h2, h3⟩ := GraphChordalRationality.chordal_four_conditions (G := G) hch
+  exact ⟨h1, h2.trans (bookBlocks_iff G).symm, h3⟩
 
-/-! ## Books (Proposition 4.1, lower bound) -/
+/-- Theorem 3.5: a chordal graph whose blocks are not all books has a weight vector with
+entries in `{-1, 0, 1}` and irrational optimum. -/
+theorem ternary_irrational_of_not_bookBlocks {G : SimpleGraph V} [DecidableRel G.Adj]
+    (hch : IsChordal G) (h : ¬ BookBlocks G) : TernaryIrrationalWitness G := by
+  exact GraphChordalRationality.ternary_irrational_of_not_bookBlocks hch
+    (fun h' => h ((bookBlocks_iff G).2 h'))
 
-/-- One third of the squared Gram coordinates of a book (unit spine vectors `u, v`, orthonormal
-leaves) is Poisson-admissible, by a law on at most one edge. -/
-theorem book_one_third_poisson {ι H : Type*} [Fintype ι] [DecidableEq ι]
-    [NormedAddCommGroup H] [InnerProductSpace ℝ H] (u v : H) (leaves : ι → H)
-    (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (hleaves : Orthonormal ℝ leaves) :
-    HasPoissonLaw singleState
-      (fun e : BookEdge ι => bookSquares u v leaves e / 3) := by
-  rw [singleState_eq, bookSquares_eq, hasPoissonLaw_iff]
-  exact UnifiedPSD.BookPoisson.book_one_third_poisson u v leaves hu hv hleaves
+/-- Proposition 3.6: the house has integer weights in `{-1, 0, 1, 2}` with optimum
+`20 - 12 √2`. -/
+theorem house_integer_witness :
+    ∃ w : house.edgeSet → ℚ, (∀ e, w e ∈ ({-1, 0, 1, 2} : Set ℚ)) ∧
+      phi house (fun e => (w e : ℝ)) = 20 - 12 * Real.sqrt 2 := by
+  refine ⟨fun e => GraphHouse.weight e, ?_, GraphHouse.phi_integer_witness⟩
+  intro e
+  obtain ⟨i, rfl⟩ := GraphHouse.edgeEquiv.surjective e
+  simp only [GraphHouse.weight, Equiv.symm_apply_apply]
+  fin_cases i <;> simp [GraphHouse.weightVector]
 
-/-- The same for the powered coordinates `|⟨·,·⟩|^r` with real `r ≥ 2`. -/
-theorem book_power_one_third_poisson {ι H : Type*} [Fintype ι] [DecidableEq ι]
-    [NormedAddCommGroup H] [InnerProductSpace ℝ H] (r : ℝ) (hr : 2 ≤ r)
-    (u v : H) (leaves : ι → H)
-    (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (hleaves : Orthonormal ℝ leaves) :
-    HasPoissonLaw singleState
-      (fun e : BookEdge ι => bookPowers r u v leaves e / 3) := by
-  rw [singleState_eq, bookPowers_eq, hasPoissonLaw_iff]
-  exact UnifiedPSD.BookPoisson.book_power_one_third_poisson r hr u v leaves hu hv hleaves
+/-- Proposition 3.6: the house is not universally rational. -/
+theorem house_not_universallyRational : ¬ UniversallyRational house := by
+  exact GraphHouse.not_universallyRational
 
-/-! ## The gem (Appendix A, scalar part) -/
+/-- Table 1: complete graphs `K_n` with `n ≥ 4` are not universally rational. -/
+theorem complete_not_universallyRational {n : ℕ} (hn : 4 ≤ n) :
+    ¬ UniversallyRational (⊤ : SimpleGraph (Fin n)) := by
+  exact TableOneConsequences.complete_not_universallyRational hn
 
-/-- The uniform scalar bound of Appendix A.2: every scalar tuple satisfying the displayed
-constraints has objective at most `H(λ)`. -/
-theorem gem_objective_le (l p q y : ℝ)
-    (hl : 0 < l) (hp : 0 ≤ p) (hq : 0 ≤ q) (hy : 0 ≤ y)
-    (hpq : y ^ 2 ≤ p * q) (hlp : p ≤ l ^ 2) (hlq : q ≤ l ^ 2)
-    (hdet : (l ^ 2 - p) * (l ^ 2 - q) = y ^ 2 * (l + 1) ^ 2) :
-    2 - p - q - y ^ 2 + l ≤ gemH l := by
-  exact UnifiedPSD.GemAlgebra.gem_objective_le l p q y hl hp hq hy hpq hlp hlq hdet
+/-! ### Section 4: matching number two, books, the four-cycle, the pentagon, `K_{2,m}` -/
 
-/-- The elimination identity (A.10): a root `λ ≠ -2` of `P` gives a root `H(λ)` of `Q`. -/
-theorem gemQ_gemH_eq_zero (l : ℝ) (hl : l ≠ -2) (hp : gemP l = 0) :
-    gemQ (gemH l) = 0 := by
-  exact UnifiedPSD.GemPolynomial.gemQ_gemH_eq_zero l hl hp
+/-- Lemma 4.2: if `ν(G) ≤ 2`, the compatible-pair mass `∑_{e ∼ f} b_e b_f / 2` is at most
+`(∑ b)² / 4` for `b ≥ 0`. -/
+theorem graph_weighted_compatibility_bound (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hnu : matchingNumber G ≤ 2) (b : G.edgeSet → ℝ) (hb : ∀ e, 0 ≤ b e) :
+    (∑ e, ∑ f, if EdgeCompatible G e f then b e * b f else 0) / 2 ≤ (∑ e, b e) ^ 2 / 4 := by
+  exact GraphPairCapacity.graph_weighted_compatibility_bound G
+    (by rw [← matchingNumber_eq]; exact hnu) b hb
 
-/-- Corollary A.2: `P` has exactly one nonnegative root, and every nonnegative root `λ` has
-`13/20 < λ < 2/3`, `9/4 < H(λ) < 5/2` and `H(λ)` irrational. -/
-theorem gem_positive_root_endpoint :
-    (∃! l : ℝ, 0 ≤ l ∧ gemP l = 0) ∧
-    ∀ l : ℝ, 0 ≤ l → gemP l = 0 →
-      (13 / 20 < l ∧ l < 2 / 3) ∧ (9 / 4 < gemH l ∧ gemH l < 5 / 2) ∧
-        Irrational (gemH l) := by
-  refine ⟨UnifiedPSD.GemPositiveRoot.gemP_existsUnique_nonneg_root,
-    fun l hl hp => ⟨?_, ?_, ?_⟩⟩
-  · exact UnifiedPSD.GemPositiveRoot.gemP_nonneg_root_bracket l hl hp
-  · exact UnifiedPSD.GemPositiveRoot.gemP_nonneg_root_value_bracket l hl hp
-  · exact UnifiedPSD.GemPositiveRoot.gemH_irrational_of_nonneg_root l hl hp
+/-- Theorem 4.3: if `ν(G) ≤ 2`, a vector `z ≥ 0` is Poisson-admissible iff it has feasible pair
+masses. -/
+theorem graph_poisson_iff_pair_capacities (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hnu : matchingNumber G ≤ 2) (z : G.edgeSet → ℝ) (hz : ∀ e, 0 ≤ z e) :
+    PoissonAdmissible G z ↔ HasFeasiblePairMasses G z := by
+  rw [poissonAdmissible_iff, hasFeasiblePairMasses_iff]
+  exact GraphPairCapacity.graph_poisson_iff_pair_capacities G
+    (by rw [← matchingNumber_eq]; exact hnu) z hz
 
-/-! ## The house (Appendix C.3, scalar part) -/
+/-- Proposition 4.1: a book with at least one leaf has `κ_r = 1/3` for every `r ≥ 2`. -/
+theorem kappa_book {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    [DecidableRel (@bookGraph ι).Adj] (r : ℝ) (hr : 2 ≤ r) :
+    kappa (@bookGraph ι) r = 1 / 3 := by
+  rw [kappa_eq]
+  convert GraphBookRetention.kappa_book (ι := ι) r hr using 2
+  rfl
 
-/-- The sum-of-squares identity `D (V - S) = (Dt - B)² + 2q (p - y)² + 2p (q - y)²` on
-`0 ≤ p, q ≤ 1`. -/
-theorem house_global_sos (t p q : ℝ)
-    (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hq0 : 0 ≤ q) (hq1 : q ≤ 1) :
-    houseD p q * (houseV - houseSide t p q) =
-      (houseD p q * t - houseB p q) ^ 2 +
-        2 * q * (p - houseY) ^ 2 + 2 * p * (q - houseY) ^ 2 := by
-  exact UnifiedPSD.HouseCertificate.house_global_sos t p q hp0 hp1 hq0 hq1
+/-- Proposition 4.1: the book without leaves (a single edge) has `κ_r = 1` for `r ≥ 0`. -/
+theorem kappa_book_no_leaves {ι : Type*} [Fintype ι] [DecidableEq ι] [IsEmpty ι]
+    [DecidableRel (@bookGraph ι).Adj] (r : ℝ) (hr : 0 ≤ r) :
+    kappa (@bookGraph ι) r = 1 := by
+  rw [kappa_eq]
+  convert GraphBookRetention.kappa_book_no_leaves (ι := ι) r hr using 2
+  rfl
 
-/-- The scalar house maximum: `S(t,p,q) ≤ V = 20 - 12√2` on `0 ≤ p, q ≤ 1`, attained at
-`(t_*, y, y)`, and `V` is irrational. -/
-theorem house_scalar_maximum_from_sos :
-    (∀ t p q : ℝ, 0 ≤ p → p ≤ 1 → 0 ≤ q → q ≤ 1 →
-      houseSide t p q ≤ houseV) ∧
-    houseSide houseT houseY houseY = houseV ∧ Irrational houseV := by
-  exact UnifiedPSD.HouseCertificate.house_scalar_maximum_from_sos
+/-- Theorem 4.6: the four-cycle has `κ_2 = 7/8`. -/
+theorem kappa_square_two : kappa square 2 = 7 / 8 := by
+  rw [kappa_eq]
+  exact GraphC4.kappa_square_two
 
-/-- The scalar equality case: on `0 ≤ p, q ≤ 1`, `S(t,p,q) = V` iff `(p, q, t) = (y, y, t_*)`. -/
-theorem house_scalar_equality_iff (t p q : ℝ)
-    (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hq0 : 0 ≤ q) (hq1 : q ≤ 1) :
-    houseSide t p q = houseV ↔ p = houseY ∧ q = houseY ∧ t = houseT := by
-  exact UnifiedPSD.HouseCertificate.house_scalar_equality_iff t p q hp0 hp1 hq0 hq1
+/-- Theorem 4.7: for `r ≥ 2`, `κ_r(C₄) = 2 / max_{θ ∈ [0, 1/2]} D_{r/2}(θ)`. -/
+theorem kappa_square_eq_two_div_max (r : ℝ) (hr : 2 ≤ r) :
+    kappa square r = 2 / sSup (rayDenom (r / 2) '' Set.Icc 0 (1 / 2)) := by
+  rw [kappa_eq, rayDenom_eq]
+  exact C4PoweredCurve.kappa_square_eq_two_div_max r hr
 
-/-- The attaining house configuration: five unit vectors in `ℝ³`, orthogonal on the four
-non-edges `13, 24, 35, 45`, with objective
-`-⟨u₁,u₂⟩² + ⟨u₁,u₄⟩² + ⟨u₂,u₃⟩² + 2⟨u₁,u₅⟩² + 2⟨u₂,u₅⟩² = V`. -/
-theorem house_coordinate_witness :
-    (houseDot houseU1 houseU1 = 1 ∧ houseDot houseU2 houseU2 = 1 ∧
-      houseDot houseU3 houseU3 = 1 ∧ houseDot houseU4 houseU4 = 1 ∧
-      houseDot houseU5 houseU5 = 1) ∧
-    (houseDot houseU1 houseU3 = 0 ∧ houseDot houseU2 houseU4 = 0 ∧
-      houseDot houseU3 houseU5 = 0 ∧ houseDot houseU4 houseU5 = 0) ∧
-    -(houseDot houseU1 houseU2) ^ 2 + (houseDot houseU1 houseU4) ^ 2 +
-      (houseDot houseU2 houseU3) ^ 2 + 2 * (houseDot houseU1 houseU5) ^ 2 +
-      2 * (houseDot houseU2 houseU5) ^ 2 = houseV := by
-  exact ⟨UnifiedPSD.HouseScalar.house_coordinate_unit_norms,
-    UnifiedPSD.HouseScalar.house_coordinate_nonedges,
-    UnifiedPSD.HouseScalar.house_coordinate_objective⟩
+/-- Proposition B.1: the least full-retention exponent `r₀` of the four-cycle exists and
+`2.457914286470267 < r₀ < 2.457914286470268`. -/
+theorem exists_enclosed_square_threshold :
+    ∃ r₀, IsLeast (fullRetentionExponents square) r₀ ∧
+      (2457914286470267 / 1000000000000000 : ℝ) < r₀ ∧
+      r₀ < (614478571617567 / 250000000000000 : ℝ) := by
+  rw [fullRetentionExponents_eq]
+  exact C4ThresholdEnclosure.exists_enclosed_square_threshold
 
-/-! ## Pentagon and width-two certificates (Appendix D) -/
+/-- Proposition 4.8: the pentagon has full retention for every `r ≥ 2`. -/
+theorem kappa_cycleGraph_five (r : ℝ) (hr : 2 ≤ r) :
+    kappa (SimpleGraph.cycleGraph 5) r = 1 := by
+  rw [kappa_eq]
+  exact GraphPentagon.kappa_cycleGraph_five r hr
 
-/-- The four-edge pentagon numerator identity `x F₄ = uv + acv + bdu + ad(1 - 3bc)` with
-`x = 1 - b - c`, `u = x - a(1-c)`, `v = x - d(1-b)`. -/
-theorem c5_four_edge_numerator (a b c d : ℝ) :
-    (1 - b - c) * ((1 - b - c) - a * (1 - 2 * c) - d * (1 - 2 * b) + 2 * a * d) =
-      ((1 - b - c) - a * (1 - c)) * ((1 - b - c) - d * (1 - b)) +
-        c * a * ((1 - b - c) - d * (1 - b)) +
-        b * d * ((1 - b - c) - a * (1 - c)) + a * d * (1 - 3 * b * c) := by
-  exact UnifiedPSD.RetentionCertificates.c5_four_edge_numerator a b c d
+/-- Proposition 4.8: `K_{2,m}` with `m ≥ 2` has the retention curve of the four-cycle. -/
+theorem kappa_completeBipartite_fin_two (I : Type*) [Fintype I] [DecidableEq I]
+    [Nontrivial I] [DecidableRel (completeBipartiteGraph (Fin 2) I).Adj] (r : ℝ) (hr : 2 ≤ r) :
+    kappa (completeBipartiteGraph (Fin 2) I) r = kappa (SimpleGraph.cycleGraph 4) r := by
+  rw [kappa_eq, kappa_eq]
+  convert GraphK2m.kappa_completeBipartite_fin_two I r hr using 2
 
-/-- The four-edge pentagon inequality `F₄ ≥ 0` for `a, b, c, d ≥ 0` and `x, u, v ≥ 0`,
-including the boundary `x = 0`. -/
-theorem c5_four_edge_nonneg (a b c d : ℝ)
-    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d)
-    (hx : 0 ≤ 1 - b - c)
-    (hu : 0 ≤ (1 - b - c) - a * (1 - c))
-    (hv : 0 ≤ (1 - b - c) - d * (1 - b)) :
-    0 ≤ (1 - b - c) - a * (1 - 2 * c) - d * (1 - 2 * b) + 2 * a * d := by
-  exact UnifiedPSD.RetentionCertificates.c5_four_edge_nonneg a b c d ha hb hc hd hx hu hv
+open Classical in
+/-- Corollary 4.9: if every block is triangle-free with matching number at most two, then
+`κ_r(G)` is `κ_r(C₄)` when some block is a `K_{2,m}` (`m ≥ 2`) and `1` otherwise. -/
+theorem kappa_blocks_matching_two (G : SimpleGraph V) [DecidableRel G.Adj]
+    (htri : ∀ B ∈ blocks G Finset.univ, (G.induce (B : Set V)).CliqueFree 3)
+    (hnu : ∀ B ∈ blocks G Finset.univ, matchingNumber (G.induce (B : Set V)) ≤ 2)
+    (r : ℝ) (hr : 2 ≤ r) :
+    kappa G r =
+      if ∃ B ∈ blocks G Finset.univ, HasWidthTwoModel (G.induce (B : Set V))
+      then kappa (SimpleGraph.cycleGraph 4) r else 1 := by
+  rw [kappa_eq, kappa_eq, blocks_eq]
+  exact RankTwoBlockRetention.kappa_blocks_matching_two G
+    (fun B hB => htri B (by rw [blocks_eq]; exact hB))
+    (fun B hB => by rw [← matchingNumber_eq]; exact hnu B (by rw [blocks_eq]; exact hB)) r hr
 
-/-- Full support: `F₅ ≥ 0` when all coordinates are nonnegative and all five cyclically adjacent
-sums are at most `1/2`. -/
-theorem c5_full_support_nonneg (a b c d e : ℝ)
-    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d) (he : 0 ≤ e)
-    (hab : a + b ≤ 1 / 2) (hbc : b + c ≤ 1 / 2) (hcd : c + d ≤ 1 / 2)
-    (hde : d + e ≤ 1 / 2) (hea : e + a ≤ 1 / 2) :
-    0 ≤ pentagonSlack a b c d e := by
-  exact UnifiedPSD.RetentionCertificates.c5_full_support_nonneg a b c d e ha hb hc hd he
-    hab hbc hcd hde hea
+/-- Corollary 4.10: under a finite Poisson law with marginals `z`, the score
+`∑_{e ∈ M} c_e` with `0 ≤ c ≤ 1` and mean `μ` satisfies
+`P(score ≥ (1 + δ) μ) ≤ (e^δ / (1 + δ)^(1 + δ))^μ` for `δ ≥ 0`. -/
+theorem upper_tail_chernoff {E Ω : Type*} [Fintype E] [DecidableEq E] [Fintype Ω]
+    (states : Ω → Finset E) (z c : E → ℝ) (w : Ω → ℝ) (hw : IsPoissonWeight states z w)
+    (hc₀ : ∀ e, 0 ≤ c e) (hc₁ : ∀ e, c e ≤ 1) (δ : ℝ) (hδ : 0 ≤ δ) :
+    tailMass states w c ((1 + δ) * mean z c) ≤
+      (Real.exp δ / (1 + δ) ^ (1 + δ)) ^ mean z c := by
+  exact PoissonChernoff.upper_tail_chernoff states z c
+    ⟨w, hw.1, hw.2.1, hw.2.2.1, hw.2.2.2⟩ hc₀ hc₁ δ hδ
 
-/-- The half cube: `F₅ ≥ 0` on `[0, 1/2]⁵`. -/
-theorem c5_half_cube_nonneg (a b c d e : ℝ)
-    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d) (he : 0 ≤ e)
-    (ha1 : a ≤ 1 / 2) (hb1 : b ≤ 1 / 2) (hc1 : c ≤ 1 / 2)
-    (hd1 : d ≤ 1 / 2) (he1 : e ≤ 1 / 2) :
-    0 ≤ pentagonSlack a b c d e := by
-  exact UnifiedPSD.RetentionCertificates.c5_half_cube_nonneg a b c d e ha hb hc hd he
-    ha1 hb1 hc1 hd1 he1
+/-! ### Section 5: thresholds and cliques -/
 
-/-- The three-column corner for `K_{2,m}`: with `A = a + u`, `B = b + v`,
-`1 - A - B + 2AB - 2ab ≥ 0` when `b, v, A ≥ 0`, `A, B ≤ 1` and `a ≤ u`. -/
-theorem k2m_three_column_nonneg (a b u v : ℝ)
-    (hb : 0 ≤ b) (hv : 0 ≤ v) (hA : 0 ≤ a + u)
-    (hcapA : a + u ≤ 1) (hcapB : b + v ≤ 1) (hu : a ≤ u) :
-    0 ≤ 1 - (a + u) - (b + v) + 2 * (a + u) * (b + v) - 2 * a * b := by
-  exact UnifiedPSD.RetentionCertificates.k2m_three_column_nonneg a b u v hb hv hA hcapA hcapB hu
+/-- Proposition 5.1: the full-retention threshold is finite iff `G` is triangle-free. -/
+theorem threshold_finite_iff (G : SimpleGraph V) [DecidableRel G.Adj] :
+    fullRetentionThreshold G < ⊤ ↔ G.CliqueFree 3 := by
+  rw [fullRetentionThreshold_eq]
+  exact GraphFullThreshold.threshold_finite_iff G
+
+/-- Proposition 5.1: for triangle-free `G` the threshold is the maximum of `2` and the block
+thresholds. -/
+theorem threshold_eq_max_induced_blocks (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hG : G.CliqueFree 3) :
+    fullRetentionThreshold G =
+      max 2 ((blocks G Finset.univ).sup
+        (fun B => fullRetentionThreshold (G.induce (B : Set V)))) := by
+  rw [fullRetentionThreshold_eq, blocks_eq]
+  simp only [fullRetentionThreshold_eq]
+  exact GraphThresholdLocality.threshold_eq_max_induced_blocks G hG
+
+/-- Proposition 5.2: every triangle-free graph has `κ_r ≥ 1/2` for `r ≥ 2`. -/
+theorem half_le_kappa_triangleFree (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hG : G.CliqueFree 3) (r : ℝ) (hr : 2 ≤ r) : 1 / 2 ≤ kappa G r := by
+  rw [kappa_eq]
+  exact LocalMinimumRetention.half_le_kappa_triangleFree G hG r hr
+
+/-- Corollary 5.4: odd cliques, `κ_r(K_{2s-1}) = 1/(2s - 1)` for `s ≥ 2` and `r ≥ 0`. -/
+theorem kappa_odd_clique (s : ℕ) (hs : 2 ≤ s) (r : ℝ) (hr : 0 ≤ r) :
+    kappa (⊤ : SimpleGraph (Fin (2 * s - 1))) r = 1 / (2 * (s : ℝ) - 1) := by
+  rw [kappa_eq]
+  exact GraphOddClique.kappa_odd s hs r hr
+
+/-- Corollary 5.4: `κ_r(K₄) = (3 - √3)/6` for `r ≥ 0`. -/
+theorem kappa_K4 (r : ℝ) (hr : 0 ≤ r) :
+    kappa (⊤ : SimpleGraph (Fin 4)) r = (3 - Real.sqrt 3) / 6 := by
+  rw [kappa_eq]
+  exact GraphSmallCliques.kappa_K4 r hr
+
+/-- Corollary 5.4: `κ_r(K₅) = 1/5` for `r ≥ 0`. -/
+theorem kappa_K5 (r : ℝ) (hr : 0 ≤ r) :
+    kappa (⊤ : SimpleGraph (Fin 5)) r = 1 / 5 := by
+  rw [kappa_eq]
+  exact GraphSmallCliques.kappa_K5 r hr
+
+/-- Corollary 5.4: for `n ≥ 2`, `κ_r(K_n)` is transcendental iff `n` is even and `n ≥ 6`. -/
+theorem kappa_clique_transcendental_iff (n : ℕ) (hn : 2 ≤ n) (r : ℝ) (hr : 0 ≤ r) :
+    Transcendental ℚ (kappa (⊤ : SimpleGraph (Fin n)) r) ↔ 6 ≤ n ∧ Even n := by
+  rw [kappa_eq]
+  exact GraphCliqueArithmetic.kappa_transcendental_iff n hn r hr
+
+/-- Corollary 5.5: if every block is a clique and `G` has an edge, `κ_r(G)` (`r ≥ 2`) is the
+constant of the largest block clique. -/
+theorem kappa_eq_largest_clique (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hG : ∃ u v, G.Adj u v) (hclique : ∀ B ∈ blocks G Finset.univ, G.IsClique (B : Set V))
+    (r : ℝ) (hr : 2 ≤ r) :
+    kappa G r = kappa (⊤ : SimpleGraph (Fin (largestBlockOrder G))) r := by
+  rw [kappa_eq, kappa_eq, largestBlockOrder_eq]
+  exact GraphCliqueBlocks.kappa_eq_largest_clique G hG
+    (fun B hB => hclique B (by rw [blocks_eq]; exact hB)) r hr
+
+/-- The hypothesis `r ≥ 2` in Corollary 2.9 is needed: the path with two edges has `κ_r < 1`
+for `0 < r < 2`. -/
+theorem path_kappa_lt_one (r : ℝ) (hr0 : 0 < r) (hr2 : r < 2) : kappa path r < 1 := by
+  rw [kappa_eq]
+  exact GraphSubquadraticObstruction.path_kappa_lt_one r hr0 hr2
+
+/-! ### Appendix A: the gem -/
+
+/-- Proposition A.1: some weights in `{-1, 0, 1}` on the gem have optimum `H(λ)` at every
+nonnegative root `λ` of `P`. -/
+theorem gem_ternary_witness :
+    ∃ w : gem.edgeSet → ℚ, (∀ e, w e ∈ ({-1, 0, 1} : Set ℚ)) ∧
+      ∀ l : ℝ, 0 ≤ l → gemP l = 0 → phi gem (fun e => (w e : ℝ)) = gemH l := by
+  exact ⟨GraphGemRationality.weight, GraphGemRationality.weight_range,
+    fun l hl hP => GraphGemRationality.phi_integer_witness l hl hP⟩
+
+/-- Proposition A.1: the gem is not universally rational. -/
+theorem gem_not_universallyRational : ¬ UniversallyRational gem := by
+  exact GraphGemRationality.not_universallyRational
+
+/-- Corollary A.2: `P` has exactly one nonnegative root. -/
+theorem gemP_existsUnique_nonneg_root : ∃! l : ℝ, 0 ≤ l ∧ gemP l = 0 := by
+  exact GemPositiveRoot.gemP_existsUnique_nonneg_root
+
+/-- Corollary A.2: `H(λ)` is irrational at the nonnegative root of `P`. -/
+theorem gemH_irrational_of_nonneg_root (l : ℝ) (hl : 0 ≤ l) (hP : gemP l = 0) :
+    Irrational (gemH l) := by
+  exact GemPositiveRoot.gemH_irrational_of_nonneg_root l hl hP
+
+end Statements
 
 end BlockAllocation

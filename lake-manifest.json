@@ -15,6 +15,66 @@
       "configFile": "lakefile.lean"
     },
     {
+      "url": "https://github.com/jtraverso/poisson-matchings.git",
+      "type": "git",
+      "subDir": null,
+      "scope": "",
+      "rev": "22d24d9d7cb1bf958e27960e29a49b83fd3ca444",
+      "name": "poisson_matching",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "22d24d9d7cb1bf958e27960e29a49b83fd3ca444",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/jtraverso/edmonds-matching-polytope.git",
+      "type": "git",
+      "subDir": null,
+      "scope": "",
+      "rev": "94dd85abf873f58861bb0ab5bd24a83079c7a149",
+      "name": "edmonds_matching_polytope",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "94dd85abf873f58861bb0ab5bd24a83079c7a149",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/jtraverso/chordal-split-threshold-graphs",
+      "type": "git",
+      "subDir": null,
+      "scope": "",
+      "rev": "ed65dcdc7339767d3e8e412420abbf54eae65ddb",
+      "name": "chordal_classes",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "ed65dcdc7339767d3e8e412420abbf54eae65ddb",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/jtraverso/dross-fractional-triangle-decomposition",
+      "type": "git",
+      "subDir": null,
+      "scope": "",
+      "rev": "7720b7b591e606d5a56f1d935d8be650dcbf6c6f",
+      "name": "dross",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "7720b7b591e606d5a56f1d935d8be650dcbf6c6f",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/jtraverso/baranyai-theorem",
+      "type": "git",
+      "subDir": null,
+      "scope": "",
+      "rev": "0ff6d6f4005b0b68114e0b99e6d342742918b629",
+      "name": "baranyai_factorization",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "0ff6d6f4005b0b68114e0b99e6d342742918b629",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
       "url": "https://github.com/leanprover-community/plausible",
       "type": "git",
       "subDir": null,

@@ -19,6 +19,7 @@ optimum. Those structural steps remain in the accompanying prose proof.
 
 @[expose] public section
 
+
 namespace UnifiedPSD.HouseScalar
 
 noncomputable def houseH : ℝ := Real.sqrt 2

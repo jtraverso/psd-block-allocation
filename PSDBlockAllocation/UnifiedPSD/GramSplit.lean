@@ -28,6 +28,7 @@ formalization of recursive block decomposition of an arbitrary graph.
 
 @[expose] public section
 
+
 namespace UnifiedPSD.GramSplit
 
 noncomputable section

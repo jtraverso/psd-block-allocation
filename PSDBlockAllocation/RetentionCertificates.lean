@@ -19,6 +19,7 @@ not replace the finite-law criterion, the Gram reductions, or graph locality.
 
 @[expose] public section
 
+
 namespace UnifiedPSD.RetentionCertificates
 
 theorem c5_corner_margin_identity (b c : ℝ) :

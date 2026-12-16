@@ -1,11 +1,37 @@
 name = "psdBlockAllocation"
-version = "1.0.0"
-defaultTargets = ["PSDBlockAllocationSpec", "PSDBlockAllocationChallenge", "PSDBlockAllocationSolution"]
+version = "1.0.1"
+defaultTargets = ["PSDBlockAllocation", "PSDBlockAllocationSpec", "PSDBlockAllocationChallenge", "PSDBlockAllocationSolution"]
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "c55e6e786f49471c72fbddbec5415808896aec1e"
+
+# Registered Palomar entries reused by Paper IV (required, never copied).
+[[require]]
+name = "poisson_matching"
+git = "https://github.com/jtraverso/poisson-matchings.git"
+rev = "22d24d9d7cb1bf958e27960e29a49b83fd3ca444"
+
+[[require]]
+name = "edmonds_matching_polytope"
+git = "https://github.com/jtraverso/edmonds-matching-polytope.git"
+rev = "94dd85abf873f58861bb0ab5bd24a83079c7a149"
+
+[[require]]
+name = "chordal_classes"
+git = "https://github.com/jtraverso/chordal-split-threshold-graphs"
+rev = "ed65dcdc7339767d3e8e412420abbf54eae65ddb"
+
+[[require]]
+name = "dross"
+git = "https://github.com/jtraverso/dross-fractional-triangle-decomposition"
+rev = "7720b7b591e606d5a56f1d935d8be650dcbf6c6f"
+
+[[require]]
+name = "baranyai_factorization"
+git = "https://github.com/jtraverso/baranyai-theorem"
+rev = "0ff6d6f4005b0b68114e0b99e6d342742918b629"
 
 [[lean_lib]]
 name = "PSDBlockAllocation"

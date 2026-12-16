@@ -10,512 +10,588 @@ public import Mathlib
 /-!
 # Block allocation for sparse semidefinite images: Challenge
 
-The definitions and statements formalized from Paper IV (Paper IV of the PSD
-series, *Block allocation for sparse semidefinite images: rational optimization and Poisson
-matching laws*, Preprint 1.0). The definitions are those of
-`PSDBlockAllocationSpec` (verbatim); the statements are proved in `PSDBlockAllocationSolution`.
+Paper IV of the PSD series, *Block allocation for sparse semidefinite images: rational
+optimization and Poisson matching laws*, Preprint 1.0.1 (doi:10.5281/zenodo.25058093).
+The definitions are those of `PSDBlockAllocationSpec` (verbatim); the statements below are
+proved in `PSDBlockAllocationSolution`. Everything is stated with Mathlib only.
+
+`G` is a finite simple graph on a finite type `V`; edge vectors are indexed by `G.edgeSet`, and
+`edgeLeft G e`, `edgeRight G e` are the two endpoints of the edge `e` (a fixed representative of
+the unordered pair).
 
 * `HasPoissonLaw states z`: a finite probability law on outcomes `ω`, each carrying the edge set
   `states ω`, with exact edge marginals `z` and the Poisson product bound
   `E ∏_{e ∈ M} (1 + a_e) ≤ exp (∑_e z_e a_e)` for every `a ≥ 0`.
-* `categoricalWeight α`: a vertex chooses piece `b` with probability `α b`, and no piece with
-  the remaining probability `1 - ∑ α`; `independentWeight` is the product law of independent
-  vertex choices.
-* `allocatedCoordinate`, `targetCoordinate`: the allocated edge value (kept from piece `b` iff
-  both endpoints chose `b`) and its target `∑_b α_{ub} α_{vb} q^b_e`.
-* `gluedState`: the composed matching (local edges kept when every endpoint chose their piece).
+* `PoissonAdmissible G z`: `z` has a finite Poisson law supported on the matchings of `G`.
 * `SupportedCorrelation G R`: `R` is PSD, has unit diagonal and vanishes on non-edges of `G`.
-* The four-cycle (`c4State`, `pairCapacity`, `c4GramSquares`), the book (`singleState`,
-  `bookSquares`, `bookPowers`), and the scalar functions of the gem (`gemH`, `gemP`, `gemQ`),
-  the house (`houseSide`, `houseV`, ...) and the pentagon (`pentagonSlack`).
+* `phi G w = sup_R ∑_e w_e R_e²` over supported correlations; `UniversallyRational G`: `phi G w`
+  is rational for every rational weight vector `w`; `RationalOptimizers G`: for every rational
+  `w` some optimal supported correlation has rational squared entries.
+* `kappa G r`: the retention constant of the powered image `{(|R_e|^r)_e}`, the supremum of the
+  factors `t ∈ [0, 1]` such that `t · x` is Poisson-admissible for every `x` in the image;
+  `fullRetentionThreshold G`: the infimum of the exponents `r ≥ 2` with `kappa G r = 1`.
+* `blocks G S`: the blocks of `G` inside `S` (maximal vertex sets of size at least two with no
+  separation of order at most one).
 -/
 
 @[expose] public section
 
 noncomputable section
 
-open scoped BigOperators InnerProductSpace
+open scoped BigOperators ENNReal
 
 namespace BlockAllocation
 
 /-! ## Finite Poisson matching laws -/
 
-/-- A finite probability law on `Ω` whose outcome `ω` carries the edge set `states ω`, with exact
-edge marginals `z` and the Poisson product bound for every nonnegative test vector. -/
-def HasPoissonLaw {E Ω : Type*} [Fintype E] [DecidableEq E] [Fintype Ω]
-    (states : Ω → Finset E) (z : E → ℝ) : Prop :=
-  ∃ weight : Ω → ℝ, (∀ ω, 0 ≤ weight ω) ∧ (∑ ω, weight ω = 1) ∧
+/-- A finite probability weight on `Ω` whose outcome `ω` carries the edge set `states ω`, with
+exact edge marginals `z` and the Poisson product bound for every nonnegative test vector. -/
+def IsPoissonWeight {E Ω : Type*} [Fintype E] [DecidableEq E] [Fintype Ω]
+    (states : Ω → Finset E) (z : E → ℝ) (weight : Ω → ℝ) : Prop :=
+  (∀ ω, 0 ≤ weight ω) ∧ (∑ ω, weight ω = 1) ∧
     (∀ e, (∑ ω, if e ∈ states ω then weight ω else 0) = z e) ∧
     ∀ a : E → ℝ, (∀ e, 0 ≤ a e) →
       (∑ ω, weight ω * ∏ e ∈ states ω, (1 + a e)) ≤ Real.exp (∑ e, z e * a e)
 
-/-- An incidence-based matching predicate: two active edges sharing an incident vertex are
-equal. -/
-def matchingSupport {V E : Type*} (incident : V → E → Prop) (active : E → Prop) : Prop :=
-  ∀ e f, active e → active f → ∀ v, incident v e → incident v f → e = f
+/-- Existence of a finite Poisson law with marginals `z`. -/
+def HasPoissonLaw {E Ω : Type*} [Fintype E] [DecidableEq E] [Fintype Ω]
+    (states : Ω → Finset E) (z : E → ℝ) : Prop :=
+  ∃ weight : Ω → ℝ, IsPoissonWeight states z weight
 
-/-! ## Categorical allocation -/
+section Graphs
 
-/-- The product weight of independent finite local choices. -/
-def independentWeight {B S : Type*} [Fintype B] (p : B → S → ℝ) (x : B → S) : ℝ :=
-  ∏ b, p b (x b)
+variable {V : Type*}
 
-/-- Add a `none` choice to complete a subprobability vertex budget. -/
-def categoricalWeight {B : Type*} [Fintype B] (α : B → ℝ) : Option B → ℝ
-  | none => 1 - ∑ b, α b
-  | some b => α b
+/-- The first endpoint of an edge. -/
+def edgeLeft (G : SimpleGraph V) (e : G.edgeSet) : V := e.val.out.1
 
-/-- The allocated coordinate of edge `e` (endpoints `left e`, `right e`): the value `q b e` of
-the piece `b` chosen by both endpoints, and `0` if the endpoints chose differently. -/
-def allocatedCoordinate {B V E : Type*} [Fintype B] [DecidableEq B] (q : B → E → ℝ)
-    (left right : E → V) (choice : V → Option B) (e : E) : ℝ :=
-  ∑ b, (if choice (left e) = some b then 1 else 0) *
-    (if choice (right e) = some b then 1 else 0) * q b e
+/-- The second endpoint of an edge. -/
+def edgeRight (G : SimpleGraph V) (e : G.edgeSet) : V := e.val.out.2
 
-/-- The target coordinate `∑_b α_{left e, b} α_{right e, b} q^b_e`. -/
-def targetCoordinate {B V E : Type*} [Fintype B] (α : V → B → ℝ) (q : B → E → ℝ)
-    (left right : E → V) (e : E) : ℝ :=
-  ∑ b, α (left e) b * α (right e) b * q b e
+/-- Two edges are compatible when they share no endpoint. -/
+def EdgeCompatible [DecidableEq V] (G : SimpleGraph V) (e f : G.edgeSet) : Prop :=
+  Disjoint e.val.toFinset f.val.toFinset
 
-open Classical in
-/-- The composed state: the edges `e` lying in the local state `states b (x b)` of some piece `b`
-chosen by every resource vertex of `e`. -/
-def gluedState {V E B S : Type*} [Fintype E] (states : B → S → Finset E)
-    (resources : E → Finset V) (choice : V → Option B) (x : B → S) : Finset E :=
-  Finset.univ.filter fun e => ∃ b, e ∈ states b (x b) ∧ ∀ v ∈ resources e, choice v = some b
+instance [DecidableEq V] (G : SimpleGraph V) : DecidableRel (EdgeCompatible G) := fun e f =>
+  inferInstanceAs (Decidable (Disjoint e.val.toFinset f.val.toFinset))
+
+/-- A finite set of edges is a matching when its edges are pairwise compatible. -/
+def IsMatching [DecidableEq V] (G : SimpleGraph V) (s : Finset G.edgeSet) : Prop :=
+  (s : Set G.edgeSet).Pairwise (EdgeCompatible G)
+
+/-- The matchings of `G`. -/
+def MatchingState [DecidableEq V] (G : SimpleGraph V) := {s : Finset G.edgeSet // IsMatching G s}
+
+variable [Fintype V] [DecidableEq V]
+
+instance (G : SimpleGraph V) [DecidableRel G.Adj] : Fintype (MatchingState G) :=
+  @Subtype.fintype _ (IsMatching G) (fun _ => Classical.propDecidable _) _
+
+/-- `z` is the marginal vector of a finite Poisson law on the matchings of `G`. -/
+def PoissonAdmissible (G : SimpleGraph V) [DecidableRel G.Adj] (z : G.edgeSet → ℝ) : Prop :=
+  HasPoissonLaw (fun s : MatchingState G => s.val) z
+
+/-- The matching number of `G`. -/
+def matchingNumber (G : SimpleGraph V) [DecidableRel G.Adj] : ℕ :=
+  (@Finset.filter _ (IsMatching G) (fun _ => Classical.propDecidable _)
+    (Finset.univ : Finset (Finset G.edgeSet))).sup Finset.card
 
 /-- A supported correlation matrix of `G`: PSD, unit diagonal, zero on non-edges. -/
-def SupportedCorrelation {V : Type*} [Fintype V] (G : SimpleGraph V) (R : Matrix V V ℝ) :
-    Prop :=
+def SupportedCorrelation (G : SimpleGraph V) (R : Matrix V V ℝ) : Prop :=
   R.PosSemidef ∧ (∀ v, R v v = 1) ∧ ∀ u v, u ≠ v → ¬ G.Adj u v → R u v = 0
 
-/-! ## The four-cycle -/
+/-- The weighted squared objective `∑_e w_e R_e²`. -/
+def objective (G : SimpleGraph V) [DecidableRel G.Adj] (w : G.edgeSet → ℝ)
+    (R : Matrix V V ℝ) : ℝ :=
+  ∑ e, w e * (R (edgeLeft G e) (edgeRight G e)) ^ 2
 
-/-- The matchings of the four-cycle with edges `0, 1, 2, 3` in cyclic order: the empty
-matching, four singletons, and the two opposite pairs. -/
-def c4State (ω : Fin 7) : Finset (Fin 4) :=
-  match ω.val with
-  | 0 => ∅
-  | 1 => {0}
-  | 2 => {1}
-  | 3 => {2}
-  | 4 => {3}
-  | 5 => {0, 2}
-  | _ => {1, 3}
+/-- The optimum `φ_G(w)` over supported correlations. -/
+def phi (G : SimpleGraph V) [DecidableRel G.Adj] (w : G.edgeSet → ℝ) : ℝ :=
+  sSup (objective G w '' {R | SupportedCorrelation G R})
 
-/-- The pair capacity `min (x, y, 2xy)`. -/
-def pairCapacity (x y : ℝ) : ℝ := min (min x y) (2 * x * y)
+/-- `φ_G(w)` is rational for every rational weight vector. -/
+def UniversallyRational (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
+  ∀ w : G.edgeSet → ℚ, ∃ q : ℚ, phi G (fun e => (w e : ℝ)) = (q : ℝ)
 
-/-- The vector with value `u` on the edges `0, 2` and `v` on the edges `1, 3`. -/
-def c4Alternating (u v : ℝ) : Fin 4 → ℝ :=
-  fun e => if e = 0 ∨ e = 2 then u else v
+/-- Every rational weight vector has an optimal supported correlation whose squared entries are
+all rational. -/
+def RationalOptimizers (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
+  ∀ w : G.edgeSet → ℚ, ∃ R : Matrix V V ℝ,
+    SupportedCorrelation G R ∧ (∀ u v, ∃ q : ℚ, R u v ^ 2 = (q : ℝ)) ∧
+      objective G (fun e => (w e : ℝ)) R = phi G (fun e => (w e : ℝ))
 
-/-- Squared edge correlations of four vectors in cyclic order 01, 12, 23, 30. -/
-def c4GramSquares {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    (v : Fin 4 → H) (e : Fin 4) : ℝ :=
-  match e.val with
-  | 0 => (inner ℝ (v 0) (v 1)) ^ 2
-  | 1 => (inner ℝ (v 1) (v 2)) ^ 2
-  | 2 => (inner ℝ (v 2) (v 3)) ^ 2
-  | _ => (inner ℝ (v 3) (v 0)) ^ 2
+/-- Some weight vector with entries in `{-1, 0, 1}` has an irrational optimum. -/
+def TernaryIrrationalWitness (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
+  ∃ w : G.edgeSet → ℚ, (∀ e, w e ∈ ({-1, 0, 1} : Set ℚ)) ∧
+    Irrational (phi G (fun e => (w e : ℝ)))
 
-/-! ## Books -/
+/-- The powered edge vector `(|R_e|^r)_e`. -/
+def poweredEdge (G : SimpleGraph V) (R : Matrix V V ℝ) (r : ℝ) (e : G.edgeSet) : ℝ :=
+  |R (edgeLeft G e) (edgeRight G e)| ^ r
 
-/-- Outcomes with at most one edge: `none` is the empty matching. -/
-def singleState {E : Type*} : Option E → Finset E
-  | none => ∅
-  | some e => {e}
+/-- The powered image `Q_r(G)` (not convexified). -/
+def poweredImage (G : SimpleGraph V) (r : ℝ) : Set (G.edgeSet → ℝ) :=
+  {x | ∃ R : Matrix V V ℝ, SupportedCorrelation G R ∧ poweredEdge G R r = x}
 
-/-- The edges of a book with spine `uv` and pages indexed by `ι`: `none` is the spine,
-`some (inl i)` and `some (inr i)` are the edges from leaf `i` to `u` and to `v`. -/
-abbrev BookEdge (ι : Type*) := Option (Sum ι ι)
+/-- The retention factors of a set `Q` of edge vectors. -/
+def retentionFactors (G : SimpleGraph V) [DecidableRel G.Adj] (Q : Set (G.edgeSet → ℝ)) :
+    Set ℝ :=
+  {t | 0 ≤ t ∧ t ≤ 1 ∧ ∀ x ∈ Q, PoissonAdmissible G (fun e => t * x e)}
 
-/-- Squared Gram coordinates of a book. -/
-def bookSquares {ι H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    (u v : H) (leaves : ι → H) : BookEdge ι → ℝ
-  | none => (inner ℝ u v) ^ 2
-  | some (.inl i) => (inner ℝ (leaves i) u) ^ 2
-  | some (.inr i) => (inner ℝ (leaves i) v) ^ 2
+/-- The retention constant `κ_r(G)` of the powered image. -/
+def kappa (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℝ) : ℝ :=
+  sSup (retentionFactors G (poweredImage G r))
 
-/-- Powered Gram coordinates `|⟨·,·⟩|^r` of a book. -/
-def bookPowers {ι H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    (r : ℝ) (u v : H) (leaves : ι → H) : BookEdge ι → ℝ
-  | none => |inner ℝ u v| ^ r
-  | some (.inl i) => |inner ℝ (leaves i) u| ^ r
-  | some (.inr i) => |inner ℝ (leaves i) v| ^ r
+/-- The exponents `r ≥ 2` with full retention. -/
+def fullRetentionExponents (G : SimpleGraph V) [DecidableRel G.Adj] : Set ℝ :=
+  {r | 2 ≤ r ∧ kappa G r = 1}
 
-/-! ## The gem -/
+/-- The full-retention threshold `r*(G) ∈ [0, ∞]`. -/
+def fullRetentionThreshold (G : SimpleGraph V) [DecidableRel G.Adj] : ℝ≥0∞ :=
+  sInf (ENNReal.ofReal '' fullRetentionExponents G)
 
-/-- `H(λ) = 2 + λ - λ² + 2λ³/(λ+2)²`. -/
-def gemH (l : ℝ) : ℝ :=
-  2 + l - l ^ 2 + 2 * l ^ 3 / (l + 2) ^ 2
+/-- `M` vanishes outside the rows and columns indexed by `S`. -/
+def RowSupported (M : Matrix V V ℝ) (S : Finset V) : Prop :=
+  ∀ u, u ∉ S → ∀ v, M u v = 0
+
+/-- `M` vanishes on the non-edges of `G`. -/
+def GraphSupported (G : SimpleGraph V) (M : Matrix V V ℝ) : Prop :=
+  ∀ u v, u ≠ v → ¬ G.Adj u v → M u v = 0
+
+/-- Compatible edges, for the pair masses below. -/
+def HasFeasiblePairMasses (G : SimpleGraph V) [DecidableRel G.Adj] (z : G.edgeSet → ℝ) :
+    Prop :=
+  ∃ q : G.edgeSet → G.edgeSet → ℝ, (∀ e f, q e f = q f e) ∧
+    (∀ e f, ¬ EdgeCompatible G e f → q e f = 0) ∧ (∀ e f, 0 ≤ q e f) ∧
+    (∀ e f, q e f ≤ 2 * z e * z f) ∧ (∀ e, ∑ f, q e f ≤ z e) ∧
+    (∑ e, z e) - 1 ≤ (∑ e, ∑ f, q e f) / 2
+
+end Graphs
+
+/-! ## Blocks -/
+
+section Blocks
+
+variable {V : Type*} [DecidableEq V]
+
+/-- `S` has no separation of order at most one: no two proper subsets `left`, `right` of `S`
+with union `S`, at most one common vertex, and no edge between `left \ right` and
+`right \ left`. -/
+def Irreducible (G : SimpleGraph V) (S : Finset V) : Prop :=
+  ¬ ∃ left right : Finset V, left ⊂ S ∧ right ⊂ S ∧ left ∪ right = S ∧
+    (left ∩ right).card ≤ 1 ∧
+    ∀ u ∈ left, u ∉ right → ∀ v ∈ right, v ∉ left → ¬ G.Adj u v
+
+/-- `B` is a block of `G` inside `S`: a maximal irreducible subset of `S` with at least two
+vertices. -/
+def IsBlock (G : SimpleGraph V) (S B : Finset V) : Prop :=
+  B ⊆ S ∧ 2 ≤ B.card ∧ Irreducible G B ∧
+    ∀ T : Finset V, B ⊆ T → T ⊆ S → Irreducible G T → T = B
+
+/-- The blocks of `G` inside `S`. -/
+def blocks (G : SimpleGraph V) (S : Finset V) : Finset (Finset V) :=
+  @Finset.filter _ (IsBlock G S) (fun _ => Classical.propDecidable _) S.powerset
+
+/-- The largest order of a block of `G`. -/
+def largestBlockOrder [Fintype V] (G : SimpleGraph V) : ℕ :=
+  (blocks G Finset.univ).sup Finset.card
+
+/-- `G` restricted to `S` is a book with hubs `a`, `b`: every vertex of `S` is adjacent to
+`a` and `b`, and the other vertices of `S` are pairwise non-adjacent. -/
+def BookOn (G : SimpleGraph V) (S : Finset V) (a b : V) : Prop :=
+  a ∈ S ∧ b ∈ S ∧ a ≠ b ∧
+    ∀ u ∈ S, ∀ v ∈ S, G.Adj u v ↔ u ≠ v ∧ (u = a ∨ u = b ∨ v = a ∨ v = b)
+
+/-- Every block of `G` is a book. -/
+def BookBlocks [Fintype V] (G : SimpleGraph V) : Prop :=
+  ∀ B ∈ blocks G Finset.univ, ∃ a b, BookOn G B a b
+
+end Blocks
+
+/-! ## Graph classes and named graphs -/
+
+/-- Chordal graphs: every cycle of length at least four has a chord. -/
+def IsChordal {V : Type*} (G : SimpleGraph V) : Prop :=
+  ∀ ⦃v : V⦄ (c : G.Walk v v), c.IsCycle → 4 ≤ c.length →
+    ∃ x y : V, x ∈ c.support ∧ y ∈ c.support ∧ G.Adj x y ∧ s(x, y) ∉ c.edges
+
+/-- The gem: a path `1 - 2 - 3 - 4` and a vertex `0` adjacent to all of it. -/
+def gem : SimpleGraph (Fin 5) where
+  Adj i j := i ≠ j ∧ (i = 0 ∨ j = 0 ∨ i.val + 1 = j.val ∨ j.val + 1 = i.val)
+  symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.elim (fun a => .inr (.inl a))
+    (fun b => b.elim .inl (fun c => .inr (.inr c.symm)))⟩⟩
+  loopless := ⟨fun _ h => h.1 rfl⟩
+
+instance : DecidableRel gem.Adj := fun i j =>
+  inferInstanceAs (Decidable (i ≠ j ∧ (i = 0 ∨ j = 0 ∨ i.val + 1 = j.val ∨ j.val + 1 = i.val)))
+
+/-- The house: the four-cycle `0 - 1 - 2 - 3` with the roof vertex `4` adjacent to `0` and `1`. -/
+def house : SimpleGraph (Fin 5) where
+  Adj i j := s(i, j) ∈ ({s(0, 1), s(0, 3), s(1, 2), s(2, 3), s(0, 4), s(1, 4)} :
+    Finset (Sym2 (Fin 5)))
+  symm := ⟨fun i j h => (Sym2.eq_swap : s(i, j) = s(j, i)) ▸ h⟩
+  loopless := ⟨(of_decide_eq_true rfl : ∀ i : Fin 5, ¬ s(i, i) ∈ ({s(0, 1), s(0, 3), s(1, 2),
+    s(2, 3), s(0, 4), s(1, 4)} : Finset (Sym2 (Fin 5))))⟩
+
+instance : DecidableRel house.Adj := fun i j =>
+  inferInstanceAs (Decidable (s(i, j) ∈ ({s(0, 1), s(0, 3), s(1, 2), s(2, 3), s(0, 4),
+    s(1, 4)} : Finset (Sym2 (Fin 5)))))
+
+/-- The four-cycle `C₄` on `Fin 4`: `i ~ j` iff `i + j` is odd (edges `01, 12, 23, 30`). -/
+def square : SimpleGraph (Fin 4) where
+  Adj i j := (i.val + j.val) % 2 = 1
+  symm := ⟨fun i j h => (congrArg (· % 2) (Nat.add_comm j.val i.val)).trans h⟩
+  loopless := ⟨(of_decide_eq_true rfl : ∀ i : Fin 4, ¬ (i.val + i.val) % 2 = 1)⟩
+
+instance : DecidableRel square.Adj := fun i j =>
+  inferInstanceAs (Decidable ((i.val + j.val) % 2 = 1))
+
+/-- `G` has no subgraph isomorphic to `K₄` (embeddings are induced). -/
+def NoK4 {V : Type*} (G : SimpleGraph V) : Prop :=
+  ¬ Nonempty ((⊤ : SimpleGraph (Fin 4)) ↪g G)
+
+/-- `G` has no induced gem. -/
+def NoGem {V : Type*} (G : SimpleGraph V) : Prop :=
+  ¬ Nonempty (gem ↪g G)
+
+/-- The book on the two hubs `inl false`, `inl true` with leaves `inr i`. -/
+def bookGraph {ι : Type*} : SimpleGraph (Bool ⊕ ι) where
+  Adj u v := match u, v with
+    | .inl i, .inl j => i ≠ j
+    | .inl _, .inr _ => True
+    | .inr _, .inl _ => True
+    | .inr _, .inr _ => False
+  symm := ⟨fun
+    | .inl _, .inl _, h => Ne.symm h
+    | .inl _, .inr _, _ => trivial
+    | .inr _, .inl _, _ => trivial
+    | .inr _, .inr _, h => h⟩
+  loopless := ⟨fun
+    | .inl _, h => h rfl
+    | .inr _, h => h⟩
+
+/-- The path with two edges `0 - 1`, `0 - 2`. -/
+def path : SimpleGraph (Fin 3) where
+  Adj i j := (i = 0 ∧ j ≠ 0) ∨ (j = 0 ∧ i ≠ 0)
+  symm := ⟨fun _ _ h => h.symm⟩
+  loopless := ⟨fun _ h => h.elim (fun a => a.2 a.1) (fun a => a.2 a.1)⟩
+
+instance : DecidableRel path.Adj := fun i j =>
+  inferInstanceAs (Decidable ((i = 0 ∧ j ≠ 0) ∨ (j = 0 ∧ i ≠ 0)))
+
+/-- `G` is isomorphic to `K_{2,m}` for some `m ≥ 2`. -/
+def HasWidthTwoModel {V : Type*} (G : SimpleGraph V) : Prop :=
+  ∃ m : ℕ, 2 ≤ m ∧ Nonempty (completeBipartiteGraph (Fin 2) (Fin m) ≃g G)
+
+/-! ## Scalar functions -/
+
+/-- `U(ρ, θ) = (1 - θ)^ρ`. -/
+def c4U (ρ θ : ℝ) : ℝ := (1 - θ) ^ ρ
+/-- `V(ρ, θ) = θ^ρ`. -/
+def c4V (ρ θ : ℝ) : ℝ := θ ^ ρ
+/-- The radicand `U² + 4UV - 4V²`. -/
+def c4Radicand (ρ θ : ℝ) : ℝ := (c4U ρ θ) ^ 2 + 4 * c4U ρ θ * c4V ρ θ - 4 * (c4V ρ θ) ^ 2
+/-- The ray denominator `U + 2V + √(U² + 4UV - 4V²)` of the four-cycle curve. -/
+def rayDenom (ρ θ : ℝ) : ℝ := c4U ρ θ + 2 * c4V ρ θ + Real.sqrt (c4Radicand ρ θ)
 
 /-- `P(λ) = 2λ⁴ + 9λ³ + 6λ² + 4λ - 8`. -/
 def gemP (l : ℝ) : ℝ :=
   2 * l ^ 4 + 9 * l ^ 3 + 6 * l ^ 2 + 4 * l - 8
 
-/-- `Q(v) = 4v⁴ + 171v³ - 1367v² + 3684v - 3436`. -/
-def gemQ (v : ℝ) : ℝ :=
-  4 * v ^ 4 + 171 * v ^ 3 - 1367 * v ^ 2 + 3684 * v - 3436
+/-- `H(λ) = 2 + λ - λ² + 2λ³/(λ+2)²`. -/
+def gemH (l : ℝ) : ℝ :=
+  2 + l - l ^ 2 + 2 * l ^ 3 / (l + 2) ^ 2
 
-/-! ## The house -/
+/-! ## Chernoff bound -/
 
-/-- `h = √2`. -/
-def houseH : ℝ := Real.sqrt 2
-/-- `y = (3h - 4)/2`. -/
-def houseY : ℝ := (3 * houseH - 4) / 2
-/-- `t_* = h - 1`. -/
-def houseT : ℝ := houseH - 1
-/-- `V = 20 - 12h`. -/
-def houseV : ℝ := 20 - 12 * houseH
+/-- The score `∑_{e ∈ M} c_e` of an outcome. -/
+def score {E Ω : Type*} (states : Ω → Finset E) (c : E → ℝ) (ω : Ω) : ℝ :=
+  ∑ e ∈ states ω, c e
 
-/-- `D = p + q + pq`. -/
-def houseD (p q : ℝ) : ℝ := p + q + p * q
+/-- The mean `∑_e z_e c_e`. -/
+def mean {E : Type*} [Fintype E] (z c : E → ℝ) : ℝ := ∑ e, z e * c e
 
-/-- `B = √(pq(1-p)(1-q))`. -/
-def houseB (p q : ℝ) : ℝ :=
-  Real.sqrt (p * q * (1 - p) * (1 - q))
+/-- The probability that the score is at least `b`. -/
+def tailMass {E Ω : Type*} [Fintype Ω] (states : Ω → Finset E) (w : Ω → ℝ) (c : E → ℝ)
+    (b : ℝ) : ℝ :=
+  ∑ ω, if b ≤ score states c ω then w ω else 0
 
-/-- The scalar house objective `S(t,p,q) = 3 - pq - D t² + 2 B t`. -/
-def houseSide (t p q : ℝ) : ℝ :=
-  3 - p * q - houseD p q * t ^ 2 + 2 * houseB p q * t
+/-! ## Statements
 
-/-- The Euclidean inner product on `ℝ³`. -/
-def houseDot (v w : ℝ × ℝ × ℝ) : ℝ :=
-  v.1 * w.1 + v.2.1 * w.2.1 + v.2.2 * w.2.2
+`G` is a finite simple graph on a finite type `V` (possibly empty). Exponents `r` are real. -/
 
-/-- The five coordinate vectors of the attaining house configuration. -/
-def houseU1 : ℝ × ℝ × ℝ :=
-  (0, Real.sqrt houseY, Real.sqrt (1 - houseY))
+section Statements
 
-/-- The second witness vector. -/
-def houseU2 : ℝ × ℝ × ℝ :=
-  (Real.sqrt houseY * Real.sqrt (1 - houseT ^ 2),
-    -Real.sqrt houseY * houseT, Real.sqrt (1 - houseY))
+variable {V : Type*} [Fintype V] [DecidableEq V]
 
-/-- The third witness vector. -/
-def houseU3 : ℝ × ℝ × ℝ := (1, 0, 0)
-/-- The fourth witness vector. -/
-def houseU4 : ℝ × ℝ × ℝ :=
-  (houseT, Real.sqrt (1 - houseT ^ 2), 0)
-/-- The fifth witness vector. -/
-def houseU5 : ℝ × ℝ × ℝ := (0, 0, 1)
+/-! ### Section 2: allocation, compactness and block locality -/
 
-/-! ## The pentagon -/
-
-/-- The full-support pentagon slack `F₅ = 1 - ∑ z_i + 2 ∑ z_i z_{i+2}` (indices mod 5). -/
-def pentagonSlack (a b c d e : ℝ) : ℝ :=
-  1 - (a + b + c + d + e) + 2 * (a * c + a * d + b * d + b * e + c * e)
-
-end BlockAllocation
-
-/-! # Statements -/
-
-namespace BlockAllocation
-
-/-! ## Allocation (Section 2: Lemma 2.1, deterministic selection, Theorem 2.2, Lemma 2.6) -/
-
-/-- Heterogeneous power budgets: nonnegative diagonal masses `d b` with total at most one stay
-a budget after raising each to its own exponent `p b ≥ 1` (in the paper `p b = r_b / 2`). -/
-theorem heterogeneous_rpow_budget {B : Type*} [Fintype B] (d p : B → ℝ)
-    (hd : ∀ b, 0 ≤ d b) (hbudget : ∑ b, d b ≤ 1) (hp : ∀ b, 1 ≤ p b) :
-    (∀ b, 0 ≤ (d b) ^ (p b)) ∧ (∑ b, (d b) ^ (p b)) ≤ 1 := by
-  sorry
-
-/-- Lemma 2.1 (first moment): under independent categorical vertex labels, the expected
-allocated coordinate of an edge with distinct endpoints is `∑_b α_{ub} α_{vb} q^b_e`. -/
-theorem allocated_barycenter {B V E : Type*} [Fintype B] [Fintype V] [DecidableEq B]
-    [DecidableEq V] (α : V → B → ℝ) (q : B → E → ℝ)
-    (left right : E → V) (hdistinct : ∀ e, left e ≠ right e) (e : E) :
-    (∑ choice : V → Option B,
-      independentWeight (fun v => categoricalWeight (α v)) choice *
-        allocatedCoordinate q left right choice e) =
-      targetCoordinate α q left right e := by
-  sorry
-
-/-- Deterministic selection: for nonnegative budgets with `∑_b α_{vb} ≤ 1` and every real
-(signed) edge weight `w`, some assignment has allocated objective at least the target. -/
-theorem allocated_signed_selection {B V E : Type*} [Fintype B] [Fintype V] [Fintype E]
-    [DecidableEq B] [DecidableEq V] (α : V → B → ℝ) (q : B → E → ℝ)
-    (left right : E → V) (hdistinct : ∀ e, left e ≠ right e)
-    (hα : ∀ v b, 0 ≤ α v b) (hbudget : ∀ v, ∑ b, α v b ≤ 1) (w : E → ℝ) :
-    ∃ choice : V → Option B,
-      (∑ e, w e * targetCoordinate α q left right e) ≤
-        ∑ e, w e * allocatedCoordinate q left right choice e := by
-  sorry
-
-/-- Theorem 2.2 (categorical composition): local Poisson matching laws with marginals `z b`,
-supported on matchings, compose through the categorical vertex labels into a Poisson law with
-exact marginals `∑_b α_{ub} α_{vb} z^b_e`, all of whose outcomes are matchings. -/
-theorem categorical_composition {B V E S : Type*} [Fintype B] [Fintype V] [Fintype E]
-    [Fintype S] [DecidableEq B] [DecidableEq V] [DecidableEq E] (α : V → B → ℝ)
+/-- Theorem 2.2 on a graph: vertex budgets `α v b ≥ 0` with `∑_b α v b ≤ 1` allocate
+Poisson-admissible local vectors `z b` into the Poisson-admissible vector
+`e ↦ ∑_b α_{left e, b} α_{right e, b} z_b(e)`. -/
+theorem poissonAdmissible_allocate {B : Type*} [Fintype B] [DecidableEq B]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (α : V → B → ℝ)
     (hα : ∀ v b, 0 ≤ α v b) (hbudget : ∀ v, ∑ b, α v b ≤ 1)
-    (states : B → S → Finset E) (left right : E → V)
-    (hdistinct : ∀ e, left e ≠ right e)
-    (hmatch : ∀ b s, matchingSupport (fun v e => v ∈ ({left e, right e} : Finset V))
-      (fun e => e ∈ states b s))
-    (z : B → E → ℝ) (laws : ∀ b, HasPoissonLaw (states b) (z b)) :
-    HasPoissonLaw
-      (fun ω : (V → Option B) × (B → S) =>
-        gluedState states (fun e => {left e, right e}) ω.1 ω.2)
-      (targetCoordinate α z left right) ∧
-    ∀ ω : (V → Option B) × (B → S),
-      matchingSupport (fun v e => v ∈ ({left e, right e} : Finset V))
-        (fun e => e ∈ gluedState states (fun e => {left e, right e}) ω.1 ω.2) := by
+    (z : B → G.edgeSet → ℝ) (hz : ∀ b, PoissonAdmissible G (z b)) :
+    PoissonAdmissible G (fun e =>
+      ∑ b, α (edgeLeft G e) b * α (edgeRight G e) b * z b e) := by
   sorry
 
-/-- Signed selection by an actual supported correlation matrix: for supplied supported
-correlation matrices `R b` of `G` and budgets `α`, some supported correlation matrix `T` of
-`G` has signed squared objective at least the allocated target. -/
-theorem exists_supported_signed_selection {B V E : Type*} [Fintype B] [Fintype V]
-    [Fintype E] [DecidableEq B] [DecidableEq V] (G : SimpleGraph V)
-    (R : B → Matrix V V ℝ) (hR : ∀ b, SupportedCorrelation G (R b))
-    (α : V → B → ℝ) (hα : ∀ v b, 0 ≤ α v b)
-    (hbudget : ∀ v, ∑ b, α v b ≤ 1)
-    (left right : E → V) (hdistinct : ∀ e, left e ≠ right e) (w : E → ℝ) :
-    ∃ T : Matrix V V ℝ, SupportedCorrelation G T ∧
-      (∑ e, w e * targetCoordinate α
-        (fun b e => (R b (left e) (right e)) ^ 2) left right e) ≤
-      ∑ e, w e * (T (left e) (right e)) ^ 2 := by
+/-- Lemma 2.5: the Poisson-admissible vectors form a compact set. -/
+theorem isCompact_poissonAdmissible (G : SimpleGraph V) [DecidableRel G.Adj] :
+    IsCompact {z | PoissonAdmissible G z} := by
   sorry
 
-/-- The common budget principle: the same supplied matrices and budgets give a feasible signed
-selection, a composed Poisson law with marginals `∑_b α_{ub} α_{vb} ρ_b (R^b_e)²` from local
-laws with marginals `ρ_b (R^b_e)²`, and matching support of every composed outcome. -/
-theorem supported_common_budget_principle {B V E S : Type*} [Fintype B] [Fintype V]
-    [Fintype E] [Fintype S] [DecidableEq B] [DecidableEq V] [DecidableEq E]
-    (G : SimpleGraph V) (R : B → Matrix V V ℝ)
-    (hR : ∀ b, SupportedCorrelation G (R b))
-    (α : V → B → ℝ) (hα : ∀ v b, 0 ≤ α v b)
-    (hbudget : ∀ v, ∑ b, α v b ≤ 1)
-    (left right : E → V) (hdistinct : ∀ e, left e ≠ right e)
-    (states : B → S → Finset E)
-    (hmatch : ∀ b s, matchingSupport (fun v e => v ∈ ({left e, right e} : Finset V))
-      (fun e => e ∈ states b s))
-    (ρ : B → ℝ)
-    (laws : ∀ b, HasPoissonLaw (states b)
-      (fun e => ρ b * (R b (left e) (right e)) ^ 2)) (w : E → ℝ) :
-    (∃ T : Matrix V V ℝ, SupportedCorrelation G T ∧
-      (∑ e, w e * targetCoordinate α
-        (fun b e => (R b (left e) (right e)) ^ 2) left right e) ≤
-        ∑ e, w e * (T (left e) (right e)) ^ 2) ∧
-    HasPoissonLaw
-      (fun ω : (V → Option B) × (B → S) =>
-        gluedState states (fun e => {left e, right e}) ω.1 ω.2)
-      (targetCoordinate α (fun b e => ρ b * (R b (left e) (right e)) ^ 2) left right) ∧
-    (∀ ω : (V → Option B) × (B → S),
-      matchingSupport (fun v e => v ∈ ({left e, right e} : Finset V))
-        (fun e => e ∈ gluedState states (fun e => {left e, right e}) ω.1 ω.2)) := by
+/-- Lemma 2.5: thinning, `0 ≤ y ≤ z` with `z` admissible gives `y` admissible. -/
+theorem poissonAdmissible_downward (G : SimpleGraph V) [DecidableRel G.Adj]
+    {z y : G.edgeSet → ℝ} (hz : PoissonAdmissible G z) (hy₀ : ∀ e, 0 ≤ y e)
+    (hyz : ∀ e, y e ≤ z e) :
+    PoissonAdmissible G y := by
   sorry
 
-/-! ## Gram split at a cut vertex (Lemma 2.6, one cut) -/
-
-/-- A cut-vertex Gram split: if the families `U` and `W` are orthogonal, every `x` splits as
-`p + q` with `p` in the span of `U`, `q ⟂ U`, `p ⟂ W`, preserving the inner products of `x`
-with `U` (by `p`) and with `W` (by `q`), and `‖p‖² + ‖q‖² = ‖x‖²`. -/
-theorem exists_gram_cut_split {ι κ H : Type*} [Fintype ι] [NormedAddCommGroup H]
-    [InnerProductSpace ℝ H] (U : ι → H) (W : κ → H) (x : H)
-    (hcross : ∀ i j, inner ℝ (U i) (W j) = 0) :
-    ∃ p q : H,
-      x = p + q ∧ p ∈ Submodule.span ℝ (Set.range U) ∧
-      (∀ i, inner ℝ q (U i) = 0) ∧
-      (∀ j, inner ℝ p (W j) = 0) ∧
-      (∀ i, inner ℝ p (U i) = inner ℝ x (U i)) ∧
-      (∀ j, inner ℝ q (W j) = inner ℝ x (W j)) ∧
-      inner ℝ p q = 0 ∧ ‖p‖ ^ 2 + ‖q‖ ^ 2 = ‖x‖ ^ 2 := by
+/-- Lemma 2.5: the retention factors of the powered image form the closed interval
+`[0, κ_r(G)]` (the supremum is attained). -/
+theorem retentionFactors_eq_Icc (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℝ) :
+    retentionFactors G (poweredImage G r) = Set.Icc 0 (kappa G r) := by
   sorry
 
-/-- The unit version: for `‖x‖ = 1` the two diagonal budgets `‖p‖², ‖q‖²` are nonnegative and
-sum to one. -/
-theorem exists_unit_gram_cut_split {ι κ H : Type*} [Fintype ι] [NormedAddCommGroup H]
-    [InnerProductSpace ℝ H] (U : ι → H) (W : κ → H) (x : H)
-    (hcross : ∀ i j, inner ℝ (U i) (W j) = 0) (hx : ‖x‖ = 1) :
-    ∃ p q : H,
-      x = p + q ∧
-      (∀ i, inner ℝ q (U i) = 0) ∧
-      (∀ j, inner ℝ p (W j) = 0) ∧
-      (∀ i, inner ℝ p (U i) = inner ℝ x (U i)) ∧
-      (∀ j, inner ℝ q (W j) = inner ℝ x (W j)) ∧
-      inner ℝ p q = 0 ∧
-      0 ≤ ‖p‖ ^ 2 ∧ 0 ≤ ‖q‖ ^ 2 ∧
-      ‖p‖ ^ 2 + ‖q‖ ^ 2 = 1 ∧ ‖p‖ ^ 2 ≤ 1 ∧ ‖q‖ ^ 2 ≤ 1 := by
+/-- Lemma 2.6: every PSD matrix supported on the edges of `G` is a nonnegative diagonal plus a
+sum of PSD matrices, one supported on each block. -/
+theorem exists_block_psd_decomposition (G : SimpleGraph V) (M : Matrix V V ℝ)
+    (hM : M.PosSemidef) (hG : GraphSupported G M) :
+    ∃ (D : Matrix V V ℝ) (P : Finset V → Matrix V V ℝ),
+      D.PosSemidef ∧ (∀ u v, u ≠ v → D u v = 0) ∧
+      (∀ B, (P B).PosSemidef) ∧ (∀ B, RowSupported (P B) B) ∧
+      (∀ B, GraphSupported G (P B)) ∧
+      M = D + ∑ B ∈ blocks G Finset.univ, P B := by
   sorry
 
-/-! ## The square (Corollary 4.5, Theorem 4.6) -/
-
-/-- Corollary 4.5: a nonnegative vector `z` on the edges of the four-cycle is
-Poisson-admissible iff `z₀ + z₁ + z₂ + z₃ - 1 ≤ cap(z₀, z₂) + cap(z₁, z₃)`. -/
-theorem c4_poisson_iff_capacity (z : Fin 4 → ℝ) (hz : ∀ e, 0 ≤ z e) :
-    HasPoissonLaw c4State z ↔
-      z 0 + z 1 + z 2 + z 3 - 1 ≤
-        pairCapacity (z 0) (z 2) + pairCapacity (z 1) (z 3) := by
+/-- Proposition 2.7: `G` is universally rational iff every block (as an induced subgraph) is. -/
+theorem universallyRational_iff_induced_blocks (G : SimpleGraph V) [DecidableRel G.Adj] :
+    UniversallyRational G ↔
+      ∀ B ∈ blocks G Finset.univ, UniversallyRational (G.induce (B : Set V)) := by
   sorry
 
-/-- Theorem 4.6 (retention): for every point `z` of the matching polytope of the four-cycle
-(nonnegative, adjacent sums at most one), `(7/8) z` is Poisson-admissible. -/
-theorem c4_budget_seven_eighths_poisson (z : Fin 4 → ℝ)
-    (hz : ∀ e, 0 ≤ z e)
-    (h01 : z 0 + z 1 ≤ 1) (h12 : z 1 + z 2 ≤ 1)
-    (h23 : z 2 + z 3 ≤ 1) (h30 : z 3 + z 0 ≤ 1) :
-    HasPoissonLaw c4State (fun e => (7 / 8) * z e) := by
+/-- Corollary 2.9: for `r ≥ 2` the retention constant is the minimum over the blocks. -/
+theorem kappa_eq_min_induced_blocks (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℝ)
+    (hr : 2 ≤ r) (hne : (blocks G (Finset.univ : Finset V)).Nonempty) :
+    kappa G r = (blocks G Finset.univ).inf' hne (fun B => kappa (G.induce (B : Set V)) r) := by
   sorry
 
-/-- Theorem 4.6 (sharpness): for `7/8 < t ≤ 1`, the vector `t (5/7, 2/7, 5/7, 2/7)` is not
-Poisson-admissible. -/
-theorem c4_no_law_above_retention (t : ℝ) (ht : 7 / 8 < t) (ht1 : t ≤ 1) :
-    ¬ HasPoissonLaw c4State (c4Alternating ((5 / 7) * t) ((2 / 7) * t)) := by
+/-- Corollary 2.9, empty case: without blocks (no edges) the constant is one. -/
+theorem kappa_eq_one_of_no_blocks (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℝ)
+    (h : blocks G (Finset.univ : Finset V) = ∅) : kappa G r = 1 := by
   sorry
 
-/-- Theorem 4.6 on `Q₂(C₄)`: for unit vectors with `v₀ ⟂ v₂` and `v₁ ⟂ v₃`, `7/8` of the
-squared edge correlations is Poisson-admissible. -/
-theorem c4_gram_seven_eighths_poisson {H : Type*} [NormedAddCommGroup H]
-    [InnerProductSpace ℝ H] (v : Fin 4 → H)
-    (hunit : ∀ i, ‖v i‖ = 1)
-    (h02 : inner ℝ (v 0) (v 2) = 0) (h13 : inner ℝ (v 1) (v 3) = 0) :
-    HasPoissonLaw c4State (fun e => (7 / 8) * c4GramSquares v e) := by
+/-- Example 2.4: the Poisson-admissible vectors of the four-cycle do not form a convex set. -/
+theorem square_poissonAdmissible_not_convex :
+    ¬ Convex ℝ {z : square.edgeSet → ℝ | PoissonAdmissible square z} := by
   sorry
 
-/-- Theorem 4.6 (sharp Gram witness): from any orthonormal pair there are unit vectors on the
-four-cycle with squared correlations `(5/7, 2/7, 5/7, 2/7)` such that no factor `t ∈ (7/8, 1]`
-of them is Poisson-admissible. -/
-theorem c4_sharp_gram_witness {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    (e f : H) (he : ‖e‖ = 1) (hf : ‖f‖ = 1) (hef : inner ℝ e f = 0) :
-    ∃ v : Fin 4 → H,
-      (∀ i, ‖v i‖ = 1) ∧
-      inner ℝ (v 0) (v 2) = 0 ∧ inner ℝ (v 1) (v 3) = 0 ∧
-      c4GramSquares v = c4Alternating (5 / 7) (2 / 7) ∧
-      ∀ t : ℝ, 7 / 8 < t → t ≤ 1 →
-        ¬ HasPoissonLaw c4State (fun i => t * c4GramSquares v i) := by
+/-! ### Section 3: rationality -/
+
+open Matrix in
+/-- Lemma 3.1 / Lemma C.1: the two-vector diagonal coupling problem over unit vectors has a
+global maximizer `(u, v)` with joint support of size at most two. -/
+theorem exists_two_coordinate_matrix_maximum {ι : Type*} [Fintype ι] [DecidableEq ι]
+    [Nonempty ι] (a b d : ι → ℝ) (c : ℝ) :
+    ∃ u v : ι → ℝ,
+      ‖(WithLp.toLp 2 u : EuclideanSpace ℝ ι)‖ = 1 ∧
+      ‖(WithLp.toLp 2 v : EuclideanSpace ℝ ι)‖ = 1 ∧
+      (Finset.univ.filter (fun i => u i ≠ 0 ∨ v i ≠ 0)).card ≤ 2 ∧
+      ∀ x y : ι → ℝ,
+        ‖(WithLp.toLp 2 x : EuclideanSpace ℝ ι)‖ = 1 →
+        ‖(WithLp.toLp 2 y : EuclideanSpace ℝ ι)‖ = 1 →
+        x ⬝ᵥ (Matrix.diagonal a *ᵥ x) +
+          (y ⬝ᵥ (Matrix.diagonal b *ᵥ y) + c * (x ⬝ᵥ (Matrix.diagonal d *ᵥ y)) ^ 2) ≤
+        u ⬝ᵥ (Matrix.diagonal a *ᵥ u) +
+          (v ⬝ᵥ (Matrix.diagonal b *ᵥ v) + c * (u ⬝ᵥ (Matrix.diagonal d *ᵥ v)) ^ 2) := by
   sorry
 
-/-! ## Books (Proposition 4.1, lower bound) -/
-
-/-- One third of the squared Gram coordinates of a book (unit spine vectors `u, v`, orthonormal
-leaves) is Poisson-admissible, by a law on at most one edge. -/
-theorem book_one_third_poisson {ι H : Type*} [Fintype ι] [DecidableEq ι]
-    [NormedAddCommGroup H] [InnerProductSpace ℝ H] (u v : H) (leaves : ι → H)
-    (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (hleaves : Orthonormal ℝ leaves) :
-    HasPoissonLaw singleState
-      (fun e : BookEdge ι => bookSquares u v leaves e / 3) := by
+/-- Theorem 3.5: for a chordal graph, universal rationality, rational optimizers, book blocks,
+and the absence of `K₄` and of the gem are equivalent. -/
+theorem chordal_four_conditions {G : SimpleGraph V} [DecidableRel G.Adj] (hch : IsChordal G) :
+    (UniversallyRational G ↔ RationalOptimizers G) ∧
+    (UniversallyRational G ↔ BookBlocks G) ∧
+    (UniversallyRational G ↔ NoK4 G ∧ NoGem G) := by
   sorry
 
-/-- The same for the powered coordinates `|⟨·,·⟩|^r` with real `r ≥ 2`. -/
-theorem book_power_one_third_poisson {ι H : Type*} [Fintype ι] [DecidableEq ι]
-    [NormedAddCommGroup H] [InnerProductSpace ℝ H] (r : ℝ) (hr : 2 ≤ r)
-    (u v : H) (leaves : ι → H)
-    (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (hleaves : Orthonormal ℝ leaves) :
-    HasPoissonLaw singleState
-      (fun e : BookEdge ι => bookPowers r u v leaves e / 3) := by
+/-- Theorem 3.5: a chordal graph whose blocks are not all books has a weight vector with
+entries in `{-1, 0, 1}` and irrational optimum. -/
+theorem ternary_irrational_of_not_bookBlocks {G : SimpleGraph V} [DecidableRel G.Adj]
+    (hch : IsChordal G) (h : ¬ BookBlocks G) : TernaryIrrationalWitness G := by
   sorry
 
-/-! ## The gem (Appendix A, scalar part) -/
-
-/-- The uniform scalar bound of Appendix A.2: every scalar tuple satisfying the displayed
-constraints has objective at most `H(λ)`. -/
-theorem gem_objective_le (l p q y : ℝ)
-    (hl : 0 < l) (hp : 0 ≤ p) (hq : 0 ≤ q) (hy : 0 ≤ y)
-    (hpq : y ^ 2 ≤ p * q) (hlp : p ≤ l ^ 2) (hlq : q ≤ l ^ 2)
-    (hdet : (l ^ 2 - p) * (l ^ 2 - q) = y ^ 2 * (l + 1) ^ 2) :
-    2 - p - q - y ^ 2 + l ≤ gemH l := by
+/-- Proposition 3.6: the house has integer weights in `{-1, 0, 1, 2}` with optimum
+`20 - 12 √2`. -/
+theorem house_integer_witness :
+    ∃ w : house.edgeSet → ℚ, (∀ e, w e ∈ ({-1, 0, 1, 2} : Set ℚ)) ∧
+      phi house (fun e => (w e : ℝ)) = 20 - 12 * Real.sqrt 2 := by
   sorry
 
-/-- The elimination identity (A.10): a root `λ ≠ -2` of `P` gives a root `H(λ)` of `Q`. -/
-theorem gemQ_gemH_eq_zero (l : ℝ) (hl : l ≠ -2) (hp : gemP l = 0) :
-    gemQ (gemH l) = 0 := by
+/-- Proposition 3.6: the house is not universally rational. -/
+theorem house_not_universallyRational : ¬ UniversallyRational house := by
   sorry
 
-/-- Corollary A.2: `P` has exactly one nonnegative root, and every nonnegative root `λ` has
-`13/20 < λ < 2/3`, `9/4 < H(λ) < 5/2` and `H(λ)` irrational. -/
-theorem gem_positive_root_endpoint :
-    (∃! l : ℝ, 0 ≤ l ∧ gemP l = 0) ∧
-    ∀ l : ℝ, 0 ≤ l → gemP l = 0 →
-      (13 / 20 < l ∧ l < 2 / 3) ∧ (9 / 4 < gemH l ∧ gemH l < 5 / 2) ∧
-        Irrational (gemH l) := by
+/-- Table 1: complete graphs `K_n` with `n ≥ 4` are not universally rational. -/
+theorem complete_not_universallyRational {n : ℕ} (hn : 4 ≤ n) :
+    ¬ UniversallyRational (⊤ : SimpleGraph (Fin n)) := by
   sorry
 
-/-! ## The house (Appendix C.3, scalar part) -/
+/-! ### Section 4: matching number two, books, the four-cycle, the pentagon, `K_{2,m}` -/
 
-/-- The sum-of-squares identity `D (V - S) = (Dt - B)² + 2q (p - y)² + 2p (q - y)²` on
-`0 ≤ p, q ≤ 1`. -/
-theorem house_global_sos (t p q : ℝ)
-    (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hq0 : 0 ≤ q) (hq1 : q ≤ 1) :
-    houseD p q * (houseV - houseSide t p q) =
-      (houseD p q * t - houseB p q) ^ 2 +
-        2 * q * (p - houseY) ^ 2 + 2 * p * (q - houseY) ^ 2 := by
+/-- Lemma 4.2: if `ν(G) ≤ 2`, the compatible-pair mass `∑_{e ∼ f} b_e b_f / 2` is at most
+`(∑ b)² / 4` for `b ≥ 0`. -/
+theorem graph_weighted_compatibility_bound (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hnu : matchingNumber G ≤ 2) (b : G.edgeSet → ℝ) (hb : ∀ e, 0 ≤ b e) :
+    (∑ e, ∑ f, if EdgeCompatible G e f then b e * b f else 0) / 2 ≤ (∑ e, b e) ^ 2 / 4 := by
   sorry
 
-/-- The scalar house maximum: `S(t,p,q) ≤ V = 20 - 12√2` on `0 ≤ p, q ≤ 1`, attained at
-`(t_*, y, y)`, and `V` is irrational. -/
-theorem house_scalar_maximum_from_sos :
-    (∀ t p q : ℝ, 0 ≤ p → p ≤ 1 → 0 ≤ q → q ≤ 1 →
-      houseSide t p q ≤ houseV) ∧
-    houseSide houseT houseY houseY = houseV ∧ Irrational houseV := by
+/-- Theorem 4.3: if `ν(G) ≤ 2`, a vector `z ≥ 0` is Poisson-admissible iff it has feasible pair
+masses. -/
+theorem graph_poisson_iff_pair_capacities (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hnu : matchingNumber G ≤ 2) (z : G.edgeSet → ℝ) (hz : ∀ e, 0 ≤ z e) :
+    PoissonAdmissible G z ↔ HasFeasiblePairMasses G z := by
   sorry
 
-/-- The scalar equality case: on `0 ≤ p, q ≤ 1`, `S(t,p,q) = V` iff `(p, q, t) = (y, y, t_*)`. -/
-theorem house_scalar_equality_iff (t p q : ℝ)
-    (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hq0 : 0 ≤ q) (hq1 : q ≤ 1) :
-    houseSide t p q = houseV ↔ p = houseY ∧ q = houseY ∧ t = houseT := by
+/-- Proposition 4.1: a book with at least one leaf has `κ_r = 1/3` for every `r ≥ 2`. -/
+theorem kappa_book {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    [DecidableRel (@bookGraph ι).Adj] (r : ℝ) (hr : 2 ≤ r) :
+    kappa (@bookGraph ι) r = 1 / 3 := by
   sorry
 
-/-- The attaining house configuration: five unit vectors in `ℝ³`, orthogonal on the four
-non-edges `13, 24, 35, 45`, with objective
-`-⟨u₁,u₂⟩² + ⟨u₁,u₄⟩² + ⟨u₂,u₃⟩² + 2⟨u₁,u₅⟩² + 2⟨u₂,u₅⟩² = V`. -/
-theorem house_coordinate_witness :
-    (houseDot houseU1 houseU1 = 1 ∧ houseDot houseU2 houseU2 = 1 ∧
-      houseDot houseU3 houseU3 = 1 ∧ houseDot houseU4 houseU4 = 1 ∧
-      houseDot houseU5 houseU5 = 1) ∧
-    (houseDot houseU1 houseU3 = 0 ∧ houseDot houseU2 houseU4 = 0 ∧
-      houseDot houseU3 houseU5 = 0 ∧ houseDot houseU4 houseU5 = 0) ∧
-    -(houseDot houseU1 houseU2) ^ 2 + (houseDot houseU1 houseU4) ^ 2 +
-      (houseDot houseU2 houseU3) ^ 2 + 2 * (houseDot houseU1 houseU5) ^ 2 +
-      2 * (houseDot houseU2 houseU5) ^ 2 = houseV := by
+/-- Proposition 4.1: the book without leaves (a single edge) has `κ_r = 1` for `r ≥ 0`. -/
+theorem kappa_book_no_leaves {ι : Type*} [Fintype ι] [DecidableEq ι] [IsEmpty ι]
+    [DecidableRel (@bookGraph ι).Adj] (r : ℝ) (hr : 0 ≤ r) :
+    kappa (@bookGraph ι) r = 1 := by
   sorry
 
-/-! ## Pentagon and width-two certificates (Appendix D) -/
-
-/-- The four-edge pentagon numerator identity `x F₄ = uv + acv + bdu + ad(1 - 3bc)` with
-`x = 1 - b - c`, `u = x - a(1-c)`, `v = x - d(1-b)`. -/
-theorem c5_four_edge_numerator (a b c d : ℝ) :
-    (1 - b - c) * ((1 - b - c) - a * (1 - 2 * c) - d * (1 - 2 * b) + 2 * a * d) =
-      ((1 - b - c) - a * (1 - c)) * ((1 - b - c) - d * (1 - b)) +
-        c * a * ((1 - b - c) - d * (1 - b)) +
-        b * d * ((1 - b - c) - a * (1 - c)) + a * d * (1 - 3 * b * c) := by
+/-- Theorem 4.6: the four-cycle has `κ_2 = 7/8`. -/
+theorem kappa_square_two : kappa square 2 = 7 / 8 := by
   sorry
 
-/-- The four-edge pentagon inequality `F₄ ≥ 0` for `a, b, c, d ≥ 0` and `x, u, v ≥ 0`,
-including the boundary `x = 0`. -/
-theorem c5_four_edge_nonneg (a b c d : ℝ)
-    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d)
-    (hx : 0 ≤ 1 - b - c)
-    (hu : 0 ≤ (1 - b - c) - a * (1 - c))
-    (hv : 0 ≤ (1 - b - c) - d * (1 - b)) :
-    0 ≤ (1 - b - c) - a * (1 - 2 * c) - d * (1 - 2 * b) + 2 * a * d := by
+/-- Theorem 4.7: for `r ≥ 2`, `κ_r(C₄) = 2 / max_{θ ∈ [0, 1/2]} D_{r/2}(θ)`. -/
+theorem kappa_square_eq_two_div_max (r : ℝ) (hr : 2 ≤ r) :
+    kappa square r = 2 / sSup (rayDenom (r / 2) '' Set.Icc 0 (1 / 2)) := by
   sorry
 
-/-- Full support: `F₅ ≥ 0` when all coordinates are nonnegative and all five cyclically adjacent
-sums are at most `1/2`. -/
-theorem c5_full_support_nonneg (a b c d e : ℝ)
-    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d) (he : 0 ≤ e)
-    (hab : a + b ≤ 1 / 2) (hbc : b + c ≤ 1 / 2) (hcd : c + d ≤ 1 / 2)
-    (hde : d + e ≤ 1 / 2) (hea : e + a ≤ 1 / 2) :
-    0 ≤ pentagonSlack a b c d e := by
+/-- Proposition B.1: the least full-retention exponent `r₀` of the four-cycle exists and
+`2.457914286470267 < r₀ < 2.457914286470268`. -/
+theorem exists_enclosed_square_threshold :
+    ∃ r₀, IsLeast (fullRetentionExponents square) r₀ ∧
+      (2457914286470267 / 1000000000000000 : ℝ) < r₀ ∧
+      r₀ < (614478571617567 / 250000000000000 : ℝ) := by
   sorry
 
-/-- The half cube: `F₅ ≥ 0` on `[0, 1/2]⁵`. -/
-theorem c5_half_cube_nonneg (a b c d e : ℝ)
-    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d) (he : 0 ≤ e)
-    (ha1 : a ≤ 1 / 2) (hb1 : b ≤ 1 / 2) (hc1 : c ≤ 1 / 2)
-    (hd1 : d ≤ 1 / 2) (he1 : e ≤ 1 / 2) :
-    0 ≤ pentagonSlack a b c d e := by
+/-- Proposition 4.8: the pentagon has full retention for every `r ≥ 2`. -/
+theorem kappa_cycleGraph_five (r : ℝ) (hr : 2 ≤ r) :
+    kappa (SimpleGraph.cycleGraph 5) r = 1 := by
   sorry
 
-/-- The three-column corner for `K_{2,m}`: with `A = a + u`, `B = b + v`,
-`1 - A - B + 2AB - 2ab ≥ 0` when `b, v, A ≥ 0`, `A, B ≤ 1` and `a ≤ u`. -/
-theorem k2m_three_column_nonneg (a b u v : ℝ)
-    (hb : 0 ≤ b) (hv : 0 ≤ v) (hA : 0 ≤ a + u)
-    (hcapA : a + u ≤ 1) (hcapB : b + v ≤ 1) (hu : a ≤ u) :
-    0 ≤ 1 - (a + u) - (b + v) + 2 * (a + u) * (b + v) - 2 * a * b := by
+/-- Proposition 4.8: `K_{2,m}` with `m ≥ 2` has the retention curve of the four-cycle. -/
+theorem kappa_completeBipartite_fin_two (I : Type*) [Fintype I] [DecidableEq I]
+    [Nontrivial I] [DecidableRel (completeBipartiteGraph (Fin 2) I).Adj] (r : ℝ) (hr : 2 ≤ r) :
+    kappa (completeBipartiteGraph (Fin 2) I) r = kappa (SimpleGraph.cycleGraph 4) r := by
   sorry
+
+open Classical in
+/-- Corollary 4.9: if every block is triangle-free with matching number at most two, then
+`κ_r(G)` is `κ_r(C₄)` when some block is a `K_{2,m}` (`m ≥ 2`) and `1` otherwise. -/
+theorem kappa_blocks_matching_two (G : SimpleGraph V) [DecidableRel G.Adj]
+    (htri : ∀ B ∈ blocks G Finset.univ, (G.induce (B : Set V)).CliqueFree 3)
+    (hnu : ∀ B ∈ blocks G Finset.univ, matchingNumber (G.induce (B : Set V)) ≤ 2)
+    (r : ℝ) (hr : 2 ≤ r) :
+    kappa G r =
+      if ∃ B ∈ blocks G Finset.univ, HasWidthTwoModel (G.induce (B : Set V))
+      then kappa (SimpleGraph.cycleGraph 4) r else 1 := by
+  sorry
+
+/-- Corollary 4.10: under a finite Poisson law with marginals `z`, the score
+`∑_{e ∈ M} c_e` with `0 ≤ c ≤ 1` and mean `μ` satisfies
+`P(score ≥ (1 + δ) μ) ≤ (e^δ / (1 + δ)^(1 + δ))^μ` for `δ ≥ 0`. -/
+theorem upper_tail_chernoff {E Ω : Type*} [Fintype E] [DecidableEq E] [Fintype Ω]
+    (states : Ω → Finset E) (z c : E → ℝ) (w : Ω → ℝ) (hw : IsPoissonWeight states z w)
+    (hc₀ : ∀ e, 0 ≤ c e) (hc₁ : ∀ e, c e ≤ 1) (δ : ℝ) (hδ : 0 ≤ δ) :
+    tailMass states w c ((1 + δ) * mean z c) ≤
+      (Real.exp δ / (1 + δ) ^ (1 + δ)) ^ mean z c := by
+  sorry
+
+/-! ### Section 5: thresholds and cliques -/
+
+/-- Proposition 5.1: the full-retention threshold is finite iff `G` is triangle-free. -/
+theorem threshold_finite_iff (G : SimpleGraph V) [DecidableRel G.Adj] :
+    fullRetentionThreshold G < ⊤ ↔ G.CliqueFree 3 := by
+  sorry
+
+/-- Proposition 5.1: for triangle-free `G` the threshold is the maximum of `2` and the block
+thresholds. -/
+theorem threshold_eq_max_induced_blocks (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hG : G.CliqueFree 3) :
+    fullRetentionThreshold G =
+      max 2 ((blocks G Finset.univ).sup
+        (fun B => fullRetentionThreshold (G.induce (B : Set V)))) := by
+  sorry
+
+/-- Proposition 5.2: every triangle-free graph has `κ_r ≥ 1/2` for `r ≥ 2`. -/
+theorem half_le_kappa_triangleFree (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hG : G.CliqueFree 3) (r : ℝ) (hr : 2 ≤ r) : 1 / 2 ≤ kappa G r := by
+  sorry
+
+/-- Corollary 5.4: odd cliques, `κ_r(K_{2s-1}) = 1/(2s - 1)` for `s ≥ 2` and `r ≥ 0`. -/
+theorem kappa_odd_clique (s : ℕ) (hs : 2 ≤ s) (r : ℝ) (hr : 0 ≤ r) :
+    kappa (⊤ : SimpleGraph (Fin (2 * s - 1))) r = 1 / (2 * (s : ℝ) - 1) := by
+  sorry
+
+/-- Corollary 5.4: `κ_r(K₄) = (3 - √3)/6` for `r ≥ 0`. -/
+theorem kappa_K4 (r : ℝ) (hr : 0 ≤ r) :
+    kappa (⊤ : SimpleGraph (Fin 4)) r = (3 - Real.sqrt 3) / 6 := by
+  sorry
+
+/-- Corollary 5.4: `κ_r(K₅) = 1/5` for `r ≥ 0`. -/
+theorem kappa_K5 (r : ℝ) (hr : 0 ≤ r) :
+    kappa (⊤ : SimpleGraph (Fin 5)) r = 1 / 5 := by
+  sorry
+
+/-- Corollary 5.4: for `n ≥ 2`, `κ_r(K_n)` is transcendental iff `n` is even and `n ≥ 6`. -/
+theorem kappa_clique_transcendental_iff (n : ℕ) (hn : 2 ≤ n) (r : ℝ) (hr : 0 ≤ r) :
+    Transcendental ℚ (kappa (⊤ : SimpleGraph (Fin n)) r) ↔ 6 ≤ n ∧ Even n := by
+  sorry
+
+/-- Corollary 5.5: if every block is a clique and `G` has an edge, `κ_r(G)` (`r ≥ 2`) is the
+constant of the largest block clique. -/
+theorem kappa_eq_largest_clique (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hG : ∃ u v, G.Adj u v) (hclique : ∀ B ∈ blocks G Finset.univ, G.IsClique (B : Set V))
+    (r : ℝ) (hr : 2 ≤ r) :
+    kappa G r = kappa (⊤ : SimpleGraph (Fin (largestBlockOrder G))) r := by
+  sorry
+
+/-- The hypothesis `r ≥ 2` in Corollary 2.9 is needed: the path with two edges has `κ_r < 1`
+for `0 < r < 2`. -/
+theorem path_kappa_lt_one (r : ℝ) (hr0 : 0 < r) (hr2 : r < 2) : kappa path r < 1 := by
+  sorry
+
+/-! ### Appendix A: the gem -/
+
+/-- Proposition A.1: some weights in `{-1, 0, 1}` on the gem have optimum `H(λ)` at every
+nonnegative root `λ` of `P`. -/
+theorem gem_ternary_witness :
+    ∃ w : gem.edgeSet → ℚ, (∀ e, w e ∈ ({-1, 0, 1} : Set ℚ)) ∧
+      ∀ l : ℝ, 0 ≤ l → gemP l = 0 → phi gem (fun e => (w e : ℝ)) = gemH l := by
+  sorry
+
+/-- Proposition A.1: the gem is not universally rational. -/
+theorem gem_not_universallyRational : ¬ UniversallyRational gem := by
+  sorry
+
+/-- Corollary A.2: `P` has exactly one nonnegative root. -/
+theorem gemP_existsUnique_nonneg_root : ∃! l : ℝ, 0 ≤ l ∧ gemP l = 0 := by
+  sorry
+
+/-- Corollary A.2: `H(λ)` is irrational at the nonnegative root of `P`. -/
+theorem gemH_irrational_of_nonneg_root (l : ℝ) (hl : 0 ≤ l) (hP : gemP l = 0) :
+    Irrational (gemH l) := by
+  sorry
+
+end Statements
 
 end BlockAllocation

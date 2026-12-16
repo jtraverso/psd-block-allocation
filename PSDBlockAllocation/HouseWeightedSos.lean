@@ -3,12 +3,6 @@ Copyright (c) 2026 Juan Pablo Traverso Gianini. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Juan Pablo Traverso Gianini
 -/
-module
-
-public import Mathlib.Tactic.LinearCombination
-public import Mathlib.Algebra.CharZero.Defs
-public import Mathlib.Algebra.Field.Defs
-
 /-
   Emitted by certo 0.40.0 from a ideal certificate.
   digest 23ec8ef94fdf12d7
@@ -19,6 +13,11 @@ public import Mathlib.Algebra.Field.Defs
   Nothing here is left open: every statement is closed by a tactic that
   DECIDES the fragment its goal lives in.
 -/
+module
+
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Algebra.CharZero.Defs
+public import Mathlib.Algebra.Field.Defs
 
 @[expose] public section
 
@@ -29,4 +28,5 @@ theorem house_weighted_sos_identity_certificate {R : Type*} [CommRing R] (p q b 
     (h1 : (-1 : R) * p^2 * q^2 + p^2 * q + p * q^2 + (-1 : R) * p * q + b^2 = 0)
     : 2 * p^2 * q^2 + (-2 : R) * p^2 * q + (-2 : R) * p * q^2 + 2 * p * q + (-9 : R) * p * h^2 + 18 * p + (-9 : R) * q * h^2 + 18 * q + (-2 : R) * b^2 = 0 := by
   linear_combination ((-9 : R) * p + (-9 : R) * q) * h0 + ((-2 : R)) * h1
+
 

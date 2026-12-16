@@ -18,6 +18,7 @@ previous scalar endpoint. The graph/spectral identification remains separate.
 
 @[expose] public section
 
+
 namespace UnifiedPSD.GemPositiveRoot
 
 open UnifiedPSD.GemAlgebra UnifiedPSD.GemPolynomial

@@ -22,6 +22,7 @@ optimum are not asserted here.
 
 @[expose] public section
 
+
 namespace UnifiedPSD.GemPolynomial
 
 open UnifiedPSD.GemAlgebra

@@ -3,12 +3,6 @@ Copyright (c) 2026 Juan Pablo Traverso Gianini. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Juan Pablo Traverso Gianini
 -/
-module
-
-public import Mathlib.Tactic.LinearCombination
-public import Mathlib.Algebra.CharZero.Defs
-public import Mathlib.Algebra.Field.Defs
-
 /-
   Emitted by certo 0.40.0 from a ideal certificate.
   digest 641831c4ab29888e
@@ -19,6 +13,11 @@ public import Mathlib.Algebra.Field.Defs
   Nothing here is left open: every statement is closed by a tactic that
   DECIDES the fragment its goal lives in.
 -/
+module
+
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Algebra.CharZero.Defs
+public import Mathlib.Algebra.Field.Defs
 
 @[expose] public section
 
@@ -31,4 +30,5 @@ theorem c5_four_edge_identity_certificate {R : Type*} [CommRing R] (a b c d x u 
     (h3 : (-2 : R) * a * c + (-2 : R) * a * d + a + (-2 : R) * b * d + d + (-1 : R) * x + F = 0)
     : 3 * a * b * c * d + (-1 : R) * a * c * v + (-1 : R) * a * d + (-1 : R) * b * d * u + x * F + (-1 : R) * u * v = 0 := by
   linear_combination (2 * a * d) * h0 + (2 * a * c + 2 * a * d + (-1 : R) * a + (-1 : R) * F) * h1 + ((-1 : R) * a * c + (-1 : R) * u) * h2 + ((-1 : R) * a * c + a + u) * h3
+
 

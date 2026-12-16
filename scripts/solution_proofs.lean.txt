@@ -1,94 +1,306 @@
-@@ heterogeneous_rpow_budget
-  exact UnifiedPSD.AllocationPrinciple.heterogeneous_rpow_budget d p hd hbudget hp
-@@ allocated_barycenter
-  exact UnifiedPSD.AllocationPrinciple.allocated_barycenter α q left right hdistinct e
-@@ allocated_signed_selection
-  exact UnifiedPSD.AllocationPrinciple.allocated_signed_selection α q left right hdistinct
-    hα hbudget w
-@@ categorical_composition
-  have hl : ∀ b, Nonempty (UnifiedPSD.PoissonRankTwo.FinitePoissonLaw (states b) (z b)) :=
-    fun b => (hasPoissonLaw_iff _ _).1 (laws b)
-  refine ⟨?_, ?_⟩
-  · simp only [gluedState_eq, hasPoissonLaw_iff]
-    exact ⟨UnifiedPSD.AllocationPrinciple.allocatedPoissonLaw α hα hbudget states left right
-      hdistinct hmatch z (fun b => Classical.choice (hl b))⟩
-  · intro ω
-    simp only [gluedState_eq]
-    exact UnifiedPSD.MatchingGenerating.gluedState_matching states (fun e => {left e, right e})
-      hmatch ω.1 ω.2
-@@ exists_supported_signed_selection
-  exact UnifiedPSD.GraphAllocation.exists_supported_signed_selection G R hR α hα hbudget
-    left right hdistinct w
-@@ supported_common_budget_principle
-  have hl : ∀ b, Nonempty (UnifiedPSD.PoissonRankTwo.FinitePoissonLaw (states b)
-      (fun e => ρ b * (R b (left e) (right e)) ^ 2)) :=
-    fun b => (hasPoissonLaw_iff _ _).1 (laws b)
-  obtain ⟨h1, h2, h3⟩ := UnifiedPSD.GraphAllocation.supported_common_budget_principle G R hR
-    α hα hbudget left right hdistinct states hmatch ρ (fun b => Classical.choice (hl b)) w
-  refine ⟨h1, ?_, ?_⟩
-  · simp only [gluedState_eq, hasPoissonLaw_iff]
-    exact h2
-  · simp only [gluedState_eq]
-    exact h3
-@@ exists_gram_cut_split
-  exact UnifiedPSD.GramSplit.exists_gram_cut_split U W x hcross
-@@ exists_unit_gram_cut_split
-  exact UnifiedPSD.GramSplit.exists_unit_gram_cut_split U W x hcross hx
-@@ c4_poisson_iff_capacity
-  rw [c4State_eq, hasPoissonLaw_iff]
-  exact UnifiedPSD.PoissonRankTwo.c4_poisson_iff_capacity z hz
-@@ c4_budget_seven_eighths_poisson
-  rw [c4State_eq, hasPoissonLaw_iff]
-  exact UnifiedPSD.C4Gram.c4_budget_seven_eighths_poisson z hz h01 h12 h23 h30
-@@ c4_no_law_above_retention
-  rw [c4State_eq, hasPoissonLaw_iff]
-  exact UnifiedPSD.PoissonRankTwo.c4_no_law_above_retention t ht ht1
-@@ c4_gram_seven_eighths_poisson
-  rw [c4State_eq, c4GramSquares_eq, hasPoissonLaw_iff]
-  exact UnifiedPSD.C4Gram.c4_gram_seven_eighths_poisson v hunit h02 h13
-@@ c4_sharp_gram_witness
-  obtain ⟨v, h1, h2, h3, h4, h5⟩ := UnifiedPSD.C4Gram.c4_sharp_gram_witness e f he hf hef
-  refine ⟨v, h1, h2, h3, ?_, ?_⟩
-  · rw [c4GramSquares_eq]
-    exact h4
-  · intro t ht ht1
-    rw [c4State_eq, c4GramSquares_eq, hasPoissonLaw_iff]
-    exact h5 t ht ht1
-@@ book_one_third_poisson
-  rw [singleState_eq, bookSquares_eq, hasPoissonLaw_iff]
-  exact UnifiedPSD.BookPoisson.book_one_third_poisson u v leaves hu hv hleaves
-@@ book_power_one_third_poisson
-  rw [singleState_eq, bookPowers_eq, hasPoissonLaw_iff]
-  exact UnifiedPSD.BookPoisson.book_power_one_third_poisson r hr u v leaves hu hv hleaves
-@@ gem_objective_le
-  exact UnifiedPSD.GemAlgebra.gem_objective_le l p q y hl hp hq hy hpq hlp hlq hdet
-@@ gemQ_gemH_eq_zero
-  exact UnifiedPSD.GemPolynomial.gemQ_gemH_eq_zero l hl hp
-@@ gem_positive_root_endpoint
-  refine ⟨UnifiedPSD.GemPositiveRoot.gemP_existsUnique_nonneg_root,
-    fun l hl hp => ⟨?_, ?_, ?_⟩⟩
-  · exact UnifiedPSD.GemPositiveRoot.gemP_nonneg_root_bracket l hl hp
-  · exact UnifiedPSD.GemPositiveRoot.gemP_nonneg_root_value_bracket l hl hp
-  · exact UnifiedPSD.GemPositiveRoot.gemH_irrational_of_nonneg_root l hl hp
-@@ house_global_sos
-  exact UnifiedPSD.HouseCertificate.house_global_sos t p q hp0 hp1 hq0 hq1
-@@ house_scalar_maximum_from_sos
-  exact UnifiedPSD.HouseCertificate.house_scalar_maximum_from_sos
-@@ house_scalar_equality_iff
-  exact UnifiedPSD.HouseCertificate.house_scalar_equality_iff t p q hp0 hp1 hq0 hq1
-@@ house_coordinate_witness
-  exact ⟨UnifiedPSD.HouseScalar.house_coordinate_unit_norms,
-    UnifiedPSD.HouseScalar.house_coordinate_nonedges,
-    UnifiedPSD.HouseScalar.house_coordinate_objective⟩
-@@ c5_four_edge_numerator
-  exact UnifiedPSD.RetentionCertificates.c5_four_edge_numerator a b c d
-@@ c5_four_edge_nonneg
-  exact UnifiedPSD.RetentionCertificates.c5_four_edge_nonneg a b c d ha hb hc hd hx hu hv
-@@ c5_full_support_nonneg
-  exact UnifiedPSD.RetentionCertificates.c5_full_support_nonneg a b c d e ha hb hc hd he
-    hab hbc hcd hde hea
-@@ c5_half_cube_nonneg
-  exact UnifiedPSD.RetentionCertificates.c5_half_cube_nonneg a b c d e ha hb hc hd he
-    ha1 hb1 hc1 hd1 he1
-@@ k2m_three_column_nonneg
-  exact UnifiedPSD.RetentionCertificates.k2m_three_column_nonneg a b u v hb hv hA hcapA hcapB hu
+-- @header
+/-! ## Bridges between the definitions of `PSDBlockAllocationSpec` and the library
+
+Each definition of the Spec has the same body as the corresponding library definition
+(namespace `UnifiedPSD`); the structures of the library (`FinitePoissonLaw`, `Separation`,
+`BookOn`, `FeasiblePairMasses`) correspond to the Spec propositions field by field. -/
+
+namespace Bridge
+
+open UnifiedPSD
+
+theorem hasPoissonLaw_iff {E Ω : Type*} [Fintype E] [DecidableEq E] [Fintype Ω]
+    (states : Ω → Finset E) (z : E → ℝ) :
+    HasPoissonLaw states z ↔ Nonempty (PoissonRankTwo.FinitePoissonLaw states z) := by
+  constructor
+  · rintro ⟨w, h0, h1, h2, h3⟩
+    exact ⟨⟨w, h0, h1, h2, h3⟩⟩
+  · rintro ⟨L⟩
+    exact ⟨L.weight, L.nonneg, L.normalized, L.marginal, L.poisson⟩
+
+/-- `HasPoissonLaw` is invariant under a relabelling of the outcomes. -/
+theorem hasPoissonLaw_equiv {E Ω Ω' : Type*} [Fintype E] [DecidableEq E] [Fintype Ω]
+    [Fintype Ω'] (σ : Ω ≃ Ω') (states : Ω' → Finset E) (z : E → ℝ) :
+    HasPoissonLaw (fun ω => states (σ ω)) z ↔ HasPoissonLaw states z := by
+  constructor
+  · rintro ⟨w, h0, h1, h2, h3⟩
+    refine ⟨fun ω' => w (σ.symm ω'), fun _ => h0 _, ?_, ?_, ?_⟩
+    · rw [← h1]
+      exact Fintype.sum_equiv σ.symm _ _ (fun _ => rfl)
+    · intro e
+      rw [← h2 e]
+      exact Fintype.sum_equiv σ.symm _ _ (fun ω' => by simp)
+    · intro a ha
+      refine le_trans (le_of_eq ?_) (h3 a ha)
+      exact Fintype.sum_equiv σ.symm _ _ (fun ω' => by simp)
+  · rintro ⟨w, h0, h1, h2, h3⟩
+    refine ⟨fun ω => w (σ ω), fun _ => h0 _, ?_, ?_, ?_⟩
+    · rw [← h1]
+      exact Fintype.sum_equiv σ _ _ (fun _ => rfl)
+    · intro e
+      rw [← h2 e]
+      exact Fintype.sum_equiv σ _ _ (fun _ => rfl)
+    · intro a ha
+      refine le_trans (le_of_eq ?_) (h3 a ha)
+      exact Fintype.sum_equiv σ _ _ (fun _ => rfl)
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+theorem poissonAdmissible_iff (G : SimpleGraph V) [DecidableRel G.Adj] (z : G.edgeSet → ℝ) :
+    PoissonAdmissible G z ↔ GraphPairCapacity.PoissonAdmissible G z := by
+  let σ : MatchingState G ≃ GraphPairCapacity.MatchingState G :=
+    Equiv.subtypeEquivRight (fun _ => Iff.rfl)
+  unfold PoissonAdmissible GraphPairCapacity.PoissonAdmissible
+  rw [← hasPoissonLaw_iff]
+  exact hasPoissonLaw_equiv σ (fun s : GraphPairCapacity.MatchingState G => s.val) z
+
+theorem matchingNumber_eq (G : SimpleGraph V) [DecidableRel G.Adj] :
+    matchingNumber G = GraphPairCapacity.matchingNumber G := rfl
+
+theorem retentionFactors_eq (G : SimpleGraph V) [DecidableRel G.Adj]
+    (Q : Set (G.edgeSet → ℝ)) :
+    retentionFactors G Q = GraphRetention.retentionFactors G Q := by
+  ext t
+  simp only [retentionFactors, GraphRetention.retentionFactors, Set.mem_ofPred_eq,
+    poissonAdmissible_iff]
+
+theorem poweredImage_eq (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℝ) :
+    poweredImage G r = GraphPoweredRetention.poweredImage G r := rfl
+
+theorem kappa_eq (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℝ) :
+    kappa G r = GraphPoweredRetention.kappa G r := by
+  unfold kappa GraphPoweredRetention.kappa GraphRetention.retentionConstant
+  rw [retentionFactors_eq, poweredImage_eq]
+
+theorem fullRetentionExponents_eq (G : SimpleGraph V) [DecidableRel G.Adj] :
+    fullRetentionExponents G = GraphPoweredRetention.fullRetentionExponents G := by
+  ext r
+  simp only [fullRetentionExponents, GraphPoweredRetention.fullRetentionExponents,
+    Set.mem_ofPred_eq, kappa_eq]
+
+theorem fullRetentionThreshold_eq (G : SimpleGraph V) [DecidableRel G.Adj] :
+    fullRetentionThreshold G = GraphFullThreshold.fullRetentionThreshold G := by
+  unfold fullRetentionThreshold GraphFullThreshold.fullRetentionThreshold
+  rw [fullRetentionExponents_eq]
+
+theorem irreducible_iff {W : Type*} [DecidableEq W] (G : SimpleGraph W) (S : Finset W) :
+    Irreducible G S ↔ FiniteBlockDecomposition.Irreducible G S := by
+  unfold Irreducible FiniteBlockDecomposition.Irreducible
+  constructor
+  · rintro h ⟨c⟩
+    exact h ⟨c.left, c.right, c.left_strict, c.right_strict, c.union_eq, c.inter_small,
+      c.no_cross⟩
+  · rintro h ⟨l, r, h1, h2, h3, h4, h5⟩
+    exact h ⟨⟨l, r, h1, h2, h3, h4, h5⟩⟩
+
+theorem isBlock_iff {W : Type*} [DecidableEq W] (G : SimpleGraph W) (S B : Finset W) :
+    IsBlock G S B ↔ FiniteBlockDecomposition.IsBlock G S B := by
+  simp only [IsBlock, FiniteBlockDecomposition.IsBlock, irreducible_iff]
+
+theorem blocks_eq {W : Type*} [DecidableEq W] (G : SimpleGraph W) (S : Finset W) :
+    blocks G S = FiniteBlockDecomposition.blocks G S := by
+  ext B
+  have h : B ∈ blocks G S ↔ B ∈ S.powerset ∧ IsBlock G S B :=
+    @Finset.mem_filter _ (IsBlock G S) (fun _ => Classical.propDecidable _) S.powerset B
+  rw [h, FiniteBlockDecomposition.mem_blocks_iff, ← isBlock_iff, Finset.mem_powerset]
+  exact ⟨fun h => h.2, fun h => ⟨h.1, h⟩⟩
+
+theorem largestBlockOrder_eq (G : SimpleGraph V) [DecidableRel G.Adj] :
+    largestBlockOrder G = GraphCliqueBlocks.largestBlockOrder G := by
+  unfold largestBlockOrder GraphCliqueBlocks.largestBlockOrder
+  rw [blocks_eq]
+
+theorem bookBlocks_iff (G : SimpleGraph V) :
+    BookBlocks G ↔ GraphChordalRationality.BookBlocks G := by
+  have hbook (S : Finset V) (a b : V) :
+      BookOn G S a b ↔ ChordalBookStructure.BookOn G S a b :=
+    ⟨fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2⟩, fun h => ⟨h.1, h.2, h.3, h.4⟩⟩
+  simp only [BookBlocks, GraphChordalRationality.BookBlocks, blocks_eq, hbook]
+
+theorem hasFeasiblePairMasses_iff (G : SimpleGraph V) [DecidableRel G.Adj]
+    (z : G.edgeSet → ℝ) :
+    HasFeasiblePairMasses G z ↔
+      Nonempty (GeneralPairCapacity.FeasiblePairMasses (GraphPairCapacity.EdgeCompatible G) z) := by
+  constructor
+  · rintro ⟨q, h1, h2, h3, h4, h5, h6⟩
+    exact ⟨⟨q, h1, h2, h3, h4, h5, h6⟩⟩
+  · rintro ⟨F⟩
+    exact ⟨F.q, F.symmetric, F.supported, F.nonneg, F.cap, F.incidence, F.total⟩
+
+theorem rayDenom_eq : rayDenom = C4Curve.rayDenom := rfl
+
+end Bridge
+
+open UnifiedPSD Bridge
+
+-- @proof poissonAdmissible_allocate
+  exact (poissonAdmissible_iff G _).2
+    (GraphPoissonAllocation.poissonAdmissible_allocate G α hα hbudget z
+      (fun b => (poissonAdmissible_iff G _).1 (hz b)))
+
+-- @proof isCompact_poissonAdmissible
+  have h : {z | PoissonAdmissible G z} = {z | GraphPairCapacity.PoissonAdmissible G z} := by
+    ext z
+    exact poissonAdmissible_iff G z
+  rw [h]
+  exact GraphPoissonTopology.isCompact_poissonAdmissible G
+
+-- @proof poissonAdmissible_downward
+  rw [poissonAdmissible_iff] at hz ⊢
+  exact GraphPoissonThinning.poissonAdmissible_downward (G := G) hz hy₀ hyz
+
+-- @proof retentionFactors_eq_Icc
+  rw [retentionFactors_eq, poweredImage_eq, kappa_eq]
+  exact GraphPoweredRetention.powered_retentionFactors_eq_Icc G r
+
+-- @proof exists_block_psd_decomposition
+  obtain ⟨D, P, h1, h2, h3, h4, h5, h6⟩ :=
+    GraphBlockExtraction.exists_block_psd_decomposition G M hM hG
+  exact ⟨D, P, h1, h2, h3, h4, h5, by rw [blocks_eq]; exact h6⟩
+
+-- @proof universallyRational_iff_induced_blocks
+  rw [blocks_eq]
+  exact GraphRationalityInduced.universallyRational_iff_induced_blocks G
+
+-- @proof kappa_eq_min_induced_blocks
+  have hne' : (FiniteBlockDecomposition.blocks G (Finset.univ : Finset V)).Nonempty := by
+    rw [← blocks_eq]
+    exact hne
+  rw [kappa_eq, GraphLocalityTheorems.kappa_eq_min_induced_blocks G r hr hne']
+  exact Finset.inf'_congr hne' (blocks_eq G _).symm (fun B _ => (kappa_eq _ r).symm)
+
+-- @proof kappa_eq_one_of_no_blocks
+  rw [kappa_eq]
+  exact GraphBlockLocality.kappa_eq_one_of_no_blocks G r (by rw [← blocks_eq]; exact h)
+
+-- @proof square_poissonAdmissible_not_convex
+  have h : {z : square.edgeSet → ℝ | PoissonAdmissible square z} =
+      {z | GraphPairCapacity.PoissonAdmissible GraphC4.square z} := by
+    ext z
+    exact poissonAdmissible_iff square z
+  rw [h]
+  exact GraphC4Nonconvex.poissonAdmissible_not_convex
+
+-- @proof exists_two_coordinate_matrix_maximum
+  exact DiagonalCouplingMaximum.exists_two_coordinate_matrix_maximum a b d c
+
+-- @proof chordal_four_conditions
+  obtain ⟨h1, h2, h3⟩ := GraphChordalRationality.chordal_four_conditions (G := G) hch
+  exact ⟨h1, h2.trans (bookBlocks_iff G).symm, h3⟩
+
+-- @proof ternary_irrational_of_not_bookBlocks
+  exact GraphChordalRationality.ternary_irrational_of_not_bookBlocks hch
+    (fun h' => h ((bookBlocks_iff G).2 h'))
+
+-- @proof house_integer_witness
+  refine ⟨fun e => GraphHouse.weight e, ?_, GraphHouse.phi_integer_witness⟩
+  intro e
+  obtain ⟨i, rfl⟩ := GraphHouse.edgeEquiv.surjective e
+  simp only [GraphHouse.weight, Equiv.symm_apply_apply]
+  fin_cases i <;> simp [GraphHouse.weightVector]
+
+-- @proof house_not_universallyRational
+  exact GraphHouse.not_universallyRational
+
+-- @proof complete_not_universallyRational
+  exact TableOneConsequences.complete_not_universallyRational hn
+
+-- @proof graph_weighted_compatibility_bound
+  exact GraphPairCapacity.graph_weighted_compatibility_bound G
+    (by rw [← matchingNumber_eq]; exact hnu) b hb
+
+-- @proof graph_poisson_iff_pair_capacities
+  rw [poissonAdmissible_iff, hasFeasiblePairMasses_iff]
+  exact GraphPairCapacity.graph_poisson_iff_pair_capacities G
+    (by rw [← matchingNumber_eq]; exact hnu) z hz
+
+-- @proof kappa_book
+  rw [kappa_eq]
+  convert GraphBookRetention.kappa_book (ι := ι) r hr using 2
+  rfl
+
+-- @proof kappa_book_no_leaves
+  rw [kappa_eq]
+  convert GraphBookRetention.kappa_book_no_leaves (ι := ι) r hr using 2
+  rfl
+
+-- @proof kappa_square_two
+  rw [kappa_eq]
+  exact GraphC4.kappa_square_two
+
+-- @proof kappa_square_eq_two_div_max
+  rw [kappa_eq, rayDenom_eq]
+  exact C4PoweredCurve.kappa_square_eq_two_div_max r hr
+
+-- @proof exists_enclosed_square_threshold
+  rw [fullRetentionExponents_eq]
+  exact C4ThresholdEnclosure.exists_enclosed_square_threshold
+
+-- @proof kappa_cycleGraph_five
+  rw [kappa_eq]
+  exact GraphPentagon.kappa_cycleGraph_five r hr
+
+-- @proof kappa_completeBipartite_fin_two
+  rw [kappa_eq, kappa_eq]
+  convert GraphK2m.kappa_completeBipartite_fin_two I r hr using 2
+
+-- @proof kappa_blocks_matching_two
+  rw [kappa_eq, kappa_eq, blocks_eq]
+  exact RankTwoBlockRetention.kappa_blocks_matching_two G
+    (fun B hB => htri B (by rw [blocks_eq]; exact hB))
+    (fun B hB => by rw [← matchingNumber_eq]; exact hnu B (by rw [blocks_eq]; exact hB)) r hr
+
+-- @proof upper_tail_chernoff
+  exact PoissonChernoff.upper_tail_chernoff states z c
+    ⟨w, hw.1, hw.2.1, hw.2.2.1, hw.2.2.2⟩ hc₀ hc₁ δ hδ
+
+-- @proof threshold_finite_iff
+  rw [fullRetentionThreshold_eq]
+  exact GraphFullThreshold.threshold_finite_iff G
+
+-- @proof threshold_eq_max_induced_blocks
+  rw [fullRetentionThreshold_eq, blocks_eq]
+  simp only [fullRetentionThreshold_eq]
+  exact GraphThresholdLocality.threshold_eq_max_induced_blocks G hG
+
+-- @proof half_le_kappa_triangleFree
+  rw [kappa_eq]
+  exact LocalMinimumRetention.half_le_kappa_triangleFree G hG r hr
+
+-- @proof kappa_odd_clique
+  rw [kappa_eq]
+  exact GraphOddClique.kappa_odd s hs r hr
+
+-- @proof kappa_K4
+  rw [kappa_eq]
+  exact GraphSmallCliques.kappa_K4 r hr
+
+-- @proof kappa_K5
+  rw [kappa_eq]
+  exact GraphSmallCliques.kappa_K5 r hr
+
+-- @proof kappa_clique_transcendental_iff
+  rw [kappa_eq]
+  exact GraphCliqueArithmetic.kappa_transcendental_iff n hn r hr
+
+-- @proof kappa_eq_largest_clique
+  rw [kappa_eq, kappa_eq, largestBlockOrder_eq]
+  exact GraphCliqueBlocks.kappa_eq_largest_clique G hG
+    (fun B hB => hclique B (by rw [blocks_eq]; exact hB)) r hr
+
+-- @proof path_kappa_lt_one
+  rw [kappa_eq]
+  exact GraphSubquadraticObstruction.path_kappa_lt_one r hr0 hr2
+
+-- @proof gem_ternary_witness
+  exact ⟨GraphGemRationality.weight, GraphGemRationality.weight_range,
+    fun l hl hP => GraphGemRationality.phi_integer_witness l hl hP⟩
+
+-- @proof gem_not_universallyRational
+  exact GraphGemRationality.not_universallyRational
+
+-- @proof gemP_existsUnique_nonneg_root
+  exact GemPositiveRoot.gemP_existsUnique_nonneg_root
+
+-- @proof gemH_irrational_of_nonneg_root
+  exact GemPositiveRoot.gemH_irrational_of_nonneg_root l hl hP

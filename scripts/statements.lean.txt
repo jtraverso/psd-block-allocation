@@ -1,0 +1,316 @@
+/-! ## Statements
+
+`G` is a finite simple graph on a finite type `V` (possibly empty). Exponents `r` are real. -/
+
+section Statements
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+/-! ### Section 2: allocation, compactness and block locality -/
+
+-- @thm poissonAdmissible_allocate
+/-- Theorem 2.2 on a graph: vertex budgets `α v b ≥ 0` with `∑_b α v b ≤ 1` allocate
+Poisson-admissible local vectors `z b` into the Poisson-admissible vector
+`e ↦ ∑_b α_{left e, b} α_{right e, b} z_b(e)`. -/
+theorem poissonAdmissible_allocate {B : Type*} [Fintype B] [DecidableEq B]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (α : V → B → ℝ)
+    (hα : ∀ v b, 0 ≤ α v b) (hbudget : ∀ v, ∑ b, α v b ≤ 1)
+    (z : B → G.edgeSet → ℝ) (hz : ∀ b, PoissonAdmissible G (z b)) :
+    PoissonAdmissible G (fun e =>
+      ∑ b, α (edgeLeft G e) b * α (edgeRight G e) b * z b e) := by
+  sorry
+
+-- @thm isCompact_poissonAdmissible
+/-- Lemma 2.5: the Poisson-admissible vectors form a compact set. -/
+theorem isCompact_poissonAdmissible (G : SimpleGraph V) [DecidableRel G.Adj] :
+    IsCompact {z | PoissonAdmissible G z} := by
+  sorry
+
+-- @thm poissonAdmissible_downward
+/-- Lemma 2.5: thinning, `0 ≤ y ≤ z` with `z` admissible gives `y` admissible. -/
+theorem poissonAdmissible_downward (G : SimpleGraph V) [DecidableRel G.Adj]
+    {z y : G.edgeSet → ℝ} (hz : PoissonAdmissible G z) (hy₀ : ∀ e, 0 ≤ y e)
+    (hyz : ∀ e, y e ≤ z e) :
+    PoissonAdmissible G y := by
+  sorry
+
+-- @thm retentionFactors_eq_Icc
+/-- Lemma 2.5: the retention factors of the powered image form the closed interval
+`[0, κ_r(G)]` (the supremum is attained). -/
+theorem retentionFactors_eq_Icc (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℝ) :
+    retentionFactors G (poweredImage G r) = Set.Icc 0 (kappa G r) := by
+  sorry
+
+-- @thm exists_block_psd_decomposition
+/-- Lemma 2.6: every PSD matrix supported on the edges of `G` is a nonnegative diagonal plus a
+sum of PSD matrices, one supported on each block. -/
+theorem exists_block_psd_decomposition (G : SimpleGraph V) (M : Matrix V V ℝ)
+    (hM : M.PosSemidef) (hG : GraphSupported G M) :
+    ∃ (D : Matrix V V ℝ) (P : Finset V → Matrix V V ℝ),
+      D.PosSemidef ∧ (∀ u v, u ≠ v → D u v = 0) ∧
+      (∀ B, (P B).PosSemidef) ∧ (∀ B, RowSupported (P B) B) ∧
+      (∀ B, GraphSupported G (P B)) ∧
+      M = D + ∑ B ∈ blocks G Finset.univ, P B := by
+  sorry
+
+-- @thm universallyRational_iff_induced_blocks
+/-- Proposition 2.7: `G` is universally rational iff every block (as an induced subgraph) is. -/
+theorem universallyRational_iff_induced_blocks (G : SimpleGraph V) [DecidableRel G.Adj] :
+    UniversallyRational G ↔
+      ∀ B ∈ blocks G Finset.univ, UniversallyRational (G.induce (B : Set V)) := by
+  sorry
+
+-- @thm kappa_eq_min_induced_blocks
+/-- Corollary 2.9: for `r ≥ 2` the retention constant is the minimum over the blocks. -/
+theorem kappa_eq_min_induced_blocks (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℝ)
+    (hr : 2 ≤ r) (hne : (blocks G (Finset.univ : Finset V)).Nonempty) :
+    kappa G r = (blocks G Finset.univ).inf' hne (fun B => kappa (G.induce (B : Set V)) r) := by
+  sorry
+
+-- @thm kappa_eq_one_of_no_blocks
+/-- Corollary 2.9, empty case: without blocks (no edges) the constant is one. -/
+theorem kappa_eq_one_of_no_blocks (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℝ)
+    (h : blocks G (Finset.univ : Finset V) = ∅) : kappa G r = 1 := by
+  sorry
+
+-- @thm square_poissonAdmissible_not_convex
+/-- Example 2.4: the Poisson-admissible vectors of the four-cycle do not form a convex set. -/
+theorem square_poissonAdmissible_not_convex :
+    ¬ Convex ℝ {z : square.edgeSet → ℝ | PoissonAdmissible square z} := by
+  sorry
+
+/-! ### Section 3: rationality -/
+
+-- @thm exists_two_coordinate_matrix_maximum
+open Matrix in
+/-- Lemma 3.1 / Lemma C.1: the two-vector diagonal coupling problem over unit vectors has a
+global maximizer `(u, v)` with joint support of size at most two. -/
+theorem exists_two_coordinate_matrix_maximum {ι : Type*} [Fintype ι] [DecidableEq ι]
+    [Nonempty ι] (a b d : ι → ℝ) (c : ℝ) :
+    ∃ u v : ι → ℝ,
+      ‖(WithLp.toLp 2 u : EuclideanSpace ℝ ι)‖ = 1 ∧
+      ‖(WithLp.toLp 2 v : EuclideanSpace ℝ ι)‖ = 1 ∧
+      (Finset.univ.filter (fun i => u i ≠ 0 ∨ v i ≠ 0)).card ≤ 2 ∧
+      ∀ x y : ι → ℝ,
+        ‖(WithLp.toLp 2 x : EuclideanSpace ℝ ι)‖ = 1 →
+        ‖(WithLp.toLp 2 y : EuclideanSpace ℝ ι)‖ = 1 →
+        x ⬝ᵥ (Matrix.diagonal a *ᵥ x) +
+          (y ⬝ᵥ (Matrix.diagonal b *ᵥ y) + c * (x ⬝ᵥ (Matrix.diagonal d *ᵥ y)) ^ 2) ≤
+        u ⬝ᵥ (Matrix.diagonal a *ᵥ u) +
+          (v ⬝ᵥ (Matrix.diagonal b *ᵥ v) + c * (u ⬝ᵥ (Matrix.diagonal d *ᵥ v)) ^ 2) := by
+  sorry
+
+-- @thm chordal_four_conditions
+/-- Theorem 3.5: for a chordal graph, universal rationality, rational optimizers, book blocks,
+and the absence of `K₄` and of the gem are equivalent. -/
+theorem chordal_four_conditions {G : SimpleGraph V} [DecidableRel G.Adj] (hch : IsChordal G) :
+    (UniversallyRational G ↔ RationalOptimizers G) ∧
+    (UniversallyRational G ↔ BookBlocks G) ∧
+    (UniversallyRational G ↔ NoK4 G ∧ NoGem G) := by
+  sorry
+
+-- @thm ternary_irrational_of_not_bookBlocks
+/-- Theorem 3.5: a chordal graph whose blocks are not all books has a weight vector with
+entries in `{-1, 0, 1}` and irrational optimum. -/
+theorem ternary_irrational_of_not_bookBlocks {G : SimpleGraph V} [DecidableRel G.Adj]
+    (hch : IsChordal G) (h : ¬ BookBlocks G) : TernaryIrrationalWitness G := by
+  sorry
+
+-- @thm house_integer_witness
+/-- Proposition 3.6: the house has integer weights in `{-1, 0, 1, 2}` with optimum
+`20 - 12 √2`. -/
+theorem house_integer_witness :
+    ∃ w : house.edgeSet → ℚ, (∀ e, w e ∈ ({-1, 0, 1, 2} : Set ℚ)) ∧
+      phi house (fun e => (w e : ℝ)) = 20 - 12 * Real.sqrt 2 := by
+  sorry
+
+-- @thm house_not_universallyRational
+/-- Proposition 3.6: the house is not universally rational. -/
+theorem house_not_universallyRational : ¬ UniversallyRational house := by
+  sorry
+
+-- @thm complete_not_universallyRational
+/-- Table 1: complete graphs `K_n` with `n ≥ 4` are not universally rational. -/
+theorem complete_not_universallyRational {n : ℕ} (hn : 4 ≤ n) :
+    ¬ UniversallyRational (⊤ : SimpleGraph (Fin n)) := by
+  sorry
+
+/-! ### Section 4: matching number two, books, the four-cycle, the pentagon, `K_{2,m}` -/
+
+-- @thm graph_weighted_compatibility_bound
+/-- Lemma 4.2: if `ν(G) ≤ 2`, the compatible-pair mass `∑_{e ∼ f} b_e b_f / 2` is at most
+`(∑ b)² / 4` for `b ≥ 0`. -/
+theorem graph_weighted_compatibility_bound (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hnu : matchingNumber G ≤ 2) (b : G.edgeSet → ℝ) (hb : ∀ e, 0 ≤ b e) :
+    (∑ e, ∑ f, if EdgeCompatible G e f then b e * b f else 0) / 2 ≤ (∑ e, b e) ^ 2 / 4 := by
+  sorry
+
+-- @thm graph_poisson_iff_pair_capacities
+/-- Theorem 4.3: if `ν(G) ≤ 2`, a vector `z ≥ 0` is Poisson-admissible iff it has feasible pair
+masses. -/
+theorem graph_poisson_iff_pair_capacities (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hnu : matchingNumber G ≤ 2) (z : G.edgeSet → ℝ) (hz : ∀ e, 0 ≤ z e) :
+    PoissonAdmissible G z ↔ HasFeasiblePairMasses G z := by
+  sorry
+
+-- @thm kappa_book
+/-- Proposition 4.1: a book with at least one leaf has `κ_r = 1/3` for every `r ≥ 2`. -/
+theorem kappa_book {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    [DecidableRel (@bookGraph ι).Adj] (r : ℝ) (hr : 2 ≤ r) :
+    kappa (@bookGraph ι) r = 1 / 3 := by
+  sorry
+
+-- @thm kappa_book_no_leaves
+/-- Proposition 4.1: the book without leaves (a single edge) has `κ_r = 1` for `r ≥ 0`. -/
+theorem kappa_book_no_leaves {ι : Type*} [Fintype ι] [DecidableEq ι] [IsEmpty ι]
+    [DecidableRel (@bookGraph ι).Adj] (r : ℝ) (hr : 0 ≤ r) :
+    kappa (@bookGraph ι) r = 1 := by
+  sorry
+
+-- @thm kappa_square_two
+/-- Theorem 4.6: the four-cycle has `κ_2 = 7/8`. -/
+theorem kappa_square_two : kappa square 2 = 7 / 8 := by
+  sorry
+
+-- @thm kappa_square_eq_two_div_max
+/-- Theorem 4.7: for `r ≥ 2`, `κ_r(C₄) = 2 / max_{θ ∈ [0, 1/2]} D_{r/2}(θ)`. -/
+theorem kappa_square_eq_two_div_max (r : ℝ) (hr : 2 ≤ r) :
+    kappa square r = 2 / sSup (rayDenom (r / 2) '' Set.Icc 0 (1 / 2)) := by
+  sorry
+
+-- @thm exists_enclosed_square_threshold
+/-- Proposition B.1: the least full-retention exponent `r₀` of the four-cycle exists and
+`2.457914286470267 < r₀ < 2.457914286470268`. -/
+theorem exists_enclosed_square_threshold :
+    ∃ r₀, IsLeast (fullRetentionExponents square) r₀ ∧
+      (2457914286470267 / 1000000000000000 : ℝ) < r₀ ∧
+      r₀ < (614478571617567 / 250000000000000 : ℝ) := by
+  sorry
+
+-- @thm kappa_cycleGraph_five
+/-- Proposition 4.8: the pentagon has full retention for every `r ≥ 2`. -/
+theorem kappa_cycleGraph_five (r : ℝ) (hr : 2 ≤ r) :
+    kappa (SimpleGraph.cycleGraph 5) r = 1 := by
+  sorry
+
+-- @thm kappa_completeBipartite_fin_two
+/-- Proposition 4.8: `K_{2,m}` with `m ≥ 2` has the retention curve of the four-cycle. -/
+theorem kappa_completeBipartite_fin_two (I : Type*) [Fintype I] [DecidableEq I]
+    [Nontrivial I] [DecidableRel (completeBipartiteGraph (Fin 2) I).Adj] (r : ℝ) (hr : 2 ≤ r) :
+    kappa (completeBipartiteGraph (Fin 2) I) r = kappa (SimpleGraph.cycleGraph 4) r := by
+  sorry
+
+-- @thm kappa_blocks_matching_two
+open Classical in
+/-- Corollary 4.9: if every block is triangle-free with matching number at most two, then
+`κ_r(G)` is `κ_r(C₄)` when some block is a `K_{2,m}` (`m ≥ 2`) and `1` otherwise. -/
+theorem kappa_blocks_matching_two (G : SimpleGraph V) [DecidableRel G.Adj]
+    (htri : ∀ B ∈ blocks G Finset.univ, (G.induce (B : Set V)).CliqueFree 3)
+    (hnu : ∀ B ∈ blocks G Finset.univ, matchingNumber (G.induce (B : Set V)) ≤ 2)
+    (r : ℝ) (hr : 2 ≤ r) :
+    kappa G r =
+      if ∃ B ∈ blocks G Finset.univ, HasWidthTwoModel (G.induce (B : Set V))
+      then kappa (SimpleGraph.cycleGraph 4) r else 1 := by
+  sorry
+
+-- @thm upper_tail_chernoff
+/-- Corollary 4.10: under a finite Poisson law with marginals `z`, the score
+`∑_{e ∈ M} c_e` with `0 ≤ c ≤ 1` and mean `μ` satisfies
+`P(score ≥ (1 + δ) μ) ≤ (e^δ / (1 + δ)^(1 + δ))^μ` for `δ ≥ 0`. -/
+theorem upper_tail_chernoff {E Ω : Type*} [Fintype E] [DecidableEq E] [Fintype Ω]
+    (states : Ω → Finset E) (z c : E → ℝ) (w : Ω → ℝ) (hw : IsPoissonWeight states z w)
+    (hc₀ : ∀ e, 0 ≤ c e) (hc₁ : ∀ e, c e ≤ 1) (δ : ℝ) (hδ : 0 ≤ δ) :
+    tailMass states w c ((1 + δ) * mean z c) ≤
+      (Real.exp δ / (1 + δ) ^ (1 + δ)) ^ mean z c := by
+  sorry
+
+/-! ### Section 5: thresholds and cliques -/
+
+-- @thm threshold_finite_iff
+/-- Proposition 5.1: the full-retention threshold is finite iff `G` is triangle-free. -/
+theorem threshold_finite_iff (G : SimpleGraph V) [DecidableRel G.Adj] :
+    fullRetentionThreshold G < ⊤ ↔ G.CliqueFree 3 := by
+  sorry
+
+-- @thm threshold_eq_max_induced_blocks
+/-- Proposition 5.1: for triangle-free `G` the threshold is the maximum of `2` and the block
+thresholds. -/
+theorem threshold_eq_max_induced_blocks (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hG : G.CliqueFree 3) :
+    fullRetentionThreshold G =
+      max 2 ((blocks G Finset.univ).sup
+        (fun B => fullRetentionThreshold (G.induce (B : Set V)))) := by
+  sorry
+
+-- @thm half_le_kappa_triangleFree
+/-- Proposition 5.2: every triangle-free graph has `κ_r ≥ 1/2` for `r ≥ 2`. -/
+theorem half_le_kappa_triangleFree (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hG : G.CliqueFree 3) (r : ℝ) (hr : 2 ≤ r) : 1 / 2 ≤ kappa G r := by
+  sorry
+
+-- @thm kappa_odd_clique
+/-- Corollary 5.4: odd cliques, `κ_r(K_{2s-1}) = 1/(2s - 1)` for `s ≥ 2` and `r ≥ 0`. -/
+theorem kappa_odd_clique (s : ℕ) (hs : 2 ≤ s) (r : ℝ) (hr : 0 ≤ r) :
+    kappa (⊤ : SimpleGraph (Fin (2 * s - 1))) r = 1 / (2 * (s : ℝ) - 1) := by
+  sorry
+
+-- @thm kappa_K4
+/-- Corollary 5.4: `κ_r(K₄) = (3 - √3)/6` for `r ≥ 0`. -/
+theorem kappa_K4 (r : ℝ) (hr : 0 ≤ r) :
+    kappa (⊤ : SimpleGraph (Fin 4)) r = (3 - Real.sqrt 3) / 6 := by
+  sorry
+
+-- @thm kappa_K5
+/-- Corollary 5.4: `κ_r(K₅) = 1/5` for `r ≥ 0`. -/
+theorem kappa_K5 (r : ℝ) (hr : 0 ≤ r) :
+    kappa (⊤ : SimpleGraph (Fin 5)) r = 1 / 5 := by
+  sorry
+
+-- @thm kappa_clique_transcendental_iff
+/-- Corollary 5.4: for `n ≥ 2`, `κ_r(K_n)` is transcendental iff `n` is even and `n ≥ 6`. -/
+theorem kappa_clique_transcendental_iff (n : ℕ) (hn : 2 ≤ n) (r : ℝ) (hr : 0 ≤ r) :
+    Transcendental ℚ (kappa (⊤ : SimpleGraph (Fin n)) r) ↔ 6 ≤ n ∧ Even n := by
+  sorry
+
+-- @thm kappa_eq_largest_clique
+/-- Corollary 5.5: if every block is a clique and `G` has an edge, `κ_r(G)` (`r ≥ 2`) is the
+constant of the largest block clique. -/
+theorem kappa_eq_largest_clique (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hG : ∃ u v, G.Adj u v) (hclique : ∀ B ∈ blocks G Finset.univ, G.IsClique (B : Set V))
+    (r : ℝ) (hr : 2 ≤ r) :
+    kappa G r = kappa (⊤ : SimpleGraph (Fin (largestBlockOrder G))) r := by
+  sorry
+
+-- @thm path_kappa_lt_one
+/-- The hypothesis `r ≥ 2` in Corollary 2.9 is needed: the path with two edges has `κ_r < 1`
+for `0 < r < 2`. -/
+theorem path_kappa_lt_one (r : ℝ) (hr0 : 0 < r) (hr2 : r < 2) : kappa path r < 1 := by
+  sorry
+
+/-! ### Appendix A: the gem -/
+
+-- @thm gem_ternary_witness
+/-- Proposition A.1: some weights in `{-1, 0, 1}` on the gem have optimum `H(λ)` at every
+nonnegative root `λ` of `P`. -/
+theorem gem_ternary_witness :
+    ∃ w : gem.edgeSet → ℚ, (∀ e, w e ∈ ({-1, 0, 1} : Set ℚ)) ∧
+      ∀ l : ℝ, 0 ≤ l → gemP l = 0 → phi gem (fun e => (w e : ℝ)) = gemH l := by
+  sorry
+
+-- @thm gem_not_universallyRational
+/-- Proposition A.1: the gem is not universally rational. -/
+theorem gem_not_universallyRational : ¬ UniversallyRational gem := by
+  sorry
+
+-- @thm gemP_existsUnique_nonneg_root
+/-- Corollary A.2: `P` has exactly one nonnegative root. -/
+theorem gemP_existsUnique_nonneg_root : ∃! l : ℝ, 0 ≤ l ∧ gemP l = 0 := by
+  sorry
+
+-- @thm gemH_irrational_of_nonneg_root
+/-- Corollary A.2: `H(λ)` is irrational at the nonnegative root of `P`. -/
+theorem gemH_irrational_of_nonneg_root (l : ℝ) (hl : 0 ≤ l) (hP : gemP l = 0) :
+    Irrational (gemH l) := by
+  sorry
+
+end Statements

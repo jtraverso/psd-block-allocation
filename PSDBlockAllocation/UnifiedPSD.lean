@@ -15,11 +15,9 @@ public import PSDBlockAllocation.UnifiedPSD.GramSplit
 public import PSDBlockAllocation.UnifiedPSD.GemAlgebra
 
 /-!
-# Paper IV: the original `UnifiedPSD` modules
-
-The imports above contain the checked finite-law constructions, the analytic cut split, and
-the local applications (square and book laws, gem scalar arithmetic). See `formalization.yaml`
-for the exact boundary of the formalized results.
+Private Paper IV research companion. The imports above contain the checked
+finite-law constructions, analytic cut split, and local applications.
+See ../FORMAL-STATUS.md for the exact boundary of the formalized results.
 -/
 
 @[expose] public section

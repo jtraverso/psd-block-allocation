@@ -22,6 +22,7 @@ scalar PSD or singularity condition, not an imported unproved theorem.
 
 @[expose] public section
 
+
 namespace UnifiedPSD.GemAlgebra
 
 noncomputable def gemH (l : ℝ) : ℝ :=

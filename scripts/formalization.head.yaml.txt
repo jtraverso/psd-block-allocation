@@ -1,0 +1,217 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Block allocation for sparse semidefinite images: rational optimization and Poisson matching laws"
+  description: >-
+    Graph-level results of Paper IV (Preprint 1.0.1) of the PSD series, stated with Mathlib
+    definitions and the definitions module PSDBlockAllocationSpec. G is a finite simple graph
+    on a finite type V (possibly empty); edge vectors are indexed by G.edgeSet. A supported
+    correlation of G is a PSD real matrix R with unit diagonal and R_uv = 0 for distinct
+    non-adjacent u, v. A vector z is Poisson-admissible if some finite probability weight on
+    the matchings M of G has edge marginals exactly z and E prod_{e in M} (1 + a_e) <=
+    exp(sum_e z_e a_e) for every a >= 0. phi_G(w) is the supremum of sum_e w_e R_e^2 over
+    supported correlations; G is universally rational if phi_G(w) is rational for every
+    rational w. kappa_r(G) is the supremum of t in [0, 1] such that t (|R_e|^r)_e is
+    Poisson-admissible for every supported correlation R; the threshold r*(G) in [0, infinity]
+    is the infimum of the r >= 2 with kappa_r(G) = 1; blocks are the maximal vertex sets of
+    size >= 2 without a separation of order <= 1. Compared statements: (Section 2) Theorem 2.2
+    on graphs for budgets alpha_{vb} >= 0 with sum_b alpha_{vb} <= 1; Example 2.4 (the
+    admissible set of C_4 is not convex); Lemma 2.5 (compactness, thinning 0 <= y <= z, the
+    retention factors of the powered image are exactly [0, kappa_r(G)]); Lemma 2.6 (every PSD
+    matrix supported on G is a nonnegative diagonal plus PSD matrices supported on the blocks);
+    Proposition 2.7 (G universally rational iff every block is); Corollary 2.9 (for r >= 2,
+    kappa_r(G) is the minimum over the blocks, and 1 without blocks); for 0 < r < 2 the path
+    with two edges has kappa_r < 1. (Section 3) Lemma 3.1/C.1 (two-vector diagonal coupling
+    maximum with joint support <= 2, any dimension >= 1); Theorem 3.5 (for chordal G:
+    universally rational iff rational optimal squares iff all blocks are books iff no K_4 and
+    no induced gem; otherwise a {-1,0,1} weight vector with irrational optimum); Proposition
+    3.6 (house weights in {-1,0,1,2} with value 20 - 12 sqrt 2, not universally rational); K_n
+    is not universally rational for n >= 4. (Section 4) Lemma 4.2 and Theorem 4.3 (matching
+    number <= 2: compatible-pair bound; z >= 0 admissible iff feasible pair masses);
+    Proposition 4.1 (books with >= 1 leaf: kappa_r = 1/3 for r >= 2; no leaves: 1 for r >=
+    0); Theorem 4.6 (kappa_2(C_4) = 7/8); Theorem 4.7 (kappa_r(C_4) = 2 / max_{theta in [0,
+    1/2]} D_{r/2}(theta) for r >= 2); Proposition B.1 (least full-retention exponent r_0 of C_4
+    exists, 2.457914286470267 < r_0 < 2.457914286470268); Proposition 4.8 (kappa_r(C_5) = 1 and
+    kappa_r(K_{2,m}) = kappa_r(C_4) for m >= 2, r >= 2); Corollary 4.9 (triangle-free blocks
+    with matching number <= 2); Corollary 4.10 (Chernoff tail for 0 <= c <= 1, delta >= 0).
+    (Section 5) Proposition 5.1 (r*(G) finite iff G triangle-free; then r* = max(2, block
+    thresholds)); Proposition 5.2 (kappa_r >= 1/2 for triangle-free G, r >= 2); Corollary 5.4
+    (kappa_r(K_{2s-1}) = 1/(2s-1) for s >= 2, kappa_r(K_4) = (3 - sqrt 3)/6, kappa_r(K_5) = 1/5,
+    kappa_r(K_n) transcendental iff n even and n >= 6, all for r >= 0); Corollary 5.5 (blocks all
+    cliques and an edge present: kappa_r(G) = kappa_r(K_q) for the largest block order q, r >=
+    2). (Appendix A) gem weights in {-1,0,1} with optimum H(lambda) at the nonnegative root of
+    P, the gem is not universally rational, P has exactly one nonnegative root and H is
+    irrational there.
+  authors:
+    - "Juan Pablo Traverso Gianini"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Juan Pablo Traverso Gianini"
+
+classification:
+  arxiv: ["math.CO", "math.OC", "math.PR"]
+  msc2020: ["05C50", "90C22", "05C70", "60C05", "68V20"]
+
+repository:
+  role: "substantive-development"
+
+sources:
+  - title: "Block allocation for sparse semidefinite images: rational optimization and Poisson matching laws"
+    authors:
+      - "Juan Pablo Traverso Gianini"
+    id: "https://doi.org/10.5281/zenodo.25058093"
+    type: "preprint"
+    location: >-
+      Paper IV, Preprint 1.0.1 (December 12, 2026): Theorem 2.2, Example 2.4, Lemmas 2.5 and
+      2.6, Proposition 2.7, Corollary 2.9 and the remark on r < 2, Lemma 3.1, Theorem 3.5,
+      Proposition 3.6, Table 1 (complete graphs), Proposition 4.1, Lemma 4.2, Theorem 4.3,
+      Theorems 4.6 and 4.7, Proposition 4.8, Corollaries 4.9 and 4.10, Propositions 5.1 and
+      5.2, Corollaries 5.4 and 5.5, Proposition A.1, Corollary A.2, Proposition B.1, Lemma C.1
+    relationship: "formalizes"
+    note: >-
+      The author's own preprint. The DOI 10.5281/zenodo.25058093 is active (Zenodo record
+      25058093, version 1.0.1, published 2026-12-12); release tag paper-iv-v1.0.1 (commit
+      ef9f5ba3219f28aa57434b7831ffdf3b8350fb9c) of jtraverso/lovasz-theta, directory
+      preprints/PSD-QUADRATIC-IV/ (manuscript, formal companion, validation). Manuscripts
+      CC-BY-4.0, the author's code Apache-2.0. The library of this repository is the part of
+      the release's Lean source (05_formalization/source/lean, root PaperIV) that does not
+      depend on the vendored LeanPool/BeyondBethe and OAI libraries, ported to the Lean module
+      system; the reused registered code is required, not copied (DEDUP_REPORT.md).
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+
+status:
+  scope: >-
+    Thirty-nine compared statements; the proofs are in the library PSDBlockAllocation of this
+    repository (297 modules, namespace UnifiedPSD) and in the required registered entries
+    (Poisson bounds for marked matchings, Edmonds/Paper II matching polytope, chordal graph
+    classes, Dross max-flow min-cut, Baranyai integral flows). Hypotheses and caps: finite
+    vertex types; real exponents with r >= 2 wherever stated (r >= 0 for books without leaves
+    and for cliques, 0 < r < 2 for the path); budgets alpha >= 0 with vertex sums <= 1;
+    matching number <= 2 in Lemma 4.2, Theorem 4.3 and (per block) Corollary 4.9, with z >= 0
+    in Theorem 4.3; triangle-free G in Propositions 5.1 (second part) and 5.2; s >= 2 and n >= 2
+    for cliques, n >= 4 for K_n not universally rational; m >= 2 (Nontrivial I) for K_{2,m}; at
+    least one leaf for kappa = 1/3 of books; 0 <= c <= 1 and delta >= 0 in Corollary 4.10; a
+    nonempty index type in Lemma 3.1. Not formalized in this package: Theorem 3.4 (the
+    polynomial-time binary Turing-machine optimizer and its encodings), the computed rational
+    law tables (RationalComputed*), Proposition 3.2 for rational data via the machine, and the
+    other statements whose Lean proofs in the release depend on the vendored LeanPool
+    BeyondBethe/Complexitylib (registered elsewhere as PALOMAR-2026-08-29-000006, at a
+    different Lean version) or OAI libraries; they are formalized in the release but not
+    packaged here. Not compared although proved in the library: Theorem 2.8 (heterogeneous
+    block exponents), Corollaries 2.3 and 5.3, Propositions 3.2 (real formula) and 3.3, Lemma
+    2.1, Proposition C.2, Appendix D, the examples of Section 7 and the Section 7.2 bounds.
+    Open questions of Section 7 (Conjecture 7.1, W_4, exact infima) are not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code (Anthropic)"
+      tool_setup: >-
+        The library is the author's Lean source of the Paper IV 1.0.1 release (Lean
+        4.35.0-rc3, Mathlib c55e6e786f49471c72fbddbec5415808896aec1e), produced under the
+        direction of the author with Claude Code and Certo-generated polynomial identities. For
+        this package the agent classified the vendored code, replaced the copies of registered
+        entries by lake requires, ported the remaining 297 modules to the Lean module system
+        (header-only, recorded in scripts/PORT-RECORD.json), wrote the Mathlib-only definitions
+        module PSDBlockAllocationSpec, the Challenge and the thin Solution wrappers, compiled
+        locally module by module and checked #print axioms.
+      cost:
+        wall_time: "several sessions, not tracked precisely"
+        spend_usd: "subscription-based"
+        hardware: "author's Windows workstation"
+      prompting_notes: "Instructions from the author."
+  spend_usd: "not tracked"
+
+fidelity:
+  divergences: >-
+    Probabilities are finite real weights on the matchings of G (subsets of G.edgeSet with
+    pairwise disjoint endpoint sets); expectations are finite sums. Edges are elements of
+    G.edgeSet and an edge entry R_e is R at a fixed ordered representative (edgeLeft,
+    edgeRight) of the unordered pair; powered coordinates are |R_e|^r with the real power.
+    Blocks are defined by separations: maximal subsets B with |B| >= 2 admitting no cover by
+    two proper subsets meeting in at most one vertex with no edge across; statements on a
+    block use the induced graph G[B]. K_4 and the gem are excluded as induced subgraphs (graph
+    embeddings). Chordality is the cycle-chord definition. The four-cycle is the graph on Fin
+    4 with i ~ j iff i + j is odd; the book has hubs inl false, inl true and leaves inr i. The
+    threshold r*(G) is an extended nonnegative real (infinity when no r >= 2 gives full
+    retention). Theorem 4.3 states feasibility of the pair masses as an explicit system for q
+    (symmetric, supported on compatible pairs, 0 <= q_ef <= 2 z_e z_f, row sums <= z_e, and
+    sum z - 1 <= (sum q)/2). The house value is stated with the existence of weights in
+    {-1, 0, 1, 2} (the library uses the published weights 1, 1, -1, 0, 2, 2); the gem
+    statement likewise. Theorem 2.2 is the graph form (the composed law is on the matchings
+    of G). Corollary 4.10 is stated for an arbitrary finite outcome type with a Poisson
+    weight.
+
+related_formalizations:
+  - id: "PALOMAR-2026-12-11-000022"
+    relationship: "builds-on"
+    note: >-
+      Poisson bounds for marked matchings (jtraverso/poisson-matchings), required at
+      22d24d9d7cb1bf958e27960e29a49b83fd3ca444 (the registered sources with a root lakefile,
+      submitted as version 2): clique series and transcendence (Corollary 5.4) and the
+      thinning identities.
+  - id: "PALOMAR-2026-12-10-000051"
+    relationship: "builds-on"
+    note: >-
+      Paper II of the series; its matching-polytope library jtraverso/edmonds-matching-polytope
+      is required at 94dd85abf873f58861bb0ab5bd24a83079c7a149, the commit used by that entry
+      (Edmonds' polytope, PSD consequences and powers).
+  - id: "PALOMAR-2026-10-28-000010"
+    relationship: "builds-on"
+    note: >-
+      Edmonds' perfect matching polytope and matching polytope (same repository, later commit
+      94dd85a required).
+  - id: "PALOMAR-2026-10-18-000006"
+    relationship: "builds-on"
+    note: >-
+      Chordal, split, threshold and cograph structure (jtraverso/chordal-split-threshold-graphs
+      @ ed65dcdc7339767d3e8e412420abbf54eae65ddb): Dirac's simplicial vertex theorem
+      (GraphClassesLib.Erdos81PaperIIContrib.Chordal) used in Theorem 3.5.
+  - id: "PALOMAR-2026-10-15-000008"
+    relationship: "builds-on"
+    note: >-
+      Dross's theorem (jtraverso/dross-fractional-triangle-decomposition @
+      7720b7b591e606d5a56f1d935d8be650dcbf6c6f): max-flow min-cut (LeanPool.MaxFlowMinCut) for
+      the pair-capacity and pentagon flows.
+  - id: "PALOMAR-2026-11-06-000003"
+    relationship: "builds-on"
+    note: >-
+      Baranyai's theorem (jtraverso/baranyai-theorem @
+      0ff6d6f4005b0b68114e0b99e6d342742918b629): integral maximum flows
+      (BaranyaiLib.IntegralFlow) for the rational flow laws.
+  - id: "PALOMAR-2026-12-10-000054"
+    relationship: "builds-on"
+    note: >-
+      Paper I of the series (robust PSD completion). Background only; no code imported.
+  - id: "PALOMAR-2026-12-13-000018"
+    relationship: "builds-on"
+    note: >-
+      Paper III of the series (jtraverso/psd-powered-images @ a4b5512: powered images and their
+      block decompositions), the block-locality setting extended here. Background only; no code
+      imported.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (AI agent in Claude Code, acting for the author)"
+  notes: >-
+    The agent wrote each compared statement from the type of the corresponding Lean endpoint of
+    the release (audit/FINAL-ENDPOINTS.json) and took its place in the paper from the
+    release's manuscript mapping (audit/FINAL-MANUSCRIPT-COVERAGE-20261211.md); it did not
+    re-read the manuscript line by line. Degenerate cases considered by inspection: graphs
+    without edges or blocks (phi = 0, kappa = 1, threshold 2), books without leaves, n = 2 and 3
+    in the clique classification, r = 0 for cliques, mean zero in the Chernoff bound. The Spec definitions repeat the bodies of the library
+    definitions; the Solution bridges them (structures of the library correspond to the Spec
+    propositions field by field). Local builds with lean (no lake build of Mathlib) and #print
+    axioms: no sorry in the Solution or the library, no native_decide, only propext,
+    Classical.choice and Quot.sound. The author wrote the paper and directed the work. No
+    independent human review.

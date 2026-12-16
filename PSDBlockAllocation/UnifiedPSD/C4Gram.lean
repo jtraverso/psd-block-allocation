@@ -19,6 +19,7 @@ budgets for unit vectors whose opposite vertices are orthogonal.
 
 @[expose] public section
 
+
 open scoped BigOperators
 
 namespace UnifiedPSD.C4Gram

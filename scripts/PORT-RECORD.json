@@ -1,0 +1,5049 @@
+{
+ "source": "jtraverso/lovasz-theta tag paper-iv-v1.0.1, preprints/PSD-QUADRATIC-IV/05_formalization/source/lean",
+ "body": "text after the import block; identical up to the inserted `@[expose] public section` line and adjacent blank lines",
+ "modules": 297,
+ "manual_fixes": {
+  "GraphPoissonThinning": "retentionWeight, retentionWeight_nonneg, retention_transform, retention_normalized, marker_product and retention_marginal deleted (registered in poisson-matchings); import of Poisson.Transport, open PoissonRoute, and module docstring adjusted",
+  "ComputableBlockSchedule": "scheduleFromGraph: implicit arguments (G := G) (S := S) given explicitly to computeSchedule",
+  "HouseCoordinateMaximum": "added public import Mathlib.Analysis.Matrix.PosDef (previously reached through a private Mathlib import)"
+ },
+ "files": [
+  {
+   "module": "PSDBlockAllocation.ActivityCompression",
+   "source_module": "ActivityCompression",
+   "source_sha256_lf": "a6e4ed36b655e51bfe1f558e995770b96f1bafcf003e952f18647899356563c7",
+   "body_sha256_lf": "3e8232668fd1b5f6720ad9a45ea7e70dab6ecfc8aa0c396be147b0cc38f5e736",
+   "shipped_sha256_lf": "7acf4007ee5846ed945081248cccb55176ea1e4615cc38f063dc37b8a24f4230",
+   "body_identical": true,
+   "imports_old": [
+    "GraphPairCapacity",
+    "Mathlib.Data.Finset.Card"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphPairCapacity",
+    "Mathlib.Data.Finset.Card"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.AllocationExecutionArithmetic",
+   "source_module": "AllocationExecutionArithmetic",
+   "source_sha256_lf": "039e9e3b12262d41f9d5a34f0e534aa1cc85ba69ab7eade79c220f94c8a413ed",
+   "body_sha256_lf": "adab156a04eb6a6cb3411a80981de2eaf0f85c243b3665900a1a2ecae0bac9f3",
+   "shipped_sha256_lf": "64c3c06d43d385f5a7d9cea19a59a97edc5c2edf30ce821794b47e1ec871770f",
+   "body_identical": true,
+   "imports_old": [
+    "AllocationExecutionBounds"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.AllocationExecutionBounds"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.AllocationExecutionBounds",
+   "source_module": "AllocationExecutionBounds",
+   "source_sha256_lf": "e37c03f4dbe5df423f8b0226292641f4d1a6dc174a5451bf1b0514e7651e67b5",
+   "body_sha256_lf": "c6e28710d2efad2e797409101725869428b1c8f5782410cf6a5d344db9575035",
+   "shipped_sha256_lf": "14a8d88c60b498ad04c7bb0d1a71ed25f924bbf25d18f4bb02d96e9d903e7855",
+   "body_identical": true,
+   "imports_old": [
+    "BlockAllocationDP",
+    "AllocationMessageArithmetic"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BlockAllocationDP",
+    "PSDBlockAllocation.AllocationMessageArithmetic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.AllocationMatchingMoments",
+   "source_module": "AllocationMatchingMoments",
+   "source_sha256_lf": "32c9b7dc3ca1f0969107834353aa2e2d937e3f92723fefa17a52fa86279990d5",
+   "body_sha256_lf": "a99bce15f35d5aad083273c5d516bbc34a01776dafcee3eb3cb281dae4bafb80",
+   "shipped_sha256_lf": "7864ed315145a37b03a0d16adccf85921c6ae36fcfb08784b904df44757479da",
+   "body_identical": true,
+   "imports_old": [
+    "GraphPoissonAllocation"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphPoissonAllocation"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.AllocationMessageArithmetic",
+   "source_module": "AllocationMessageArithmetic",
+   "source_sha256_lf": "e69a1db0bca3da4f9dcc17c3f0d8ad16423cc1d142939ab4369207a05ecc6c55",
+   "body_sha256_lf": "e8c82e55b4a76aaa506d4cb5300792d51098cbed13be3fe6fcc5c19eb8d054e1",
+   "shipped_sha256_lf": "e51f4e82f04bd202a6efc87a42e2585af08b431cd41692e54e9813233447c474",
+   "body_identical": true,
+   "imports_old": [
+    "AllocationMessages",
+    "CommonDenominatorBounds"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.AllocationMessages",
+    "PSDBlockAllocation.CommonDenominatorBounds"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.AllocationMessages",
+   "source_module": "AllocationMessages",
+   "source_sha256_lf": "3fefafc9d1e2ff61df39389f3fb9e51fecb1103b8d4993aabd548699673568b5",
+   "body_sha256_lf": "9709d89eab049b2198d76cabe05a6f1f7b5079493dfa01a302046c4e281a7b17",
+   "shipped_sha256_lf": "0c8e6580e82af7423d1ccfecb828cf37b305dd90db3af2d59ccd8753418af381",
+   "body_identical": true,
+   "imports_old": [
+    "BlockLeafElimination",
+    "Mathlib.Algebra.Order.Field.Rat",
+    "Mathlib.Data.Finset.Lattice.Fold",
+    "Mathlib.Data.Fintype.Option",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BlockLeafElimination",
+    "Mathlib.Algebra.Order.Field.Rat",
+    "Mathlib.Data.Finset.Lattice.Fold",
+    "Mathlib.Data.Fintype.Option",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.AllocationPrinciple",
+   "source_module": "AllocationPrinciple",
+   "source_sha256_lf": "2d9cf16b1674724acdbea7d51bccded7c83e09d633b6fea834a64438a590eb29",
+   "body_sha256_lf": "1c4658ddac205f0494a42a5b84804a885de34c325e1a46393039e0164ef790eb",
+   "shipped_sha256_lf": "15a4ab74c0721f48b83159ce24af8d8164b7a8dd99fe637dcc8d7d052fd89157",
+   "body_identical": true,
+   "imports_old": [
+    "UnifiedPSD.DeterministicSelection",
+    "UnifiedPSD.MatchingGenerating"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.UnifiedPSD.DeterministicSelection",
+    "PSDBlockAllocation.UnifiedPSD.MatchingGenerating"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryPairCuts",
+   "source_module": "BinaryPairCuts",
+   "source_sha256_lf": "97b8e339098d110ac16124aa5ba54b90d2552d839c0b0eeec0a29ed999294d72",
+   "body_sha256_lf": "05aa09a5a1f90a1439c4d67ffc0734a82ce124aeb549d93a0ff64fdb777903f4",
+   "shipped_sha256_lf": "debfb2ce42444996bbc86f1263b52ebc38726abf72742f0cb8ccc1a989a51184",
+   "body_identical": true,
+   "imports_old": [
+    "PairCapacityCuts"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.PairCapacityCuts"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BipartiteCapacity",
+   "source_module": "BipartiteCapacity",
+   "source_sha256_lf": "46cd0b1106dd2a4376bd4c36ea77cf566905cf3073dbbe680c00b121b4055ccf",
+   "body_sha256_lf": "b762d9ffa4e85f7f9b6a09c06a97d521a9dab91072b91bfcf4b1734e108b51fb",
+   "shipped_sha256_lf": "537c2cf09eec7b0bc4352b26b8b8e280d7a40cebd88233f3cdaadc8f5dc7ad15",
+   "body_identical": true,
+   "imports_old": [
+    "LeanPool.MaxFlowMinCut",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Algebra.BigOperators.Field"
+   ],
+   "imports_new": [
+    "LeanPool.MaxFlowMinCut",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Algebra.BigOperators.Field"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BlockAllocationDP",
+   "source_module": "BlockAllocationDP",
+   "source_sha256_lf": "6baafeef420a6f862742a3ef142784467ba214a37d8834c173ccfceaa4128724",
+   "body_sha256_lf": "aea7e3dcd4f5d0bf75d2232e73662be8d7e4ca001cc2182305a2d210b94a321b",
+   "shipped_sha256_lf": "2b8cc841abf7017f09c4e253d8bc81af5a0094cd89bb60fddab00fcfe267ec7b",
+   "body_identical": true,
+   "imports_old": [
+    "BlockLeafMessages"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BlockLeafMessages"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BlockAllocationStates",
+   "source_module": "BlockAllocationStates",
+   "source_sha256_lf": "af932ff1ee5098b5a159cf194f8bbdd8f4525e7bff2395c52a9dbafcc3db28ac",
+   "body_sha256_lf": "fd193bcdaf6ed0717ecfa66b90e1dbe1be48568a77327ff72b26745485e7534e",
+   "shipped_sha256_lf": "e3f13c5d1f15319f2885a409d571ccd7f87b08d89ee5508d8ef40adb2a94297b",
+   "body_identical": true,
+   "imports_old": [
+    "AllocationMessages"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.AllocationMessages"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BlockConnectivityFormula",
+   "source_module": "BlockConnectivityFormula",
+   "source_sha256_lf": "4f4c44a58e91aa288c03f00ee75f44ddbcafa9df8e8463758516e96c08905873",
+   "body_sha256_lf": "b11c3e9781e3db3d62a449accc275e7ee026a05e6103bfd1a294a8308b08a850",
+   "shipped_sha256_lf": "8665dbc44d73a27263c659af812bf5855296f649a234bdc92c81952493c9aa96",
+   "body_identical": true,
+   "imports_old": [
+    "VertexInseparability"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.VertexInseparability"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BlockFastDP",
+   "source_module": "BlockFastDP",
+   "source_sha256_lf": "2206484a896f3b363bdb4beebc8b57d32bb1bf4f6a5fc61b60dad9c4e392efd2",
+   "body_sha256_lf": "69531a5050ba95919bc7ba2aa8d2b449efdbef5d582bc062dfde2f84576abc00",
+   "shipped_sha256_lf": "d5ab2144b00b5b5669928afeedacc4d6160e44d245ac65b1647ce811a51b53b2",
+   "body_identical": true,
+   "imports_old": [
+    "BlockAllocationDP"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BlockAllocationDP"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BlockLeafElimination",
+   "source_module": "BlockLeafElimination",
+   "source_sha256_lf": "7c0df2d0a1c4a741dcf4b375dfc9831cf1c1b1c1e78d6ebbf7c8df2cca1711d1",
+   "body_sha256_lf": "19c56fc63eded735c847618748919dc58587f74406cbd66e7b5d23cc09dc0569",
+   "shipped_sha256_lf": "db6154e1078e62ae46a70bf684c081563539c59d450f7a2cf1e22381339a53f6",
+   "body_identical": true,
+   "imports_old": [
+    "FiniteBlockDecomposition",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.FiniteBlockDecomposition",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BlockLeafMessages",
+   "source_module": "BlockLeafMessages",
+   "source_sha256_lf": "b5423ccfddb89867a6a2249e7a959c56f46c2dabf6910d3b8bf46eae2160e711",
+   "body_sha256_lf": "4b73343de6172a362d42d302d7a1d0145de3aab21981121b0ff9064e394a1988",
+   "shipped_sha256_lf": "8dbf36ca85670156ab9be9e42417ba537efab731b008b13221e86e4b7f8f2de8",
+   "body_identical": true,
+   "imports_old": [
+    "BlockAllocationStates"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BlockAllocationStates"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookCandidateEnumeration",
+   "source_module": "BookCandidateEnumeration",
+   "source_sha256_lf": "502b10bd8fdfba6f9fe9f2936fe66b49ef03bac87bac71055e6ad5bc4bb12409",
+   "body_sha256_lf": "6150aba1326594f215e86e283e28c09418d0e577efe468438c85eb6c77c52a56",
+   "shipped_sha256_lf": "3f194c518ed27f739eacd9f1900170e673bfb254cf120c9b46219c65a144b47f",
+   "body_identical": true,
+   "imports_old": [
+    "BookStateCandidates"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookStateCandidates"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookEdges",
+   "source_module": "BookEdges",
+   "source_sha256_lf": "76b4d4a758b2caaae8dc25636b7e4f0e53ad22c644b3ba623cb4b27e9b168861",
+   "body_sha256_lf": "a05e7b058d5ff65d28c4008d66bd4b769649aeb27f1157a264a500f1864e1183",
+   "shipped_sha256_lf": "4c40c1b6c2f6c5e3e36432ba4a2f5e8f41151a414834113f4c5dfcfa7730e05c",
+   "body_identical": true,
+   "imports_old": [
+    "BookGraphCoordinates",
+    "UnifiedPSD.BookPoisson",
+    "GraphTriangle"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookGraphCoordinates",
+    "PSDBlockAllocation.UnifiedPSD.BookPoisson",
+    "PSDBlockAllocation.GraphTriangle"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookElliptopeHull",
+   "source_module": "BookElliptopeHull",
+   "source_sha256_lf": "24a164e2b4290ae2ca88b107c9ed74d8dfacb5421fa208c2426c209b407368b6",
+   "body_sha256_lf": "b0981094a102db1d0f31511779aad4ac7591208ff2d824c67aa50b7097a28f8d",
+   "shipped_sha256_lf": "d74edc43d3336452ae65194f8e1b7065700a953cedc1c4061140b9b5d92c11d6",
+   "body_identical": true,
+   "imports_old": [
+    "BookPairImages",
+    "FiniteConvexUnion",
+    "Mathlib.Analysis.LocallyConvex.Separation"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookPairImages",
+    "PSDBlockAllocation.FiniteConvexUnion",
+    "Mathlib.Analysis.LocallyConvex.Separation"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookExactExamples",
+   "source_module": "BookExactExamples",
+   "source_sha256_lf": "ece9a7ecbf9b141f7c609a97022fea1c1e0f081be63332aefca8912620edc92f",
+   "body_sha256_lf": "a73fc7507b6631444c65bc9ed81505e70c27e3f967e5247e3e0411221ae38694",
+   "shipped_sha256_lf": "7375d87b9573f7cc47eca63356e451fef7f8cf85a47b80011221385ebe410e0f",
+   "body_identical": true,
+   "imports_old": [
+    "BookOracleEvaluation"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookOracleEvaluation"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookFastMessages",
+   "source_module": "BookFastMessages",
+   "source_sha256_lf": "d91dff449c94175ac66800ca9a41a76d9228cb58fcca99dd9c7ec62d73bf98d7",
+   "body_sha256_lf": "82a359bea51aa0f23de42f957182286d0d68b5b1bdc37652792ee326a18ce1a5",
+   "shipped_sha256_lf": "2359d0b15c232675fdadde816142fcd3322699332ea2c89ebcaae7cb29e5d13e",
+   "body_identical": true,
+   "imports_old": [
+    "BookStarPruning",
+    "BookCandidateEnumeration"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookStarPruning",
+    "PSDBlockAllocation.BookCandidateEnumeration"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookGraphCoordinates",
+   "source_module": "BookGraphCoordinates",
+   "source_sha256_lf": "5d217541193911ba9d5b2316266177db672fd51ebdc13b810f5f7cace123e36d",
+   "body_sha256_lf": "75305e85f9be84077919e249e65c49fc80f1bfa329be4c23409f06dbd531b42c",
+   "shipped_sha256_lf": "a19d3760bfa2aec7579f00c1e82e1112d327ecd36417bb1837095da7248817b4",
+   "body_identical": true,
+   "imports_old": [
+    "GraphGramCut",
+    "GraphAllocation",
+    "DiagonalCouplingMaximum",
+    "Mathlib.Analysis.InnerProductSpace.PiL2"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphGramCut",
+    "PSDBlockAllocation.GraphAllocation",
+    "PSDBlockAllocation.DiagonalCouplingMaximum",
+    "Mathlib.Analysis.InnerProductSpace.PiL2"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookGraphIsomorphism",
+   "source_module": "BookGraphIsomorphism",
+   "source_sha256_lf": "ba32b69d01dbbb06a74ebe92fd89580823f879b905ba8302609d7ef60781f137",
+   "body_sha256_lf": "bc8861b53b3500ead737548d456614417dda09bc84a5226cc3fdc6518d365c6d",
+   "shipped_sha256_lf": "5a0015bfbaa7e193bd8905c519f79123651092cc061be5764ae126c9d2072123",
+   "body_identical": true,
+   "imports_old": [
+    "BookStructure",
+    "BookRationalOracle",
+    "GraphRationalityEmbedding"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookStructure",
+    "PSDBlockAllocation.BookRationalOracle",
+    "PSDBlockAllocation.GraphRationalityEmbedding"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookGraphReduction",
+   "source_module": "BookGraphReduction",
+   "source_sha256_lf": "5fa61cffaf5775b6231cc3e73192a6bd6e6e8a990c81407808b54083594b7a25",
+   "body_sha256_lf": "29b909a989c4bd4cd17fc1140b8804c91fa31877873383e433d24107720efd2d",
+   "shipped_sha256_lf": "6e60d27f4941536ff05ffdb7e7e14810f5e8ab5c7c3cc3d42cf26fa8c886a9a6",
+   "body_identical": true,
+   "imports_old": [
+    "BookGraphCoordinates"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookGraphCoordinates"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookOracleEvaluation",
+   "source_module": "BookOracleEvaluation",
+   "source_sha256_lf": "9dcc3016e3ee0434ddce38d06f551d8cc6300600adb0bcd692a735d050aeaabe",
+   "body_sha256_lf": "d6d96e2f3ad9f67f14a520fa785955b5e7b7ff204af61e1765e79d90d00f3427",
+   "shipped_sha256_lf": "5bfed61c4846800e997a16615faae2239e0babc406d0af3c36ae02b0d846eb8e",
+   "body_identical": true,
+   "imports_old": [
+    "BookRealOracle",
+    "PairRationalOracle"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookRealOracle",
+    "PSDBlockAllocation.PairRationalOracle"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookPairImages",
+   "source_module": "BookPairImages",
+   "source_sha256_lf": "f37dff642125fadb140d8ef5a718c15cf4f761b7505e886b2a90dddaf51c2e60",
+   "body_sha256_lf": "1e6f02b1d5ef92e2d4f7fd2d4155645d20c7f95fc03b86c6922367d3e0d3801c",
+   "shipped_sha256_lf": "07f6db06effee786cc7056e594a90a937de9f74da53d7ef57cef1339a7a9be31",
+   "body_identical": true,
+   "imports_old": [
+    "TrianglePlanarHull",
+    "BookRationalOracle",
+    "Mathlib.Analysis.Convex.Topology",
+    "Mathlib.Data.Fintype.Prod"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.TrianglePlanarHull",
+    "PSDBlockAllocation.BookRationalOracle",
+    "Mathlib.Analysis.Convex.Topology",
+    "Mathlib.Data.Fintype.Prod"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookPairPositions",
+   "source_module": "BookPairPositions",
+   "source_sha256_lf": "bf2505a485972ae75848a66399a1b343931e8b5539302ce83a9f9bef94e525f0",
+   "body_sha256_lf": "abed1bf94eba9f339b53cd6c77c0749ef7794e6e4b1091b6f85bd8a8e49598e3",
+   "shipped_sha256_lf": "0c7f9b9514ed721bf7b3ecd4560f948d4cb523b6bf49faabc08a68048c101cf1",
+   "body_identical": true,
+   "imports_old": [
+    "BookPairSelectionCorrectness",
+    "Mathlib.Data.List.TakeDrop"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookPairSelectionCorrectness",
+    "Mathlib.Data.List.TakeDrop"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookPairSelectionCorrectness",
+   "source_module": "BookPairSelectionCorrectness",
+   "source_sha256_lf": "960607673449c086268a8e9f66c2f55d26f632e7ff6a6e86d1f0a7b352eca37d",
+   "body_sha256_lf": "2215eb7f5e649acf364046c6bca19dccc9cfffc1217122147176859817c0645e",
+   "shipped_sha256_lf": "0b7840200a669efa7cd0cb8a14ff3a3c62c1a3bb2857615e591e12fbc86cddb8",
+   "body_identical": true,
+   "imports_old": [
+    "PairRationalOracle"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.PairRationalOracle"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookRationalOracle",
+   "source_module": "BookRationalOracle",
+   "source_sha256_lf": "47ec5c18d9d5404e4ee34dc5ca7d279df77fe8f181d797e73b02ebbfc60b9f78",
+   "body_sha256_lf": "d776a75b8a4583cbc98080f944fc3e8ecb9d8999bdcabf97a72b2493703b0eb2",
+   "shipped_sha256_lf": "49044559d5c3e1753f5f65ffdfa5b39f9113531c8d5d4d415aa21da0b2caa23d",
+   "body_identical": true,
+   "imports_old": [
+    "BookGraphReduction",
+    "BookEdges",
+    "RationalDiagonalMaximum",
+    "GraphRationality"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookGraphReduction",
+    "PSDBlockAllocation.BookEdges",
+    "PSDBlockAllocation.RationalDiagonalMaximum",
+    "PSDBlockAllocation.GraphRationality"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookRealOracle",
+   "source_module": "BookRealOracle",
+   "source_sha256_lf": "d56b45ee0970fa4db987be8e1ddccc0656a37390c2d9a75a5291e07162006fd3",
+   "body_sha256_lf": "d9cbb800e2b79b15c5e0a6b19218ff73f5d73d9958c538abfbde40623463dff8",
+   "shipped_sha256_lf": "9f99ed62167dd0ddec1ce6e56beaa1489fd28d72767091b736aaf0fee4f7a5db",
+   "body_identical": true,
+   "imports_old": [
+    "BookElliptopeHull",
+    "TriangleRealSupport"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookElliptopeHull",
+    "PSDBlockAllocation.TriangleRealSupport"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookSelectedPruning",
+   "source_module": "BookSelectedPruning",
+   "source_sha256_lf": "38fe096223c3aad4e945f063f92f38e4d76f6712badf6016534156ce8f69be25",
+   "body_sha256_lf": "9bf1cccfbc3bf61d97ac4a81cd87d2047f8e50db2d4c806e6df2092af7a88a4e",
+   "shipped_sha256_lf": "db07a6aabe15ce2ec9b55d9c6913f5198fa6074804f5781be7102b6868cb3f30",
+   "body_identical": true,
+   "imports_old": [
+    "BookSparseOptimizer",
+    "BookGraphIsomorphism",
+    "GraphSelectedValue"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookSparseOptimizer",
+    "PSDBlockAllocation.BookGraphIsomorphism",
+    "PSDBlockAllocation.GraphSelectedValue"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookSemidefiniteLift",
+   "source_module": "BookSemidefiniteLift",
+   "source_sha256_lf": "e0f8fde8fb039619ee986698aa499216b0b0ea4b0f85726acea703b34a559626",
+   "body_sha256_lf": "cac546e0b256dab2dcc7a5f796f77bb821424a5a4b553eddfbc06a00c9c563d9",
+   "shipped_sha256_lf": "25dce0127ff65fd8042513654eb4141b9152afbe51b8e33ace5f71417301a01f",
+   "body_identical": true,
+   "imports_old": [
+    "BookElliptopeHull",
+    "GraphNormalization"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookElliptopeHull",
+    "PSDBlockAllocation.GraphNormalization"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookSparseOptimizer",
+   "source_module": "BookSparseOptimizer",
+   "source_sha256_lf": "89644f23d666bc9bfab455f3896b988164ef5f37ce87f39ef30e46d0ab430918",
+   "body_sha256_lf": "fe4e96d13b5c92c9b4fe7f77e8957c1af9a78bf337bd24b7ee20d0fbf0e4e7d7",
+   "shipped_sha256_lf": "d4e7d3e44445b186c1bc8123376edeef1c5ab325b8180a75bf13348fb4bd148b",
+   "body_identical": true,
+   "imports_old": [
+    "BookRationalOracle"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookRationalOracle"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookStarPruning",
+   "source_module": "BookStarPruning",
+   "source_sha256_lf": "37ae846ca072b80fc20c6ea06349a099ff376aac976a0b232e185e510d774562",
+   "body_sha256_lf": "c03556d9442dde85c2f7b11ea9bc9568d25c2cc3a8cdcd1d2ffeaf9a0559580b",
+   "shipped_sha256_lf": "918cf07d459668afc8f1f9e912b57e3e32fafca77f19651af34c11384370bed3",
+   "body_identical": true,
+   "imports_old": [
+    "BookStateOptimality",
+    "TriangleFreeSelectedReduction"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookStateOptimality",
+    "PSDBlockAllocation.TriangleFreeSelectedReduction"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookStateCandidates",
+   "source_module": "BookStateCandidates",
+   "source_sha256_lf": "baf904ca749c3ff2840d69fd1723de85a8c27df6c8102e744f2d929817a2e7d6",
+   "body_sha256_lf": "c850eaf5db89b93fce80ff27798b9f63567375203743fd46ce463a4ef9149b3f",
+   "shipped_sha256_lf": "6985123440a4d6899077f59107d5004ed669f83380c367508d01f338b9396484",
+   "body_identical": true,
+   "imports_old": [
+    "AllocationMessages",
+    "Mathlib.Data.Finset.Powerset"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.AllocationMessages",
+    "Mathlib.Data.Finset.Powerset"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookStateOptimality",
+   "source_module": "BookStateOptimality",
+   "source_sha256_lf": "beb68935d198b398f5b9fed754fa3b7f5e7032d6cb17586ea3167ee07475c35d",
+   "body_sha256_lf": "0d3c479e577e3eed0d7de7db127dfe36b580abf7842c282acdfa2b4ad49cb24c",
+   "shipped_sha256_lf": "2c3f5b2b751b9026c1c370c5a77e9f436d3abb57e8ecb596e5c108fb5fe73a63",
+   "body_identical": true,
+   "imports_old": [
+    "BookSelectedPruning",
+    "BookStateCandidates"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookSelectedPruning",
+    "PSDBlockAllocation.BookStateCandidates"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookStructure",
+   "source_module": "BookStructure",
+   "source_sha256_lf": "37ed8911b2c2df6e1e4dd6485f039f066929a3a919e90454fecaec6e6c8baa9b",
+   "body_sha256_lf": "c482edbc5e4840ce53f4eaca2fccf9d6af5b4f90873087adc93c8b06eae80241",
+   "shipped_sha256_lf": "94200a855a576a3939d317f974b521e0618ee1bb6bc87e6fcd6b722b2b7a779b",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.Combinatorics.SimpleGraph.Basic",
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Tactic.Tauto"
+   ],
+   "imports_new": [
+    "Mathlib.Combinatorics.SimpleGraph.Basic",
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Tactic.Tauto"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.C4Arithmetic",
+   "source_module": "C4Arithmetic",
+   "source_sha256_lf": "b150c20dc1c522cc1e7e433b7dbecac9a394e34f6b744b641e0a48290f27b04a",
+   "body_sha256_lf": "9f7fc256b7fbccd4bb4655948d43e7a85ed624639ad48754225d36734415db6e",
+   "shipped_sha256_lf": "bd1c0499d02be49f5c4293a70e86395741a65e95f1f0ff74e4fbb31c98573921",
+   "body_identical": true,
+   "imports_old": [
+    "C4PowerCertificate"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.C4PowerCertificate"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.C4Critical",
+   "source_module": "C4Critical",
+   "source_sha256_lf": "f85089c878c47995198c6111a41d98b61ceabb7f94d562642325fc5215adcc18",
+   "body_sha256_lf": "38d92d64376b041383a678a0facfaa6961713e23fd7aad51a08374afd2f0b510",
+   "shipped_sha256_lf": "4ef9f0b50327053d057bd0e2446b294cfeb31dafe21ddd0f63fb30aae6f63fad",
+   "body_identical": true,
+   "imports_old": [
+    "C4StrictCurve",
+    "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+    "Mathlib.Analysis.Calculus.LocalExtr.Rolle"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.C4StrictCurve",
+    "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+    "Mathlib.Analysis.Calculus.LocalExtr.Rolle"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.C4CriticalBracket",
+   "source_module": "C4CriticalBracket",
+   "source_sha256_lf": "f46b08ab103cd9fd2a62c074e03b82c908dec4d17bfe7b1c07e8c7c2adfbf3c0",
+   "body_sha256_lf": "7e4c4e2c0f4282790501028afee893f02667ec5752dd9d0902d21923d8b95428",
+   "shipped_sha256_lf": "98f15c9ab3e7584a9bcba72db0ae4d71f531b3df61bbf1dd53754b5308ec0f1a",
+   "body_identical": true,
+   "imports_old": [
+    "C4CurveTheorem"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.C4CurveTheorem"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.C4Curve",
+   "source_module": "C4Curve",
+   "source_sha256_lf": "fb1b35be3b239db85dd63ec15aaf2018f1d501fda371269fb3708b5d46b4cdb2",
+   "body_sha256_lf": "9474fc5120105e413cee8158885da8ececa9b6620bf27516c3d28322f6ad130a",
+   "shipped_sha256_lf": "e49c43ae17338fc725dfe789558ab316556587c2ec9b5beddecb12da9fd5cb8d",
+   "body_identical": true,
+   "imports_old": [
+    "GraphPoweredRetention",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+    "Mathlib.Analysis.Calculus.LocalExtr.Basic",
+    "Mathlib.Topology.Order.Compact"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphPoweredRetention",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+    "Mathlib.Analysis.Calculus.LocalExtr.Basic",
+    "Mathlib.Topology.Order.Compact"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.C4CurveTheorem",
+   "source_module": "C4CurveTheorem",
+   "source_sha256_lf": "1f209f48129098eb909677de75a2f4f3d7bf1aaa40d9374ce3ef1906e56e56f8",
+   "body_sha256_lf": "1a129fa29c4a0fbc6ed863bd64b38849f140c653bac8c99d20f2f16bbdd23927",
+   "shipped_sha256_lf": "6372d694f165278b7b43667bcbe4707ebb00c7cb501bf6ca812a04e08bea2cd3",
+   "body_identical": true,
+   "imports_old": [
+    "C4ThresholdContact",
+    "C4EtaCurve"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.C4ThresholdContact",
+    "PSDBlockAllocation.C4EtaCurve"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.C4EtaCurve",
+   "source_module": "C4EtaCurve",
+   "source_sha256_lf": "011e86bf7a30515596e55f8e5dcadc6a8b95fab16e8378918d8eeb9456b5b0cc",
+   "body_sha256_lf": "17124f1ecd18242de601920cb34ee383c0765af3efd8bd7c81d6e550b531d639",
+   "shipped_sha256_lf": "2194f9cd5b81ed2df64dd3b22f9c601a80dbf3d925382a1a48b160d9247929bc",
+   "body_identical": true,
+   "imports_old": [
+    "C4PoweredCurve"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.C4PoweredCurve"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.C4LogCertificate",
+   "source_module": "C4LogCertificate",
+   "source_sha256_lf": "229cda31be69c9cbd39d685e08ccaede6dbde20b1d04e51d0fa1893bba16d9ce",
+   "body_sha256_lf": "b04efea1ac369483a70daedeba83be504f3ce1caca7470f7e8bffba5245602af",
+   "shipped_sha256_lf": "fa01f356ea45195b0b396fc98cdacba3da7de71171b9168eb0b3a893371ed5a0",
+   "body_identical": true,
+   "imports_old": [
+    "RationalPowerBounds"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalPowerBounds"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.C4Maximizer",
+   "source_module": "C4Maximizer",
+   "source_sha256_lf": "0fae7767e55f2f66262dd0f8ffa8a61385f5e56caa29b23d5be576883ad50eb7",
+   "body_sha256_lf": "5a25c7a19ee61a08dc51542763d0323c948d30acf843963c2448624dcd05c6e6",
+   "shipped_sha256_lf": "dfb0a80558671db1d8c70c941fb63a228da2c30cb7dd3853eeaa2000f954f876",
+   "body_identical": true,
+   "imports_old": [
+    "C4Critical"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.C4Critical"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.C4PositiveCorrelation",
+   "source_module": "C4PositiveCorrelation",
+   "source_sha256_lf": "13db4297ee24cbd626adaaea87cf846832d0bc430844c21f21e12ed534ec878b",
+   "body_sha256_lf": "81066f8d2a16c6a8a91bc34da9e8204b90fa803631b408605fb9f8cde22c7e3c",
+   "shipped_sha256_lf": "540080307a352038405faf9bb8fa779b733a4f728082839b5932d93d6c9a0f82",
+   "body_identical": true,
+   "imports_old": [
+    "GraphC4"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphC4"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.C4PowerCertificate",
+   "source_module": "C4PowerCertificate",
+   "source_sha256_lf": "75cdc0286c43d4b832baf38437fadc44c34444342ba94ff2c9912a99b1333362",
+   "body_sha256_lf": "8804eea750da6162478510336458f8779d990a4d0d53f0f1250348d6300a6206",
+   "shipped_sha256_lf": "9f91f6cbc45db46e080786c3d5743221731f04d749ba0a0506214a46a8a289e8",
+   "body_identical": true,
+   "imports_old": [
+    "C4LogCertificate"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.C4LogCertificate"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.C4PoweredCurve",
+   "source_module": "C4PoweredCurve",
+   "source_sha256_lf": "10ef9095e15581fff6fc2e71194a2371a09f6a0af461719009eb2b0151fba613",
+   "body_sha256_lf": "9001f691612c5a332caf0356f89cc4c3c1027219499ddfbced4421e9d56d43c9",
+   "shipped_sha256_lf": "00edc7f75399b8c4d3db21b5fc5b189f4643852c925e2fb100048fc4196d345e",
+   "body_identical": true,
+   "imports_old": [
+    "C4Curve",
+    "GraphC4Power"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.C4Curve",
+    "PSDBlockAllocation.GraphC4Power"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.C4StrictCurve",
+   "source_module": "C4StrictCurve",
+   "source_sha256_lf": "1814e574266051b4e674b96c6b76779d76bec289010d50f6fb090279a6fab944",
+   "body_sha256_lf": "c91e3255099b659714c43a4b75aadc08658b36a49e7e27108b087e0735fbe5e8",
+   "shipped_sha256_lf": "a01894c61544e73fe734bbc5be84d6ebed9cd12b32e5af1ae206c6f7e1ad87e0",
+   "body_identical": true,
+   "imports_old": [
+    "C4PoweredCurve",
+    "GraphFullThreshold"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.C4PoweredCurve",
+    "PSDBlockAllocation.GraphFullThreshold"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.C4ThresholdContact",
+   "source_module": "C4ThresholdContact",
+   "source_sha256_lf": "71204594edfde69d295f00c334446e07b3a78a3c5981949965be64fc9634f394",
+   "body_sha256_lf": "90d1ca02672bde0153b2aabcf98de6038a6bac9a34eb5a416e3c7c99e15fad4d",
+   "shipped_sha256_lf": "ded26e2361df068109a066dc7135cdb2ef52115fa16486e7a5bed9152f9d6adb",
+   "body_identical": true,
+   "imports_old": [
+    "C4Maximizer"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.C4Maximizer"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.C4ThresholdEnclosure",
+   "source_module": "C4ThresholdEnclosure",
+   "source_sha256_lf": "176ea7b49ca45e6a0c6e84b5a524e027fdba7492634ff470bceb91a35bbfa48e",
+   "body_sha256_lf": "238cb95b1167d56bfe2bc8973715331e17f0aed7bed4ea51f671d96c56692b8b",
+   "shipped_sha256_lf": "285eeb27fbc2daf40f3e0351ae8f55ca46aeb496d7a22626163b07b1abbf225c",
+   "body_identical": true,
+   "imports_old": [
+    "C4CriticalBracket",
+    "C4Arithmetic"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.C4CriticalBracket",
+    "PSDBlockAllocation.C4Arithmetic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.C5FourEdge",
+   "source_module": "C5FourEdge",
+   "source_sha256_lf": "481fc849a397db0e3a8c11311378aca33d9421344a258406339dca34bf750211",
+   "body_sha256_lf": "c296949bd20aceb7192adc512fb35eada6adfc3d79a05fd0d179af1ec0b5e23f",
+   "shipped_sha256_lf": "3a3e29733c0e4ad27c86f1d45e14d840b83ebdf87ba463151ca16b6a23f54a95",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.Tactic.LinearCombination",
+    "Mathlib.Algebra.CharZero.Defs",
+    "Mathlib.Algebra.Field.Defs"
+   ],
+   "imports_new": [
+    "Mathlib.Tactic.LinearCombination",
+    "Mathlib.Algebra.CharZero.Defs",
+    "Mathlib.Algebra.Field.Defs"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.C5FullSupport",
+   "source_module": "C5FullSupport",
+   "source_sha256_lf": "ab5eb467668816285a62478f465796392ffe50d6864e5bb6329b4dae14563211",
+   "body_sha256_lf": "59ca82aeb8d1a9d23930a871aea15af3679dbda33279a6280ff3ef7ccb74899d",
+   "shipped_sha256_lf": "8e2a1af0830a874c62c4fe41e50cd3364188f7964958c5d85d87e5b8f47831ac",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.Tactic.LinearCombination",
+    "Mathlib.Algebra.CharZero.Defs",
+    "Mathlib.Algebra.Field.Defs"
+   ],
+   "imports_new": [
+    "Mathlib.Tactic.LinearCombination",
+    "Mathlib.Algebra.CharZero.Defs",
+    "Mathlib.Algebra.Field.Defs"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.CappedPowerSupport",
+   "source_module": "CappedPowerSupport",
+   "source_sha256_lf": "c3cc3fa7096a3818aed490baec64c0534ff674e0329ea7b5c86a61bbacea0569",
+   "body_sha256_lf": "fe11be4f79eea837bbb7c8f8c002861f8e8236eee9d355773d6f5641bd0b97c2",
+   "shipped_sha256_lf": "d0b0074f2c42e793d538530ad9289356e11db810abb0c1b46ed5c9e236c1840d",
+   "body_identical": true,
+   "imports_old": [
+    "CappedTwoSupport",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Continuity"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.CappedTwoSupport",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Continuity"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.CappedTwoSupport",
+   "source_module": "CappedTwoSupport",
+   "source_sha256_lf": "35d591b875c7cfbe30e52b99202296a0d018c3a50d336b8d108a76a520878d99",
+   "body_sha256_lf": "c34174f19fc2e9817f1b6c5b4fc7bfdedc7d5e92cfcaec94c7501c9419a5e3fd",
+   "shipped_sha256_lf": "311e9bfe7099f32efcfdb0d6f155b8d5ac9c43169360c025e7d9614e635c4094",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.Analysis.Convex.KreinMilman",
+    "Mathlib.Analysis.Convex.SpecificFunctions.Basic",
+    "Mathlib.Topology.Order.Compact",
+    "Mathlib.Tactic"
+   ],
+   "imports_new": [
+    "Mathlib.Analysis.Convex.KreinMilman",
+    "Mathlib.Analysis.Convex.SpecificFunctions.Basic",
+    "Mathlib.Topology.Order.Compact",
+    "Mathlib.Tactic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.ChordalBookStructure",
+   "source_module": "ChordalBookStructure",
+   "source_sha256_lf": "6d455ca770a2a85c3e9964697906b86a76869f241faee184ba6ff63d48189f06",
+   "body_sha256_lf": "872620a33e3de1c94074dbca15e5a3fc839cf75f0805ba0446b270bc19d0dd90",
+   "shipped_sha256_lf": "dd702ec375cb83ccead3c55eb473d86c0a7ff26996c7c0f11819edd096d36f7b",
+   "body_identical": true,
+   "imports_old": [
+    "ChordalForbidden",
+    "BookStructure"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.ChordalForbidden",
+    "PSDBlockAllocation.BookStructure"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.ChordalForbidden",
+   "source_module": "ChordalForbidden",
+   "source_sha256_lf": "ca2fb2bf65a7ae7ae2f66bb398be22b3b27e02b13277ff12a7e7fc769bcf3ae5",
+   "body_sha256_lf": "3c564574fb165d9ed5708a874812e6e92a499b3a359c81c71bf403882561d616",
+   "shipped_sha256_lf": "5dfed54ec3f8948281673754f172e2bedcf7b09a147ec9eae8a782340f0f4051",
+   "body_identical": true,
+   "imports_old": [
+    "ChordalSeparators",
+    "GraphK4Rationality",
+    "GraphGemRationality"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.ChordalSeparators",
+    "PSDBlockAllocation.GraphK4Rationality",
+    "PSDBlockAllocation.GraphGemRationality"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.ChordalSeparators",
+   "source_module": "ChordalSeparators",
+   "source_sha256_lf": "5d5b42dd86d77c6ca1848cb5fa8f6b90b1422ae19d3371755229459203055a17",
+   "body_sha256_lf": "9127df5fda398987b1e42d2b6c186702929576672ddbacfcca401910337f71ea",
+   "shipped_sha256_lf": "cad196aed52d270ee64659b828d91ccd11f34a7f79a4a3440c9575b85cead986",
+   "body_identical": true,
+   "imports_old": [
+    "ChordalDirac",
+    "FiniteBlockConnectivity"
+   ],
+   "imports_new": [
+    "GraphClassesLib.Erdos81PaperIIContrib.Chordal",
+    "PSDBlockAllocation.FiniteBlockConnectivity"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.CommonDenominatorBounds",
+   "source_module": "CommonDenominatorBounds",
+   "source_sha256_lf": "0e448173863f59603aca4d0ef1c1a62e6ac6643a686d0f931e1ef2b28b66afcd",
+   "body_sha256_lf": "b654efcf02c644044f4c4b305cc832d65a11bd73d81b08ff03d3df14372b40cb",
+   "shipped_sha256_lf": "cd54e842647094ed4247279ff70ae8411ba90a0a75dbc8fc604ab3b265eff44f",
+   "body_identical": true,
+   "imports_old": [
+    "RationalHeightBounds"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalHeightBounds"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.ComputableBlockEnumeration",
+   "source_module": "ComputableBlockEnumeration",
+   "source_sha256_lf": "93d9acae5692ce106eead462dbf8df4f06bae4f8f166e01e84b42cf5a2a68499",
+   "body_sha256_lf": "0737f8848d47c4a563c987c28efa15876961e8c8d5785231310a9524f565a29b",
+   "shipped_sha256_lf": "c4bc20b90f98348191aacad1fc4855931480d4e352e8c58dacc2047daae4a875",
+   "body_identical": true,
+   "imports_old": [
+    "FiniteBoolTests",
+    "BlockConnectivityFormula",
+    "FiniteConnectivityAlgorithm"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.FiniteBoolTests",
+    "PSDBlockAllocation.BlockConnectivityFormula",
+    "PSDBlockAllocation.FiniteConnectivityAlgorithm"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.ComputableBlockSchedule",
+   "source_module": "ComputableBlockSchedule",
+   "source_sha256_lf": "4ed12805230ac606ff300993dfea5726dc83416b612220c22581526182cc8291",
+   "body_sha256_lf": "6d9822b8a61b2a1ef1da59bba6fd44cf4005b02783276b25dd97f2d6218ff7e0",
+   "shipped_sha256_lf": "073ddb0e38e271d63394fd751728907ab32d055751bf10accd5f027d24ba5a38",
+   "body_identical": false,
+   "imports_old": [
+    "ComputableBlockEnumeration",
+    "BlockAllocationDP",
+    "Mathlib.Combinatorics.Colex"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.ComputableBlockEnumeration",
+    "PSDBlockAllocation.BlockAllocationDP",
+    "Mathlib.Combinatorics.Colex"
+   ],
+   "manual_fix": "scheduleFromGraph: implicit arguments (G := G) (S := S) given explicitly to computeSchedule"
+  },
+  {
+   "module": "PSDBlockAllocation.ComputableBookHubs",
+   "source_module": "ComputableBookHubs",
+   "source_sha256_lf": "5de6e622e538afbcf9e216a9d676f3f72f6905276de507abc9c2416d870b9d9b",
+   "body_sha256_lf": "ced4abb5a113830a11ad4a64fe9f24a829784eed78e738ae78ac6afd0b5abdcd",
+   "shipped_sha256_lf": "475e32db1cf009c5781d42224ae13285c153479419728ed2cf714a3fb5d8a3b6",
+   "body_identical": true,
+   "imports_old": [
+    "GraphLocalRecognition",
+    "Mathlib.Data.Finset.Max"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphLocalRecognition",
+    "Mathlib.Data.Finset.Max"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.ComputableLocalModel",
+   "source_module": "ComputableLocalModel",
+   "source_sha256_lf": "a3cfb73541c1ca9eab893246dc3cfb29ede17c487d3e2d7e7f80cf199ea99f07",
+   "body_sha256_lf": "276777e70ab67294ea7eef0cdd5992b857b82401151febc861a2dfa4b9f956f5",
+   "shipped_sha256_lf": "af6c2c6095a5f4e3efa60ac134a9c08ca0a342df2837bed9cd1035b605898d0d",
+   "body_identical": true,
+   "imports_old": [
+    "ComputableBookHubs"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.ComputableBookHubs"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.ComputableSharpBlockFactor",
+   "source_module": "ComputableSharpBlockFactor",
+   "source_sha256_lf": "55d9d3d60e15a4572efbb93f57385b48c8e1a4607b6b88cf2f5d8b2039a3753f",
+   "body_sha256_lf": "eea9e008eaf5edf560723408b0e01d61bd130224d96603f2d4fc88be4f6f9f3a",
+   "shipped_sha256_lf": "319c79226a647e9484ba1fe9273118d01846ec8bd97d0407ca2890f5147e3f54",
+   "body_identical": true,
+   "imports_old": [
+    "GraphCommonBlockModels",
+    "GraphLocalRecognition"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphCommonBlockModels",
+    "PSDBlockAllocation.GraphLocalRecognition"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.ConcreteBookState",
+   "source_module": "ConcreteBookState",
+   "source_sha256_lf": "617ff0f6f1868ffe299414ee67a511ec439c6c83f6bfcea7487fdf9d1713b93f",
+   "body_sha256_lf": "cbfa27aa3fe890318a75d144e74cecf88db23d6686c8d47de4664993f645d515",
+   "shipped_sha256_lf": "1bc8ecc9324e8227fc645ecc57b1fdef0fff89e9eb3693713a6f3fb27abc6e33",
+   "body_identical": true,
+   "imports_old": [
+    "BookFastMessages",
+    "Mathlib.Data.Finset.Sort",
+    "Mathlib.Data.List.MinMax"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookFastMessages",
+    "Mathlib.Data.Finset.Sort",
+    "Mathlib.Data.List.MinMax"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.ConstructiveAllocationDP",
+   "source_module": "ConstructiveAllocationDP",
+   "source_sha256_lf": "2f3801a0268ef1eb2201e0d10af071bb988d406187b81db6237784370afb67e8",
+   "body_sha256_lf": "96e97f401882c68942af6e38e8d2e407a2883d2a0187fb4e46b07185c98108aa",
+   "shipped_sha256_lf": "89255450e77e848b7cc8afee28945a6100443a7cb84dff5ca74d360b2d972bd7",
+   "body_identical": true,
+   "imports_old": [
+    "BlockAllocationDP"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BlockAllocationDP"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.ConstructiveAllocationTrace",
+   "source_module": "ConstructiveAllocationTrace",
+   "source_sha256_lf": "34a0ad38a2ea88a0e064c20e59b641ddcb61a4ef9097fba9b5e3b8c266836337",
+   "body_sha256_lf": "0994b4e7cabf04746bcf578bb3df95e1cc80347174599494e9edb23862c8f13d",
+   "shipped_sha256_lf": "05636690fda16b8bf8b38e2d148f6d7ce70dbb4e841a994968b86d20a9586901",
+   "body_identical": true,
+   "imports_old": [
+    "ConstructiveAllocationDP",
+    "AllocationExecutionArithmetic"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.ConstructiveAllocationDP",
+    "PSDBlockAllocation.AllocationExecutionArithmetic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.DiagonalCouplingMaximum",
+   "source_module": "DiagonalCouplingMaximum",
+   "source_sha256_lf": "d762f802c818e19dc0ed2b40e68023719e4f7f6f1dd3e94df3f95a318e995f38",
+   "body_sha256_lf": "433ba72afaf41b98a20f378d0f55df99fc5c2964db22b1c824c65ca2975ef65a",
+   "shipped_sha256_lf": "a7425e1a8a342c407329f67df98a6c591ceb597f5207324c082db3cfe18e782a",
+   "body_identical": true,
+   "imports_old": [
+    "DiagonalCouplingSupport",
+    "Mathlib.LinearAlgebra.Matrix.PosDef",
+    "Mathlib.Topology.Order.Compact",
+    "Mathlib.Topology.Instances.Real.Lemmas",
+    "Mathlib.Algebra.Order.Star.Real",
+    "Mathlib.Analysis.InnerProductSpace.PiL2"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.DiagonalCouplingSupport",
+    "Mathlib.LinearAlgebra.Matrix.PosDef",
+    "Mathlib.Topology.Order.Compact",
+    "Mathlib.Topology.Instances.Real.Lemmas",
+    "Mathlib.Algebra.Order.Star.Real",
+    "Mathlib.Analysis.InnerProductSpace.PiL2"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.DiagonalCouplingSupport",
+   "source_module": "DiagonalCouplingSupport",
+   "source_sha256_lf": "a02decc00a0e6600ffbf3f16d5e71a74c927477e730a2e70aab6b99e0e9cdf89",
+   "body_sha256_lf": "d09568111c0f38883418c12e1d6908381449953eb8c6350f198b3f6a0b0d0d37",
+   "shipped_sha256_lf": "358ec1b415002b33dd8b390094434cea69d437ae561b5c93dd214627ed67089d",
+   "body_identical": true,
+   "imports_old": [
+    "TwoMomentReduction",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.TwoMomentReduction",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.EdgeLawTransport",
+   "source_module": "EdgeLawTransport",
+   "source_sha256_lf": "e48382676c61f839492beef740c5cab818a1dd5874ae82efffa0072357936c87",
+   "body_sha256_lf": "b28923dba837b43a4d5ce3d763a97b2e0110d08c49704d5e891b4ad9568ae18b",
+   "shipped_sha256_lf": "89d2c17a059e21622e51c5055196dde0bb0cc3bd1c0652679dd2cd1e33350ace",
+   "body_identical": true,
+   "imports_old": [
+    "GraphPairCapacity"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphPairCapacity"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.EdgeOwnerConnectivity",
+   "source_module": "EdgeOwnerConnectivity",
+   "source_sha256_lf": "4cdc5879f3f9796fc05b2161d3565332bd1b9b33176b64c318e1e2e1571ada8e",
+   "body_sha256_lf": "8cb0f256bc30062be3bd0b3000685ee21db43aa607121d7c765b264b70c386f1",
+   "shipped_sha256_lf": "06a31e845174a7068f46e80c385d7cb476bc6a1b191db3ce80183dbd04c2613d",
+   "body_identical": true,
+   "imports_old": [
+    "BlockConnectivityFormula",
+    "GraphBlockGraphs"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BlockConnectivityFormula",
+    "PSDBlockAllocation.GraphBlockGraphs"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.ExpPolynomialTangency",
+   "source_module": "ExpPolynomialTangency",
+   "source_sha256_lf": "39ba0dc024c2e0f226454d0db4205c6a601fe180dc9f8452a749c3919e430205",
+   "body_sha256_lf": "daa796237457eb5b413be9bc64851493e26d4e80d34542d0b69cd2fe6fa58c99",
+   "shipped_sha256_lf": "b8dd65be88b57237db11f6443779ca6598b8689987c4c58d9b10a500467bdd00",
+   "body_identical": true,
+   "imports_old": [
+    "Poisson.LindemannBasic",
+    "Mathlib.FieldTheory.AlgebraicClosure",
+    "Mathlib.RingTheory.Localization.Integral",
+    "Mathlib.Algebra.Polynomial.Derivative"
+   ],
+   "imports_new": [
+    "Poisson.LindemannBasic",
+    "Mathlib.FieldTheory.AlgebraicClosure",
+    "Mathlib.RingTheory.Localization.Integral",
+    "Mathlib.Algebra.Polynomial.Derivative"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.ExponentialMinimum",
+   "source_module": "ExponentialMinimum",
+   "source_sha256_lf": "c2098f3d2bd353462d66b0b1f006cd74b382e96a24dfb8c4b13384cefd9518ca",
+   "body_sha256_lf": "d48aa659a22fe6bf2e1e0fef09b21e89467a9506e7b8b6c61fda791785624649",
+   "shipped_sha256_lf": "b1b30319dcefc0f11dd25686a30a4dd12ae165e45d1b8078c43571a9d5f9d059",
+   "body_identical": true,
+   "imports_old": [
+    "ExponentialMoments",
+    "Mathlib.MeasureTheory.Integral.Pi",
+    "Mathlib.Probability.HasLaw",
+    "Mathlib.Topology.Order.Lattice"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.ExponentialMoments",
+    "Mathlib.MeasureTheory.Integral.Pi",
+    "Mathlib.Probability.HasLaw",
+    "Mathlib.Topology.Order.Lattice"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.ExponentialMoments",
+   "source_module": "ExponentialMoments",
+   "source_sha256_lf": "bbf151da104d0c8820ff7b471319cd3d34f468e05248522b8756e094e4b333d1",
+   "body_sha256_lf": "dfa7a4675424e2eca2dbf850241754ade67e2d3040fc05ddb2139b62c7573763",
+   "shipped_sha256_lf": "35d4fdd4ae412a6cbe8ea34ce8e7dd8ac15996aaae1b7b41c2c057bd43ec1801",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.Probability.Distributions.Exponential",
+    "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+    "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals"
+   ],
+   "imports_new": [
+    "Mathlib.Probability.Distributions.Exponential",
+    "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+    "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.FiniteBlockConnectivity",
+   "source_module": "FiniteBlockConnectivity",
+   "source_sha256_lf": "718f397f74da070f3474e1a9ae923e6c3b44063b26b8f697588b566a005662e8",
+   "body_sha256_lf": "4928711e45d8b2071bf6b301f6bbf879c74907d55ac64ddae9df1c0eee293966",
+   "shipped_sha256_lf": "db0dff2779f8161097e38136f2384af82eb492b5c7b3df64db928a2671cb65af",
+   "body_identical": true,
+   "imports_old": [
+    "FiniteBlockDecomposition",
+    "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.FiniteBlockDecomposition",
+    "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.FiniteBlockDecomposition",
+   "source_module": "FiniteBlockDecomposition",
+   "source_sha256_lf": "93e8745259ec972d392b5cbc0d4b5ce35ff766d6c57d049ba0902f0697140375",
+   "body_sha256_lf": "1a838415668a0bd7981df4c40a6488156da4b84d6dd19192d933e31491933036",
+   "shipped_sha256_lf": "1454a2eed488d787ba2d9556b84688306232056fd033669a6a424a6451249f76",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.Combinatorics.SimpleGraph.Basic",
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Data.Finset.Powerset"
+   ],
+   "imports_new": [
+    "Mathlib.Combinatorics.SimpleGraph.Basic",
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Data.Finset.Powerset"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.FiniteBlockStructuralTools",
+   "source_module": "FiniteBlockStructuralTools",
+   "source_sha256_lf": "70ffe78448c66ea1be00c8f7688556dd2cd3f982dccaa390aebf2946fd94cb30",
+   "body_sha256_lf": "29a575b9e790953ce3387a2e4d7df32a45a726bd304a942cbda52d0a171aaf24",
+   "shipped_sha256_lf": "fc9480244297a2f3ca635a7be67f3283c4809b1deaaf1af70ef2d1ccaf22cdb0",
+   "body_identical": true,
+   "imports_old": [
+    "FiniteBlockConnectivity",
+    "BookStructure"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.FiniteBlockConnectivity",
+    "PSDBlockAllocation.BookStructure"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.FiniteBoolTests",
+   "source_module": "FiniteBoolTests",
+   "source_sha256_lf": "9d6f05694a2506b2ba3f806c5ff2dc1332f637537e8737a11e5b71b072aa9189",
+   "body_sha256_lf": "e7ca601aec98989c2e070d4491a9496799e444f93a7959db3c920bacb5c2596b",
+   "shipped_sha256_lf": "b4770b8c4bfef16709d99bb2cf3c046f32790d97df63325324b69a1bb0005b9f",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.Data.Finset.Basic"
+   ],
+   "imports_new": [
+    "Mathlib.Data.Finset.Basic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.FiniteConnectivityAlgorithm",
+   "source_module": "FiniteConnectivityAlgorithm",
+   "source_sha256_lf": "7a551fbd1b26262536e022ee3134e055ace06c6e4c6d14010a7922b340d559b8",
+   "body_sha256_lf": "3ea802b5920434053eb4f3e7c05ee6cde5b8b14f78f7e38a0465d78c57b36909",
+   "shipped_sha256_lf": "0c9a65683fef1b6be454dedabe006ab4011ea9085f90d09b32cb7869b7d9a101",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite"
+   ],
+   "imports_new": [
+    "Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.FiniteConvexUnion",
+   "source_module": "FiniteConvexUnion",
+   "source_sha256_lf": "d0903c7a2239c08e3a5061e07c438db2675acc287458d1c6625d7b80d070dca7",
+   "body_sha256_lf": "f53e1bb1771dc49ebbcc6152f68a1045e6001c09a77d1ecc8119b147e896a4b5",
+   "shipped_sha256_lf": "939809ce97f0b2c8c45286cb1fb1b4917805c0c1f836f1e4b13f25c3496d3886",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.Analysis.Convex.StdSimplex",
+    "Mathlib.Analysis.Convex.Combination",
+    "Mathlib.Analysis.Convex.Topology",
+    "Mathlib.Tactic"
+   ],
+   "imports_new": [
+    "Mathlib.Analysis.Convex.StdSimplex",
+    "Mathlib.Analysis.Convex.Combination",
+    "Mathlib.Analysis.Convex.Topology",
+    "Mathlib.Tactic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.FiniteCoordinatePairs",
+   "source_module": "FiniteCoordinatePairs",
+   "source_sha256_lf": "a59776d334e8c9301fae63b66d2a895b0934b70c9686a2cc6f897ca835cb5a5d",
+   "body_sha256_lf": "b6327ce1e9ea2f2eead869097c36f5297290cbc6db3ae283696ab6fb66532814",
+   "shipped_sha256_lf": "b39eb549a844e9bd5f490175eeef9133a990d7577c9cc40087485f042ee92cf1",
+   "body_identical": true,
+   "imports_old": [
+    "DiagonalCouplingMaximum",
+    "TwoCoordinateRational"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.DiagonalCouplingMaximum",
+    "PSDBlockAllocation.TwoCoordinateRational"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.FiniteHomogeneous",
+   "source_module": "FiniteHomogeneous",
+   "source_sha256_lf": "f5b1d4d03a6bcdeeb9e6f6b7c74321f0c57acdc2e49886371f56ae0ab5c83634",
+   "body_sha256_lf": "62cb1d3a0670f6d5f19bb9a583d53552f714a5855628cc4cb66f9a25b7c86536",
+   "shipped_sha256_lf": "a39851fc58ef80dc402f25c245a2d0cffbf181d5ce069d403b42aa905ddccfe3",
+   "body_identical": true,
+   "imports_old": [
+    "RankTwoHomogeneous",
+    "UnifiedPSD.MatchingGenerating",
+    "Mathlib.Algebra.Order.Ring.Pow"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RankTwoHomogeneous",
+    "PSDBlockAllocation.UnifiedPSD.MatchingGenerating",
+    "Mathlib.Algebra.Order.Ring.Pow"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.FinitePowerPolynomial",
+   "source_module": "FinitePowerPolynomial",
+   "source_sha256_lf": "c78409b1f2d53adb94c1ce87f3318e5ede0d3cee94ba6d75ab047f112159b7d4",
+   "body_sha256_lf": "cbcd8402eb0a461bab6648c6742478f1da1dc12b0fc5e33e50f815d18addbab0",
+   "shipped_sha256_lf": "71be678c8a38ce2fd37329d76a7792d3a31177c262f1a60e5544fe4c66f2fc73",
+   "body_identical": true,
+   "imports_old": [
+    "PositiveContactCompact",
+    "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Analysis.Normed.Group.Bounded"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.PositiveContactCompact",
+    "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Analysis.Normed.Group.Bounded"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.FiniteProbabilityPushforward",
+   "source_module": "FiniteProbabilityPushforward",
+   "source_sha256_lf": "e60466810cc28a7ee12aa763c01f3bf5018a0bb5136d7abd1d29198d4581ec7c",
+   "body_sha256_lf": "e8b4bdf9f1255842d4cbb23578f532b2fa14a1255082ea43e17149728cde946c",
+   "shipped_sha256_lf": "d6680e2aeea582458a7bf34d3cef644500795236cdf77647af78c820af07f87a",
+   "body_identical": true,
+   "imports_old": [
+    "UnifiedPSD.PoissonRankTwo",
+    "Mathlib.MeasureTheory.Integral.Bochner.Set",
+    "Mathlib.MeasureTheory.Measure.Real"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.UnifiedPSD.PoissonRankTwo",
+    "Mathlib.MeasureTheory.Integral.Bochner.Set",
+    "Mathlib.MeasureTheory.Measure.Real"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GemApexMaximum",
+   "source_module": "GemApexMaximum",
+   "source_sha256_lf": "866a262549458ed963d30d41a1837b328144b741e52538b62d2f3510652e706c",
+   "body_sha256_lf": "4904419b62e063a561c3eaa6b4cdebb5fb3f1f103a7d748cebb5da2b83e5bee6",
+   "shipped_sha256_lf": "9ac9988338accce7ad5bca92aa89d37afb37060af71b5e7f287b1e460e7c9696",
+   "body_identical": true,
+   "imports_old": [
+    "QuadraticMaximum",
+    "GemEigenScalars"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.QuadraticMaximum",
+    "PSDBlockAllocation.GemEigenScalars"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GemEigenScalars",
+   "source_module": "GemEigenScalars",
+   "source_sha256_lf": "57b78f876dd7f6bf1a14be8258c1596db3f667a7c7b0518cd6f4025bd5fa9ab1",
+   "body_sha256_lf": "d7189dc9290599830d38a05a4f0321bc6294e980e615be7dae0c01f0434cdb2d",
+   "shipped_sha256_lf": "346825ac16ee4365795e50a915ed52ae0383b3d9de9e5d472721a1ee3f9c75a1",
+   "body_identical": true,
+   "imports_old": [
+    "GemGramScalars"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GemGramScalars"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GemGramScalars",
+   "source_module": "GemGramScalars",
+   "source_sha256_lf": "df087f9eea8e59d1ba2634d1256bddfc7a6378fa9ce5115d278ba3db8120c230",
+   "body_sha256_lf": "4bbc9d140428a443fa443e72aaa32a136f19990262fc97a0e20a709e406f6ab3",
+   "shipped_sha256_lf": "61fe62922df31cc03b3ee46c8d7d49a1c2a07badfb5ae815696c2f7eff5e86dc",
+   "body_identical": true,
+   "imports_old": [
+    "K4GramBound",
+    "UnifiedPSD.GemAlgebra",
+    "Mathlib.Tactic"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.K4GramBound",
+    "PSDBlockAllocation.UnifiedPSD.GemAlgebra",
+    "Mathlib.Tactic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GemGramUpper",
+   "source_module": "GemGramUpper",
+   "source_sha256_lf": "7da5d22d14edd484ae835f78d2e99bb8b2099e81ab4bbdb913669e7e55f03c44",
+   "body_sha256_lf": "0a10acd50add88b083ae733978d0eb7e4a338753e99da29e728d72c6f6e6c0de",
+   "shipped_sha256_lf": "c9b7fbb0b0a060337b6a842025227884659be94f9c9f175d5d99bad7d7def67c",
+   "body_identical": true,
+   "imports_old": [
+    "GemApexMaximum",
+    "GemRootMaximum"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GemApexMaximum",
+    "PSDBlockAllocation.GemRootMaximum"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GemPolynomial",
+   "source_module": "GemPolynomial",
+   "source_sha256_lf": "f2036300f80c1ae419b843b538203d8968c6e6e1df5035eb609cf8d3cac90c56",
+   "body_sha256_lf": "9fe7868f976a69f30ed2e92732654a912fe0827d2b4412ca3b4705105405d0d8",
+   "shipped_sha256_lf": "a7267102c59d928402b645f101a51e2c642ece28da9b91b1cd431b1300a93b2f",
+   "body_identical": true,
+   "imports_old": [
+    "UnifiedPSD.GemAlgebra",
+    "Mathlib.NumberTheory.Real.Irrational",
+    "Mathlib.RingTheory.Polynomial.RationalRoot",
+    "Mathlib.Tactic.ComputeDegree",
+    "Mathlib.Tactic.NormNum"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.UnifiedPSD.GemAlgebra",
+    "Mathlib.NumberTheory.Real.Irrational",
+    "Mathlib.RingTheory.Polynomial.RationalRoot",
+    "Mathlib.Tactic.ComputeDegree",
+    "Mathlib.Tactic.NormNum"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GemPositiveRoot",
+   "source_module": "GemPositiveRoot",
+   "source_sha256_lf": "54b06eff6ac6eecedf183fe7a4663a10f7616680fdf0a7beab18afb8be89607f",
+   "body_sha256_lf": "1d161ed89fad9bb4c7365d7462f39ec943aa690b9939bdb720fd98348a2c9ef6",
+   "shipped_sha256_lf": "f4b974fa618ee48cf7326f846ff3e80325cbd548ef08d9f1dffa0f3d1891bea6",
+   "body_identical": true,
+   "imports_old": [
+    "GemPolynomial",
+    "Mathlib.Topology.Order.IntermediateValue",
+    "Mathlib.Tactic.Continuity"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GemPolynomial",
+    "Mathlib.Topology.Order.IntermediateValue",
+    "Mathlib.Tactic.Continuity"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GemRealization",
+   "source_module": "GemRealization",
+   "source_sha256_lf": "c255ad69b1a0325e19bb7c5f535df4a2ae0eb770e5eba7fb7d8c23ca5671bf37",
+   "body_sha256_lf": "5b5a493e1a2aef42d4d78ec65d589e4f6f14b427b4976a1a74a405e5359c4ae4",
+   "shipped_sha256_lf": "3ca1d465d584cacb129343b038270054eda7969fffecfc4936e146f0d00cfe12",
+   "body_identical": true,
+   "imports_old": [
+    "GemGramUpper"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GemGramUpper"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GemRootMaximum",
+   "source_module": "GemRootMaximum",
+   "source_sha256_lf": "492a694566f830571ca3f0a3b70f87c0d7a2ec08e0ccbe3fab46377ae98b3d3a",
+   "body_sha256_lf": "004ab4b41fea7e2a92d2b777c380ebf34e421b1e0d1eb70a1601133cca758fa5",
+   "shipped_sha256_lf": "28df95bc99cf78546535c46690d12d7e2ba6bee4b8ef7d90cb6fdde215299e52",
+   "body_identical": true,
+   "imports_old": [
+    "GemPositiveRoot",
+    "Mathlib.Tactic"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GemPositiveRoot",
+    "Mathlib.Tactic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GeneralMassContact",
+   "source_module": "GeneralMassContact",
+   "source_sha256_lf": "23020433fc7feba5afd12ff55f26396aea43bae48fa4d29b402a11e773c1b7e0",
+   "body_sha256_lf": "9812e3ce8d73c1ac2589b941a50fd71b8ac60a8d376a75dd7bbb32445b902a16",
+   "shipped_sha256_lf": "95f308b1425d8f3c30121fc03f2634c141cc426e94c8f12bdc1704ae558d89b0",
+   "body_identical": true,
+   "imports_old": [
+    "GeneralMassTranscendence",
+    "FinitePowerPolynomial",
+    "Mathlib.Analysis.Calculus.LocalExtr.Basic"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GeneralMassTranscendence",
+    "PSDBlockAllocation.FinitePowerPolynomial",
+    "Mathlib.Analysis.Calculus.LocalExtr.Basic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GeneralMassTranscendence",
+   "source_module": "GeneralMassTranscendence",
+   "source_sha256_lf": "c6813c26ed7771aab73d98e57dfa010543f471244450f30d2b4e17cbaa5ef14a",
+   "body_sha256_lf": "f7a1ef62d57f7faaddb514ef3952b5354161891098fd42254096590d8077b30d",
+   "shipped_sha256_lf": "372d0780e831934661bc6f6b4d87914a256b8d51b4b0a4b09cf7a13dd028f982",
+   "body_identical": true,
+   "imports_old": [
+    "ExpPolynomialTangency",
+    "GraphEvenClique",
+    "Mathlib.Analysis.Calculus.Deriv.Polynomial"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.ExpPolynomialTangency",
+    "PSDBlockAllocation.GraphEvenClique",
+    "Mathlib.Analysis.Calculus.Deriv.Polynomial"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GeneralPairCapacity",
+   "source_module": "GeneralPairCapacity",
+   "source_sha256_lf": "172246d7f63cd397b5b05cd9726a4d9f922193c25146996ae61cf0b2fe232a43",
+   "body_sha256_lf": "498d6671e1529e213924aade6d55bbd24e426eb3b6e565faf0c309540f3b47a1",
+   "shipped_sha256_lf": "0dc0d7ee951bdd92fec28641b4165206055f570ea095bce9dcc628095f251154",
+   "body_identical": true,
+   "imports_old": [
+    "UnifiedPSD.PoissonRankTwo",
+    "Mathlib.Analysis.Real.Sqrt",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.BigOperators.Field",
+    "Mathlib.Data.Fintype.Option",
+    "Mathlib.Data.Fintype.Sum",
+    "Mathlib.Data.Fintype.Prod",
+    "Mathlib.Data.Fintype.BigOperators"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.UnifiedPSD.PoissonRankTwo",
+    "Mathlib.Analysis.Real.Sqrt",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.BigOperators.Field",
+    "Mathlib.Data.Fintype.Option",
+    "Mathlib.Data.Fintype.Sum",
+    "Mathlib.Data.Fintype.Prod",
+    "Mathlib.Data.Fintype.BigOperators"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphAllocation",
+   "source_module": "GraphAllocation",
+   "source_sha256_lf": "cf18771360645a39c7025a1b6f4b5f9f8382140c9834bd02204fe37e8e553be8",
+   "body_sha256_lf": "ad5a7e70d5135481abda44d01d670d8432465eb6b332035fbc30dbe5f58a28a8",
+   "shipped_sha256_lf": "6355fdfbcf5a1e38466649a58a48d5daf1040f48b70a78c7e38045443d2eb58d",
+   "body_identical": true,
+   "imports_old": [
+    "AllocationPrinciple",
+    "Mathlib.LinearAlgebra.Matrix.PosDef",
+    "Mathlib.Combinatorics.SimpleGraph.Basic",
+    "Mathlib.Algebra.Order.Star.Real"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.AllocationPrinciple",
+    "Mathlib.LinearAlgebra.Matrix.PosDef",
+    "Mathlib.Combinatorics.SimpleGraph.Basic",
+    "Mathlib.Algebra.Order.Star.Real"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphAllocationBudgets",
+   "source_module": "GraphAllocationBudgets",
+   "source_sha256_lf": "e87b46c085a175ba0531f851c1b2f915a303bc5ed3c94f412408a6b2172e63a0",
+   "body_sha256_lf": "c760768efe6a5b87a3b13fc3e18eceea3486c790ead56521a45619b3a20dcd3e",
+   "shipped_sha256_lf": "ff3c2d6401b2cf41a28738507fff2a6856789464ec270e82ea0bfbeec18cb3f7",
+   "body_identical": true,
+   "imports_old": [
+    "GraphSelectedBounds",
+    "GraphBlockEdgePartition",
+    "AllocationExecutionBounds",
+    "BlockFastDP"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphSelectedBounds",
+    "PSDBlockAllocation.GraphBlockEdgePartition",
+    "PSDBlockAllocation.AllocationExecutionBounds",
+    "PSDBlockAllocation.BlockFastDP"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphAllocationDP",
+   "source_module": "GraphAllocationDP",
+   "source_sha256_lf": "0cffa39ed3488343e10de109331556e92372b129df9d1b625d01c64878406a8f",
+   "body_sha256_lf": "70328f51b775ddb6bf111629aef0fd10b342fad4d92ff6b9fa9b0ef6188e277d",
+   "shipped_sha256_lf": "c5aca030f649bd5e1486c989e31810b36f7f43edbdb37a406fd73dfbbdb5ed3f",
+   "body_identical": true,
+   "imports_old": [
+    "BlockAllocationDP",
+    "GraphAllocationStateIdentity",
+    "GraphRationalOptimizer"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BlockAllocationDP",
+    "PSDBlockAllocation.GraphAllocationStateIdentity",
+    "PSDBlockAllocation.GraphRationalOptimizer"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphAllocationStateIdentity",
+   "source_module": "GraphAllocationStateIdentity",
+   "source_sha256_lf": "107a79db82f00d0a6a0f481d4a94c6de2d75ead683de131c5a976541ee3e5201",
+   "body_sha256_lf": "2f15257fe7324b6e8ae7b14f8d8be334267daf3d64955dbb66d99e2a2e695f04",
+   "shipped_sha256_lf": "92927e833b24585aa5278bf4556a167b461b22ccda91e9887942ef78fd9a8c78",
+   "body_identical": true,
+   "imports_old": [
+    "GraphSelectedValue",
+    "BlockAllocationStates"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphSelectedValue",
+    "PSDBlockAllocation.BlockAllocationStates"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphBlockEdgeBudget",
+   "source_module": "GraphBlockEdgeBudget",
+   "source_sha256_lf": "1602c629ff612ca88b69f282076c9afe9ceb75df72b219f3ecb8ae4ca2b56aca",
+   "body_sha256_lf": "de4276a359e53b02ac0ffa8fd178e5d13b6cb377e9cb8a9821912e679476a90a",
+   "shipped_sha256_lf": "1212030334d5dd906170380cb5617cfb3f0b941cce97d940e7f3dee5d042169c",
+   "body_identical": true,
+   "imports_old": [
+    "GraphBlockEdgePartition",
+    "BookStructure"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphBlockEdgePartition",
+    "PSDBlockAllocation.BookStructure"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphBlockEdgePartition",
+   "source_module": "GraphBlockEdgePartition",
+   "source_sha256_lf": "a8860156510b3fdff3c678f4a9e4dd285f8dfed3642952d2a62f348becfcf8c6",
+   "body_sha256_lf": "db08a41f83de75e409daf85b04b6cbdbb5e770123c09c14b84bcb651f05096a9",
+   "shipped_sha256_lf": "d65c1afd06ccd60be2b3a7d1f79f4aa977bd00f3c26c5fa9233baf2fb56690ea",
+   "body_identical": true,
+   "imports_old": [
+    "GraphBlockGraphs",
+    "EdgeLawTransport",
+    "Mathlib.Data.Subtype"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphBlockGraphs",
+    "PSDBlockAllocation.EdgeLawTransport",
+    "Mathlib.Data.Subtype"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphBlockExtraction",
+   "source_module": "GraphBlockExtraction",
+   "source_sha256_lf": "ac6a991fc24948afe2dae1de853de16bc8fa22ef4a3ee10e4cfceddb2323d40d",
+   "body_sha256_lf": "db44b2723c1c7382de5e25492ee036de342321a072836602ed1fc7b996f51631",
+   "shipped_sha256_lf": "1de9c495d06f2c24079972ccadc72a9aedf9fab6bc902fa5480dfcb567068104",
+   "body_identical": true,
+   "imports_old": [
+    "GraphPSDDecomposition"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphPSDDecomposition"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphBlockGraphs",
+   "source_module": "GraphBlockGraphs",
+   "source_sha256_lf": "df058b42dea3a705776959025eb0a6c1e3fba48c3efbd7f9bdc5aca5bc2c7b24",
+   "body_sha256_lf": "95b4286c5b0a46480f631286e0251950ecd3cd79b682c8ebee6ba8d7988c2b3c",
+   "shipped_sha256_lf": "0ddba9c62b41606c43433b617d4be449400c39972137f97c3718fc754a28b2e7",
+   "body_identical": true,
+   "imports_old": [
+    "GraphBlockExtraction",
+    "GraphPoissonAllocation"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphBlockExtraction",
+    "PSDBlockAllocation.GraphPoissonAllocation"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphBlockInduced",
+   "source_module": "GraphBlockInduced",
+   "source_sha256_lf": "b551866cde4b623f6b52635d424937369a4d478fdd52603a49634a643bdbefbb",
+   "body_sha256_lf": "1afa882e8e66e9f35902fa10cf03ce9696d86b68c5b551f0f8fb460f759c6557",
+   "shipped_sha256_lf": "43bf2f4063bc69a1e6d0af729dc42d0fe60612d96579a9e26f3020868b0ade8e",
+   "body_identical": true,
+   "imports_old": [
+    "GraphBlockGraphs",
+    "GraphEmbeddingTransport"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphBlockGraphs",
+    "PSDBlockAllocation.GraphEmbeddingTransport"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphBlockLocality",
+   "source_module": "GraphBlockLocality",
+   "source_sha256_lf": "4a20a5a7103523de55dbb6357ffca342773ec9e687160f224d4120d0e89d632d",
+   "body_sha256_lf": "8667661a048c3ebd29fdf717e45e3e71bf4f5dc2690748761455dd4e37d607e1",
+   "shipped_sha256_lf": "8e48419b77e9eefd8e71fa225d2cea75ed352edcda7a230cbc4a1069100dcb16",
+   "body_identical": true,
+   "imports_old": [
+    "GraphPoweredLawTransport"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphPoweredLawTransport"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphBookRetention",
+   "source_module": "GraphBookRetention",
+   "source_sha256_lf": "10df22c789adea9faa16fbf41b9977888ef8603184631b06b4e7309b7d7205e7",
+   "body_sha256_lf": "2ac1d93ed6d76f771466b304b951e8ec2518750b443f387279958bf891d5ff93",
+   "shipped_sha256_lf": "9429e2377e1cc06bd07fd98a9acb22f4a225d38b6c0c81075c5844bc7241a58e",
+   "body_identical": true,
+   "imports_old": [
+    "BookEdges",
+    "GraphPoweredRetention"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookEdges",
+    "PSDBlockAllocation.GraphPoweredRetention"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphBookTriangleDP",
+   "source_module": "GraphBookTriangleDP",
+   "source_sha256_lf": "fb78c1f02d859489092f830d19d8ea64406c14ee08314244c6df85b627e0d023",
+   "body_sha256_lf": "86a2b0a5222aa7f7634d251861ba51d14483415c04f87d5fc46e884b57f742ae",
+   "shipped_sha256_lf": "4b2e82dc5978f0e8e94a5b95d5368d8fe7bac9f6014ed6e37e6f7fb1cf0a7096",
+   "body_identical": true,
+   "imports_old": [
+    "GraphAllocationDP",
+    "GraphRationalSelected",
+    "BookGraphIsomorphism",
+    "GraphTriangleFreeOracle"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphAllocationDP",
+    "PSDBlockAllocation.GraphRationalSelected",
+    "PSDBlockAllocation.BookGraphIsomorphism",
+    "PSDBlockAllocation.GraphTriangleFreeOracle"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphC4",
+   "source_module": "GraphC4",
+   "source_sha256_lf": "565f51744a4b8ecc6467817c3d3749cab4ac1753d6c34f0b473d4193b43af3f8",
+   "body_sha256_lf": "f6ef94253274137406fd94ddf15f17eb95fb8e5c2e5711563393a45b96c26a2f",
+   "shipped_sha256_lf": "89c059143567e3d2fec19f45f43fa3f8a41e83b83e6915e72f0b4643bcb6c62b",
+   "body_identical": true,
+   "imports_old": [
+    "GraphPoweredRetention",
+    "GraphTriangle",
+    "EdgeLawTransport",
+    "UnifiedPSD.C4Gram",
+    "Mathlib.Combinatorics.SimpleGraph.CycleGraph"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphPoweredRetention",
+    "PSDBlockAllocation.GraphTriangle",
+    "PSDBlockAllocation.EdgeLawTransport",
+    "PSDBlockAllocation.UnifiedPSD.C4Gram",
+    "Mathlib.Combinatorics.SimpleGraph.CycleGraph"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphC4Nonconvex",
+   "source_module": "GraphC4Nonconvex",
+   "source_sha256_lf": "fdd8cf291871f8c8d8fd77666fae014dfda96eb337b8f996181dfac87666fe6f",
+   "body_sha256_lf": "2ebeb177d1ca4a13c7204fef032b58d4dfde41674e2b30c75375b6bf2a02875c",
+   "shipped_sha256_lf": "e632ce7163dd34dc5e46501e812ae297a2eb63480e5474bdb447cc69159d56f0",
+   "body_identical": true,
+   "imports_old": [
+    "GraphC4Power"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphC4Power"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphC4Polytope",
+   "source_module": "GraphC4Polytope",
+   "source_sha256_lf": "5eebf81a81fac7384efa1c370ed8aeb4f194c8b382cc6d196d276fe7fecf5d12",
+   "body_sha256_lf": "f58a41fac13bcb8b622d6edb9a8881b74bf750598325e2c0bb71a67533822cb8",
+   "shipped_sha256_lf": "65265b7bef458c977e7a5b8c7edd0ba93cd4cfaa87f0e0ea49c91481f7b0bbc1",
+   "body_identical": true,
+   "imports_old": [
+    "GraphC4",
+    "Mathlib.Analysis.Convex.Hull"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphC4",
+    "Mathlib.Analysis.Convex.Hull"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphC4Power",
+   "source_module": "GraphC4Power",
+   "source_sha256_lf": "7e7995a11e26c3348b4bc7130efa41c4a8e8ac50577b6f9bfa6646b8e36e6813",
+   "body_sha256_lf": "f25e025a8cd21e5210e358282692f119ae9570327ddb598a242cef7d864f3875",
+   "shipped_sha256_lf": "084cd5d9bd422f6d170c213444424338bab24cc043a9d94ccaf7d426f77504e7",
+   "body_identical": true,
+   "imports_old": [
+    "GraphC4Polytope"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphC4Polytope"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphChordalRationality",
+   "source_module": "GraphChordalRationality",
+   "source_sha256_lf": "0cc3fbb6b978e7f07a708ff0afb995013db83e348b7238d8d8af196b9fec90ec",
+   "body_sha256_lf": "e0ef99d85c4268167b2bd056f3d10e71bf2490892301373054bb14ba4b171df0",
+   "shipped_sha256_lf": "f87734abd9f4327e1864aea57828bc6eeeaebd8bd8068723877e1e37dca56774",
+   "body_identical": true,
+   "imports_old": [
+    "BookGraphIsomorphism",
+    "ChordalBookStructure",
+    "GraphRationalOptimizer",
+    "GraphRationalWitness"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookGraphIsomorphism",
+    "PSDBlockAllocation.ChordalBookStructure",
+    "PSDBlockAllocation.GraphRationalOptimizer",
+    "PSDBlockAllocation.GraphRationalWitness"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphClassAlgorithm",
+   "source_module": "GraphClassAlgorithm",
+   "source_sha256_lf": "035b495e81565cc278c5cf1774eaf57b50b7e1847beac2558ebc6abe6d3df2f6",
+   "body_sha256_lf": "ffd6b7e820513516b5d253809d73a7d333f9440971b3727e389f8654cd658cc3",
+   "shipped_sha256_lf": "05a2ed68201c46a647b900d0d97b7c2ea9dad318edb63507f328c0d774cd5481",
+   "body_identical": true,
+   "imports_old": [
+    "ComputableBlockSchedule",
+    "GraphLocalRecognition",
+    "GraphBookTriangleDP"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.ComputableBlockSchedule",
+    "PSDBlockAllocation.GraphLocalRecognition",
+    "PSDBlockAllocation.GraphBookTriangleDP"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphClassThresholds",
+   "source_module": "GraphClassThresholds",
+   "source_sha256_lf": "cf493af79552073635993668ce2694b2d08b59748ef82f2a05e3f7ef35dac28f",
+   "body_sha256_lf": "0e297aac5d6488d99a76ca4245473073bb6f3c388b0952fbf0a030b3db21e617",
+   "shipped_sha256_lf": "3f818e0f48a58b80a8986da3f055f197a85501eaee71041742e8d8424612f885",
+   "body_identical": true,
+   "imports_old": [
+    "GraphExactFamilyThresholds",
+    "RankTwoBlockRetention"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphExactFamilyThresholds",
+    "PSDBlockAllocation.RankTwoBlockRetention"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphCliqueArithmetic",
+   "source_module": "GraphCliqueArithmetic",
+   "source_sha256_lf": "ac58456e82a5af114479628449304545fb004005ca87d6e2ad24674df4499de7",
+   "body_sha256_lf": "dfb06fcfe3cc75c27304deb12262230004c2c73b9e373bd579e85e60ecf3f5e9",
+   "shipped_sha256_lf": "6332dcb33ade329977186d2a0fef6b6192fa109de7c857fed963db267f414511",
+   "body_identical": true,
+   "imports_old": [
+    "GeneralMassContact",
+    "GraphCliqueBlocks",
+    "GraphSmallCliques",
+    "GraphBookRetention"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GeneralMassContact",
+    "PSDBlockAllocation.GraphCliqueBlocks",
+    "PSDBlockAllocation.GraphSmallCliques",
+    "PSDBlockAllocation.GraphBookRetention"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphCliqueBlocks",
+   "source_module": "GraphCliqueBlocks",
+   "source_sha256_lf": "17d9de0fd298a9192a3e17973a58779f947c4ecf35e3b281f95e2bc6f4046d58",
+   "body_sha256_lf": "4fdaa6c83dbe6974a3ef1894c87ec339f94fa4561e8103bab95e7a73200850c9",
+   "shipped_sha256_lf": "5c491263a8ee0285cea51350af38835ec4693f9177927187b5bd4c3d59524a04",
+   "body_identical": true,
+   "imports_old": [
+    "GraphCliqueRetention",
+    "GraphLocalityTheorems",
+    "Mathlib.Combinatorics.SimpleGraph.Clique"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphCliqueRetention",
+    "PSDBlockAllocation.GraphLocalityTheorems",
+    "Mathlib.Combinatorics.SimpleGraph.Clique"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphCliqueRetention",
+   "source_module": "GraphCliqueRetention",
+   "source_sha256_lf": "c4eded3825b52a67b909a50e0364e03eb85c58f027c04681181fb951ca30199e",
+   "body_sha256_lf": "1df3727525eedf9f96310bf461b794a6d3aa4e676211f68315a9a790f7c62e22",
+   "shipped_sha256_lf": "0b98ee0f62a4f6baf268190234beb966b608865099fb955b7f2a2ba7975d686d",
+   "body_identical": true,
+   "imports_old": [
+    "GraphBookRetention",
+    "GraphEmbeddingTransport"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphBookRetention",
+    "PSDBlockAllocation.GraphEmbeddingTransport"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphCommonBlockModels",
+   "source_module": "GraphCommonBlockModels",
+   "source_sha256_lf": "571512cdf9c7a9b3c8111a5ae830dad92791591e627f14ce1b488808be33caa4",
+   "body_sha256_lf": "0cbd9b09171cd7af54cf62bd5ce5d69fee477814b8802a2177c6c12fa4b23c95",
+   "shipped_sha256_lf": "9f574970bd0c2116f76b5a6f7412638d423c149b49c63319bf32bf8e3d2a2817",
+   "body_identical": true,
+   "imports_old": [
+    "GraphMatchingRank",
+    "GraphTriangleFreeOracle",
+    "GraphBookRetention",
+    "GraphRationalOptimizer"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphMatchingRank",
+    "PSDBlockAllocation.GraphTriangleFreeOracle",
+    "PSDBlockAllocation.GraphBookRetention",
+    "PSDBlockAllocation.GraphRationalOptimizer"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphCommonBlockTheorem",
+   "source_module": "GraphCommonBlockTheorem",
+   "source_sha256_lf": "57efdec737995e3122821cc1227787d252c3535f013dbaba839b803f42fd3454",
+   "body_sha256_lf": "271db1decb93aa72c6539cf90b45bf234ea1106cfe676e7034b706980992d4ed",
+   "shipped_sha256_lf": "461ad8c5837b2121970f9c7c94fafe16b0db04be85e69649f1bc9c2fff069afe",
+   "body_identical": true,
+   "imports_old": [
+    "GraphCommonBlockModels",
+    "GraphHomogeneousBlocks",
+    "GraphBlockInduced"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphCommonBlockModels",
+    "PSDBlockAllocation.GraphHomogeneousBlocks",
+    "PSDBlockAllocation.GraphBlockInduced"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphComputedFastDP",
+   "source_module": "GraphComputedFastDP",
+   "source_sha256_lf": "436e7fcc4aaedbd953ce8bb287ae7aa33ae9d1f88383248ad8fed47f7080c869",
+   "body_sha256_lf": "6d500ae7f95d0eb8310f8f0bd9d080a967e2bb2bd23c23f90bb78742de215ce2",
+   "shipped_sha256_lf": "e77ef141692befb9c87dc406074fe2de69b011e286b77c50009fb26454ff4fb6",
+   "body_identical": true,
+   "imports_old": [
+    "ComputableLocalModel",
+    "GraphClassAlgorithm",
+    "BookFastMessages",
+    "TriangleFreeFastMessages",
+    "BlockFastDP",
+    "GraphBlockEdgePartition"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.ComputableLocalModel",
+    "PSDBlockAllocation.GraphClassAlgorithm",
+    "PSDBlockAllocation.BookFastMessages",
+    "PSDBlockAllocation.TriangleFreeFastMessages",
+    "PSDBlockAllocation.BlockFastDP",
+    "PSDBlockAllocation.GraphBlockEdgePartition"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphCutAdapter",
+   "source_module": "GraphCutAdapter",
+   "source_sha256_lf": "b28bc9ef9863e5b6bbe6a9112f02b60adbb21b1928eaa1af53963e93d10fc832",
+   "body_sha256_lf": "5560207c6b85b2237ef5c62ea700241cdef61215ba73fffc67cb35b7684f04e0",
+   "shipped_sha256_lf": "834aacbbfe8d1000b75974c53bc0ae36a648e97d909e4a298c0cf24938dbc74b",
+   "body_identical": true,
+   "imports_old": [
+    "GraphGramCut"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphGramCut"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphCutTree",
+   "source_module": "GraphCutTree",
+   "source_sha256_lf": "2ad81554c2d3e57cd8c843654aa92ca56e669061ca96893083816584947def70",
+   "body_sha256_lf": "87a26ba8f5ae44d94cde0bad5e44f14e5a4d4332ced0320c4059eaa1b865a698",
+   "shipped_sha256_lf": "567fa2da5c5bb15f33b917932d8d287890a53b91d08b433999d7a97fe20c6996",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.Combinatorics.SimpleGraph.Basic",
+    "Mathlib.Data.Finset.Card"
+   ],
+   "imports_new": [
+    "Mathlib.Combinatorics.SimpleGraph.Basic",
+    "Mathlib.Data.Finset.Card"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphEmbeddingRetention",
+   "source_module": "GraphEmbeddingRetention",
+   "source_sha256_lf": "9825d9b0eeb1b74eae24f70635d2659bb0ec293f38509df5eaef33e4535adada",
+   "body_sha256_lf": "8b3b5b8ba80f548e11541221982f077cf7d11b23e51f712defd1644ed00f226d",
+   "shipped_sha256_lf": "f26f655c4443ccccc7251dc274336ebee403a520dc299766377457b31835381a",
+   "body_identical": true,
+   "imports_old": [
+    "GraphEmbeddingTransport"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphEmbeddingTransport"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphEmbeddingTransport",
+   "source_module": "GraphEmbeddingTransport",
+   "source_sha256_lf": "b6614118b4914436a9756e6928953016a253a23dcc84f994f02a01c5e88a22ff",
+   "body_sha256_lf": "ef212a56536235be611a6df8eb8e09e0f719ab4e5c59846d469d56b9dff76b21",
+   "shipped_sha256_lf": "4d5340c06abcfcc15c6e1d99956a6f7d5903de35b4df4915c4e8e9304fd7b8b1",
+   "body_identical": true,
+   "imports_old": [
+    "EdgeLawTransport",
+    "GraphPoweredRetention",
+    "Mathlib.Combinatorics.SimpleGraph.Maps"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.EdgeLawTransport",
+    "PSDBlockAllocation.GraphPoweredRetention",
+    "Mathlib.Combinatorics.SimpleGraph.Maps"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphEvenClique",
+   "source_module": "GraphEvenClique",
+   "source_sha256_lf": "588d2453a38d6d8a06a64f6fffde0dcae5fc11a61ab2623e1cdb8606d8d614e2",
+   "body_sha256_lf": "db673c2221c5ca3d147d44c087a3250b59f783e254f68e8aa2eab0b8d34a97e0",
+   "shipped_sha256_lf": "d6b85516a77ea49b9367849d21ffa346d25eed0367c2c89c0111d79dc89e7328",
+   "body_identical": true,
+   "imports_old": [
+    "PoissonGraphBridge"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.PoissonGraphBridge"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphExactFamilyThresholds",
+   "source_module": "GraphExactFamilyThresholds",
+   "source_sha256_lf": "91b40b6023e64e992c7bc1691a3913cbefcef53b313699e4f08799aaf430bd3b",
+   "body_sha256_lf": "e3ca1ea74fa0875c3fdb907522f7ae73a6e01671a6c9567d6317caf1f3578c95",
+   "shipped_sha256_lf": "7e8da63e8e5a2a44c1ac80183258da2ff9e570f863d2862f175e3c0b600b0b40",
+   "body_identical": true,
+   "imports_old": [
+    "GraphPentagon",
+    "GraphK2m",
+    "GraphFullThreshold"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphPentagon",
+    "PSDBlockAllocation.GraphK2m",
+    "PSDBlockAllocation.GraphFullThreshold"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphFastAllocationDP",
+   "source_module": "GraphFastAllocationDP",
+   "source_sha256_lf": "6cf13adc0aef98bb7d51d4b42ae8c74664a2c6a5e4b510be6571a60800d1a9ef",
+   "body_sha256_lf": "022977248e20689a3d05ed7f4b264aae699e6d496668d9494d98fe9a3dcd4959",
+   "shipped_sha256_lf": "19b096f1de9f12faa6f1fddbcf71a40edabb13804d802f123ab783204191ecaa",
+   "body_identical": true,
+   "imports_old": [
+    "BookFastMessages",
+    "TriangleFreeFastMessages",
+    "GraphAllocationDP",
+    "BlockFastDP"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookFastMessages",
+    "PSDBlockAllocation.TriangleFreeFastMessages",
+    "PSDBlockAllocation.GraphAllocationDP",
+    "PSDBlockAllocation.BlockFastDP"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphFullThreshold",
+   "source_module": "GraphFullThreshold",
+   "source_sha256_lf": "5f2286ae5ff2fd6f11f2a6c27a6e6b56166a751689daa262093288d9b5143a31",
+   "body_sha256_lf": "62a5dce97c69e0776c255c20ea86367e1fcee5cd81da949c6231b3f7c095417a",
+   "shipped_sha256_lf": "8f4bff099721b640508ecb7b5c839eb8994e127107f3b30e520dc53bf9575ffb",
+   "body_identical": true,
+   "imports_old": [
+    "GraphTriangle",
+    "GraphPoweredRetention",
+    "Mathlib.Data.ENNReal.Real"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphTriangle",
+    "PSDBlockAllocation.GraphPoweredRetention",
+    "Mathlib.Data.ENNReal.Real"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphGemRationality",
+   "source_module": "GraphGemRationality",
+   "source_sha256_lf": "acebfc5655fa5384e29c6907aa92d3f7b83fe8bb1be50f27c9e7906c76375a98",
+   "body_sha256_lf": "2551e6ec7ae31d8abff6b3d13f29c58046faeb5e56bdc3d67a6443ec20681915",
+   "shipped_sha256_lf": "09b38efb677ce03be3b153a224311493aa5fa98de1ca89d48e55b8bce326d6b7",
+   "body_identical": true,
+   "imports_old": [
+    "GemRealization",
+    "GraphRationality",
+    "GraphTriangle"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GemRealization",
+    "PSDBlockAllocation.GraphRationality",
+    "PSDBlockAllocation.GraphTriangle"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphGramCut",
+   "source_module": "GraphGramCut",
+   "source_sha256_lf": "23519f62243ef0d6365a5f36d721194c7b4bcef0a2ea7d628983811b5d94ca2b",
+   "body_sha256_lf": "f870e8cfbbbd9af7419106c5680f00e07fe1c9994ae71a787abda716034f512b",
+   "shipped_sha256_lf": "e054e3b043f81040619611cd155dc3cd7d0bd1ad6c6aac8e5e32c949c10332ef",
+   "body_identical": true,
+   "imports_old": [
+    "GraphNormalization",
+    "UnifiedPSD.GramSplit",
+    "Mathlib.Analysis.InnerProductSpace.GramMatrix",
+    "Mathlib.Analysis.Matrix.Order"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphNormalization",
+    "PSDBlockAllocation.UnifiedPSD.GramSplit",
+    "Mathlib.Analysis.InnerProductSpace.GramMatrix",
+    "Mathlib.Analysis.Matrix.Order"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphHomogeneousAllocation",
+   "source_module": "GraphHomogeneousAllocation",
+   "source_sha256_lf": "c2bbb96f82e0b731fc58dcf39f13a48e124e29d03547caffd76fcc56a4773f32",
+   "body_sha256_lf": "a27df61c3f60ad13489a392767c74033938da91c048defe2012e8d27147f677f",
+   "shipped_sha256_lf": "3d572afc04937923f0defa1f1de558a2d82040e15b2841a48a2b4811a868b631",
+   "body_identical": true,
+   "imports_old": [
+    "MatchingHomogeneous",
+    "GraphPoissonAllocation",
+    "GraphReciprocalHomogeneous"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.MatchingHomogeneous",
+    "PSDBlockAllocation.GraphPoissonAllocation",
+    "PSDBlockAllocation.GraphReciprocalHomogeneous"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphHomogeneousBlocks",
+   "source_module": "GraphHomogeneousBlocks",
+   "source_sha256_lf": "7287989664a9e1c5a4d37ce31829b3b73c93ef5fae751a39ba68e5c7547d75b1",
+   "body_sha256_lf": "a06dc2f9d722afaa3542398d77487aec8499ea69b3cac9871885cf0ace34aefb",
+   "shipped_sha256_lf": "40981c28ba2656279b5049bca44a8b18d89d3ec376e85b2b5865db2094642d37",
+   "body_identical": true,
+   "imports_old": [
+    "GraphHomogeneousAllocation",
+    "GraphBlockLocality"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphHomogeneousAllocation",
+    "PSDBlockAllocation.GraphBlockLocality"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphHouse",
+   "source_module": "GraphHouse",
+   "source_sha256_lf": "1e0b7326993a6db8470d05f6e3aaad704739002112c2e9431d17284c6dd93e82",
+   "body_sha256_lf": "57903ca8431538cff75713638e38fb8ea2975502f3634daa79f95b64d2449c45",
+   "shipped_sha256_lf": "e2f3883d16d9356714e998d29edc10d9b386b81b4e0a7388a2e3ec2951fee517",
+   "body_identical": true,
+   "imports_old": [
+    "HouseGramCoordinates",
+    "GraphRationality",
+    "GraphTriangle"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.HouseGramCoordinates",
+    "PSDBlockAllocation.GraphRationality",
+    "PSDBlockAllocation.GraphTriangle"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphHouseBranches",
+   "source_module": "GraphHouseBranches",
+   "source_sha256_lf": "4dd5284103c4b08d05bfad0c573d137f951fb64427d92ba852590a01dd768784",
+   "body_sha256_lf": "17f6717a24b10123e408ef82fad851054969822656fa346c155435d746cd734c",
+   "shipped_sha256_lf": "45c3c3dc04be66d9ebcf45c2213aed3c332398698da3668339b1a0066ad8876f",
+   "body_identical": true,
+   "imports_old": [
+    "HouseCycleBranch",
+    "HouseTriangleBranch",
+    "HouseSideBranch"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.HouseCycleBranch",
+    "PSDBlockAllocation.HouseTriangleBranch",
+    "PSDBlockAllocation.HouseSideBranch"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphK2m",
+   "source_module": "GraphK2m",
+   "source_sha256_lf": "b579bd493d56b6892d69151e11dadca2c32cc867fcb32ccec207975123e1e8b0",
+   "body_sha256_lf": "583121c06eb166fa1679066c1cdfafe903f7753eaa0726ca021c768c061ac75d",
+   "shipped_sha256_lf": "d8d28598f178d56e8c7d337eafc054c4bc4f5e87adf3cb83f987ba7e861cde53",
+   "body_identical": true,
+   "imports_old": [
+    "WidthTwoLaw",
+    "GraphEmbeddingRetention",
+    "GraphTriangle",
+    "Mathlib.Combinatorics.SimpleGraph.Maps"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.WidthTwoLaw",
+    "PSDBlockAllocation.GraphEmbeddingRetention",
+    "PSDBlockAllocation.GraphTriangle",
+    "Mathlib.Combinatorics.SimpleGraph.Maps"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphK4Rationality",
+   "source_module": "GraphK4Rationality",
+   "source_sha256_lf": "1643c1e246fc801b9ee20e2d26e6821b10271c0621088e9e4f5b11c229397d01",
+   "body_sha256_lf": "a68d0ac951234df5e2fcebd1baf31f8a315c975b4e5944be05eb08ff6ffd7d78",
+   "shipped_sha256_lf": "c66bc1754ebf83e86694c6aa3d450fefbac630bd8328b814f3ab70348bc35cd5",
+   "body_identical": true,
+   "imports_old": [
+    "K4Realization",
+    "GraphRationality",
+    "GraphTriangle"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.K4Realization",
+    "PSDBlockAllocation.GraphRationality",
+    "PSDBlockAllocation.GraphTriangle"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphLocalClockState",
+   "source_module": "GraphLocalClockState",
+   "source_sha256_lf": "d1d4a92a42778399f46b7a5bf5a66c47783af260f8e8e921ab4370074412fbd9",
+   "body_sha256_lf": "ef3bc2e01f5ce834f8e0d7ff269f592fab35c4d6e6cbd815ab175af07288b2e2",
+   "shipped_sha256_lf": "3e17957d891576c95a230c3e25ae7431d67310e310b6aca072ae40ff4244e0e2",
+   "body_identical": true,
+   "imports_old": [
+    "GraphPoissonAllocation",
+    "Mathlib.MeasureTheory.MeasurableSpace.Constructions",
+    "Mathlib.MeasureTheory.Constructions.BorelSpace.Real"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphPoissonAllocation",
+    "Mathlib.MeasureTheory.MeasurableSpace.Constructions",
+    "Mathlib.MeasureTheory.Constructions.BorelSpace.Real"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphLocalRecognition",
+   "source_module": "GraphLocalRecognition",
+   "source_sha256_lf": "f5e820fe8594aedd265d69f1ce546368735546c24a02f12dcdacec1a5ae4335b",
+   "body_sha256_lf": "bf44d21e89a44770130570b51665fc640a2dc695d5847f2755f2d3467021e51a",
+   "shipped_sha256_lf": "619069e1b1dca155cd59fbf3b85ec96b3e3c22e944826abddecbfb1ef66c004a",
+   "body_identical": true,
+   "imports_old": [
+    "FiniteBoolTests",
+    "BookStructure",
+    "GraphBlockGraphs",
+    "Mathlib.Combinatorics.SimpleGraph.Clique"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.FiniteBoolTests",
+    "PSDBlockAllocation.BookStructure",
+    "PSDBlockAllocation.GraphBlockGraphs",
+    "Mathlib.Combinatorics.SimpleGraph.Clique"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphLocalityTheorems",
+   "source_module": "GraphLocalityTheorems",
+   "source_sha256_lf": "767cd240a3e7c04f7564a7f947b47ad6775f1c8c686ef9a9601a4a6dbe572d22",
+   "body_sha256_lf": "16f1dcbae540fdef1f0568fa7ed74254fc3d0eb00407065c38fef9f6345e03de",
+   "shipped_sha256_lf": "484be9d1b4f02385144343faf8f45321b700bcb42a92ef7fe4c988254c792e45",
+   "body_identical": true,
+   "imports_old": [
+    "GraphBlockLocality",
+    "GraphBlockInduced"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphBlockLocality",
+    "PSDBlockAllocation.GraphBlockInduced"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphMaskedConnectivity",
+   "source_module": "GraphMaskedConnectivity",
+   "source_sha256_lf": "67c938097edb2b4a42e091971cfab419751c2861f51a6612a5f189cd9df6ac05",
+   "body_sha256_lf": "7e64149aaafca338f4c4e3b7b53d483c2cfbee241d11a0e2282ca7e77245ff34",
+   "shipped_sha256_lf": "0c5e2100a657cb592e5943ae5e15b4f2f5f5e1bd05aa2cd31a984f26f7649591",
+   "body_identical": true,
+   "imports_old": [
+    "GraphBlockGraphs",
+    "FiniteConnectivityAlgorithm"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphBlockGraphs",
+    "PSDBlockAllocation.FiniteConnectivityAlgorithm"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphMatchingPolytopeBridge",
+   "source_module": "GraphMatchingPolytopeBridge",
+   "source_sha256_lf": "190ded3e53819b39c7bb34f7e0c09aed9931bc6bb75f1a805b8b2b03128df91b",
+   "body_sha256_lf": "ebe9459ed9a86f56f6468a837353246a1ea4f90e956f26a51a229fd4ebecbb63",
+   "shipped_sha256_lf": "d9e50ec9590109045a88520e2a2fe733029ddf4cd1a1345d5649a88727d2f60e",
+   "body_identical": true,
+   "imports_old": [
+    "GraphMatchingStateBridge",
+    "GraphC4Polytope",
+    "C4StrictCurve"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphMatchingStateBridge",
+    "PSDBlockAllocation.GraphC4Polytope",
+    "PSDBlockAllocation.C4StrictCurve"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphMatchingRank",
+   "source_module": "GraphMatchingRank",
+   "source_sha256_lf": "372f15e3c2c09a3b0026f72caa1f325c2e4c8b338ab26de51794da6084f2c925",
+   "body_sha256_lf": "2b9c4994efa5f07820f2d01ccef015bf0f6dab33142673b888a378740eb0622c",
+   "shipped_sha256_lf": "0af0cb2af493be60fce3e7ffb07d3fa2243ed8066571813174b0d3c9476841f7",
+   "body_identical": true,
+   "imports_old": [
+    "GraphEmbeddingTransport",
+    "BookEdges",
+    "GraphK2m",
+    "GraphPentagon"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphEmbeddingTransport",
+    "PSDBlockAllocation.BookEdges",
+    "PSDBlockAllocation.GraphK2m",
+    "PSDBlockAllocation.GraphPentagon"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphMatchingStateBridge",
+   "source_module": "GraphMatchingStateBridge",
+   "source_sha256_lf": "df681edef81d2ba1c291004cbf5e5a28b2acaf3c6f7ab2f2af4e362d327e70a8",
+   "body_sha256_lf": "ed822d6cf9267e0933f7db227abc6890e20ee0e9b91ca95a4ec7f414f5da6594",
+   "shipped_sha256_lf": "d7ebf559388cd905a21cd37bb3c478e1fc619ad20927fa2d7e8d94062293a1f7",
+   "body_identical": true,
+   "imports_old": [
+    "GraphTriangleFreeOracle"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphTriangleFreeOracle"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphMatrixCut",
+   "source_module": "GraphMatrixCut",
+   "source_sha256_lf": "3fa4511f6489e22b777ad7e20421a4d713d90ea239294c80601c71fcd24ec26a",
+   "body_sha256_lf": "2238ec8d2fc502cc036469d5a516b56e8b22edf6344e23eaed436c4ec004a214",
+   "shipped_sha256_lf": "8c8359d7c0b2c247715ddbc61cd36393bdeb05913ec442c5d513a2d050a839f9",
+   "body_identical": true,
+   "imports_old": [
+    "GraphCutAdapter"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphCutAdapter"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphNormalization",
+   "source_module": "GraphNormalization",
+   "source_sha256_lf": "89fa8a89f1706793dfdd0ee40d9532274b4d33559df8927f215483188f369be4",
+   "body_sha256_lf": "1a93943290af0010ec1ace57f6336fa6af31e65f5912c81eb8b487a221910e8d",
+   "shipped_sha256_lf": "d93afc558c3fcb83c6dd081f668e0e84155ca901fc63681c3306a5c73842275c",
+   "body_identical": true,
+   "imports_old": [
+    "GraphAllocation",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphAllocation",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphOddClique",
+   "source_module": "GraphOddClique",
+   "source_sha256_lf": "ea7c79c1da9c0c41051f26f991b8716ab9a34213a55b2b01ddb3bcb278307e62",
+   "body_sha256_lf": "14a28e14f0338f4968aaff1327e47fd7d405e61d62b17b6f794b2d8103cf488b",
+   "shipped_sha256_lf": "94bdd24a96f09fc23f6bf72e03b5fce94835d2b5022c9c3448905b056f8581d8",
+   "body_identical": true,
+   "imports_old": [
+    "GraphEvenClique",
+    "Poisson.Odd"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphEvenClique",
+    "Poisson.Odd"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphPSDDecomposition",
+   "source_module": "GraphPSDDecomposition",
+   "source_sha256_lf": "6cd1fe86464887ea241d041db7d30a899017b3a5063beba6350da1b7c1a0247b",
+   "body_sha256_lf": "2ae50002ae9acdb77d2dcbd8d32cce210b02c74ee9cc51e942ff9bb7d215c363",
+   "shipped_sha256_lf": "9ca8828d50c4c80c57fb1dc34516a42f46ce53f9f3529a37dbf553b2b10271f3",
+   "body_identical": true,
+   "imports_old": [
+    "GraphMatrixCut",
+    "FiniteBlockDecomposition",
+    "Mathlib.Data.Fintype.Powerset"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphMatrixCut",
+    "PSDBlockAllocation.FiniteBlockDecomposition",
+    "Mathlib.Data.Fintype.Powerset"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphPairCapacity",
+   "source_module": "GraphPairCapacity",
+   "source_sha256_lf": "63ccdf5a9c605eb9609eb20e86be7d4f79dda1a95291b56aca8065f401296cac",
+   "body_sha256_lf": "7544368602baf094245e12d8aa26b3d2f2b60f7136238aedca4c7c1221a99235",
+   "shipped_sha256_lf": "aa8cfeb987a96777e4afe79d97c000e9997b26c9411a415ef5837cb5f02ed502",
+   "body_identical": true,
+   "imports_old": [
+    "PairCapacityTransport",
+    "Mathlib.Combinatorics.SimpleGraph.Finite"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.PairCapacityTransport",
+    "Mathlib.Combinatorics.SimpleGraph.Finite"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphPentagon",
+   "source_module": "GraphPentagon",
+   "source_sha256_lf": "119aadcd8936f0b613f6451cd36768cd4e37d69f751967d3cb89d10b8e176e6a",
+   "body_sha256_lf": "fa71d19d0757ec25d9eb25c570414fc63652e3b27e89756b6497f4e2e3d13b75",
+   "shipped_sha256_lf": "dc890f571445a400dfd1345f4149f47e0676155b744f0f533c8f00e186486200",
+   "body_identical": true,
+   "imports_old": [
+    "PentagonPSD",
+    "PentagonLaw",
+    "GraphPoweredRetention",
+    "GraphTriangle",
+    "EdgeLawTransport",
+    "Mathlib.Combinatorics.SimpleGraph.CycleGraph"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.PentagonPSD",
+    "PSDBlockAllocation.PentagonLaw",
+    "PSDBlockAllocation.GraphPoweredRetention",
+    "PSDBlockAllocation.GraphTriangle",
+    "PSDBlockAllocation.EdgeLawTransport",
+    "Mathlib.Combinatorics.SimpleGraph.CycleGraph"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphPentagonConvexified",
+   "source_module": "GraphPentagonConvexified",
+   "source_sha256_lf": "27879f6d59d9ccf510f1e8be4a98c8b9e4807d7c105047e43d345b5b80e655a1",
+   "body_sha256_lf": "6c9c3869d392ca1afa80b657c6c399dcb870e5d6d9d66b1ce53e449f081a9a1c",
+   "shipped_sha256_lf": "6ac3c437980b837760ab84b0812742f43bf8a0356ecc39e34f64da7970cdf7b0",
+   "body_identical": true,
+   "imports_old": [
+    "GraphPentagon",
+    "GraphMatchingPolytopeBridge"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphPentagon",
+    "PSDBlockAllocation.GraphMatchingPolytopeBridge"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphPoissonAllocation",
+   "source_module": "GraphPoissonAllocation",
+   "source_sha256_lf": "6e36567b33118dd8a759aa9fe1fe44dc5a471f5b69e906ef78a60a31901c6fd4",
+   "body_sha256_lf": "edaf85a53191a6fbc16f9298481da71fffa3bb393a2d293d6eada874f06c460d",
+   "shipped_sha256_lf": "2f666cc5ba48f889df247373a86b0ee766f19aef02ac8c107015d36eb55c429b",
+   "body_identical": true,
+   "imports_old": [
+    "AllocationPrinciple",
+    "GraphPairCapacity"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.AllocationPrinciple",
+    "PSDBlockAllocation.GraphPairCapacity"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphPoissonThinning",
+   "source_module": "GraphPoissonThinning",
+   "source_sha256_lf": "3da000326012702c8d22ecba3c9be93537f20a3fc755d18aea43d2b0d3bf0e5b",
+   "body_sha256_lf": "226e161e8929d5f44542434d772667a5607e1bf3366b7513b1836470612d1bbc",
+   "shipped_sha256_lf": "e74d02ab16a9639838d8082842485680b170e09889e335a694773f63cd13c023",
+   "body_identical": false,
+   "imports_old": [
+    "GraphPairCapacity"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphPairCapacity",
+    "Poisson.Transport"
+   ],
+   "manual_fix": "retentionWeight, retentionWeight_nonneg, retention_transform, retention_normalized, marker_product and retention_marginal deleted (registered in poisson-matchings); import of Poisson.Transport, open PoissonRoute, and module docstring adjusted"
+  },
+  {
+   "module": "PSDBlockAllocation.GraphPoissonTopology",
+   "source_module": "GraphPoissonTopology",
+   "source_sha256_lf": "538e192cacfbf1129a52c207b4049e84c560847b85e3cf02fa40d8a56fe530c4",
+   "body_sha256_lf": "d3f7e7f4eb699ae15a24102d9f94229b30bdbd6d8b309803b55fac354c6cc46c",
+   "shipped_sha256_lf": "e31a023b2c31c5da94d5b83e9d318f6e1ae91fce6b4bdd8d5d6340cd50f43511",
+   "body_identical": true,
+   "imports_old": [
+    "GraphPairCapacity",
+    "Mathlib.Analysis.SpecialFunctions.Exp",
+    "Mathlib.Topology.Order.Compact",
+    "Mathlib.Topology.Instances.Real.Lemmas",
+    "Mathlib.Tactic.FunProp"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphPairCapacity",
+    "Mathlib.Analysis.SpecialFunctions.Exp",
+    "Mathlib.Topology.Order.Compact",
+    "Mathlib.Topology.Instances.Real.Lemmas",
+    "Mathlib.Tactic.FunProp"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphPoweredLawTransport",
+   "source_module": "GraphPoweredLawTransport",
+   "source_sha256_lf": "f1dea7f9f1e0bb181b6a8f2986b0ce8f53239d2d9332a6345111facb8edcafc9",
+   "body_sha256_lf": "deb06ad34ec289b01329fdc03229f92c7f7f127cb9e3f9b57faf3fed5fc21ef8",
+   "shipped_sha256_lf": "f507e8bbeb201a4a2da0c6e4c00dda3dce0c6ece7d020b9b2516e4f65371b761",
+   "body_identical": true,
+   "imports_old": [
+    "GraphBlockGraphs",
+    "EdgeLawTransport",
+    "GraphPoweredRetention"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphBlockGraphs",
+    "PSDBlockAllocation.EdgeLawTransport",
+    "PSDBlockAllocation.GraphPoweredRetention"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphPoweredRetention",
+   "source_module": "GraphPoweredRetention",
+   "source_sha256_lf": "826130b681ed333d1e154f18c8df4d9678466eaac25d6486485c49fa91c7c817",
+   "body_sha256_lf": "c3cd630dd6a3972b59fcdce435dac6504ceb81d72e94047bdd430c24b8def764",
+   "shipped_sha256_lf": "a79409b9193daeb7d377822f7fcfc4baf038efa18ca7b4f0b5ae4ae17c3242ad",
+   "body_identical": true,
+   "imports_old": [
+    "GraphRetention",
+    "GraphReciprocal",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Continuity",
+    "Mathlib.Topology.Order.Monotone"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphRetention",
+    "PSDBlockAllocation.GraphReciprocal",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Continuity",
+    "Mathlib.Topology.Order.Monotone"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphQuadraticInfima",
+   "source_module": "GraphQuadraticInfima",
+   "source_sha256_lf": "8e483ed4a2ce691d663736b7b660b554c38957a0bd77768132409b700e5f248b",
+   "body_sha256_lf": "7272171f14e4f458bf3c3f3e0a6a0a0e6404645fa6c6c34759d2ec9d692672ae",
+   "shipped_sha256_lf": "a8d698a61fc1fc20f460446c6945ea72c4d828ffb2dcfbe0ee20a2173f51d04e",
+   "body_identical": true,
+   "imports_old": [
+    "GraphClassThresholds",
+    "LocalMinimumRetention",
+    "Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphClassThresholds",
+    "PSDBlockAllocation.LocalMinimumRetention",
+    "Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphRationalOptimizer",
+   "source_module": "GraphRationalOptimizer",
+   "source_sha256_lf": "c1805c06eb111f61242b344bca864edf25a9c6d563926d87f3a88d9f2c994d7d",
+   "body_sha256_lf": "352a9f2dfac3bac93a1be537550fc914064d86fe61bc02b862005aecada9d98d",
+   "shipped_sha256_lf": "f503f5d48cd2e487a747bc6dda1209828def1af4c59103e06d3430b38348ee65",
+   "body_identical": true,
+   "imports_old": [
+    "GraphRationalityEmbedding",
+    "GraphTriangle",
+    "BookRationalOracle"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphRationalityEmbedding",
+    "PSDBlockAllocation.GraphTriangle",
+    "PSDBlockAllocation.BookRationalOracle"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphRationalPayload",
+   "source_module": "GraphRationalPayload",
+   "source_sha256_lf": "1735b25b926c16944f274f74a6993737c8fa83cb7b875f2a33f1a0a7d6604fe2",
+   "body_sha256_lf": "f6caac735e9bef9de431f8697f7ef64f719a439e10d49b8359a2443170720f65",
+   "shipped_sha256_lf": "aff6b55c6617cb1ef64aaf7e686b0283d2fb48e0800065baf947f0a00874274b",
+   "body_identical": true,
+   "imports_old": [
+    "GraphAllocation",
+    "GraphRationality"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphAllocation",
+    "PSDBlockAllocation.GraphRationality"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphRationalSelected",
+   "source_module": "GraphRationalSelected",
+   "source_sha256_lf": "8d35213e5fb1e63eea6273c421bbca15949f4a601dda88151ac9953a73f4f146",
+   "body_sha256_lf": "1a265e55a97e63000caedba086b0919ee71b909887dd4d0a7f84afd122fe733f",
+   "shipped_sha256_lf": "347adf5a8af60bb65c9ed75a5429fc685a22a3a00d377ab2a10e9dba329d83ee",
+   "body_identical": true,
+   "imports_old": [
+    "GraphAllocationStateIdentity",
+    "GraphRationalOptimizer"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphAllocationStateIdentity",
+    "PSDBlockAllocation.GraphRationalOptimizer"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphRationalWitness",
+   "source_module": "GraphRationalWitness",
+   "source_sha256_lf": "63491c8101852d62ba216b533734cd08b5a51441f05622338b8a3b6951c32594",
+   "body_sha256_lf": "eddd97a10984ebcbf3ac20f9938207ba1b761d43b97ecbd8818b28b51b25f2a7",
+   "shipped_sha256_lf": "d51eeb24ee153671f4daae70b63e4d8487f807ff5030a0c31c3a09e1ec2232f1",
+   "body_identical": true,
+   "imports_old": [
+    "GraphRationalityEmbedding",
+    "Mathlib.NumberTheory.Real.Irrational"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphRationalityEmbedding",
+    "Mathlib.NumberTheory.Real.Irrational"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphRationality",
+   "source_module": "GraphRationality",
+   "source_sha256_lf": "bcee9075ffedbf5d476e1c86b2315a69cd009dac791190a66d9eb31f56bd3d73",
+   "body_sha256_lf": "9ced05c092a437c4b33a999c308cf62c824fce60c4d269760efb91b2ecd78389",
+   "shipped_sha256_lf": "a6f1ec713c4143588e57d6cd0a41bb2659315b3519de0f8fed283829da221e35",
+   "body_identical": true,
+   "imports_old": [
+    "GraphBlockLocality",
+    "Mathlib.Topology.Order.Compact"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphBlockLocality",
+    "Mathlib.Topology.Order.Compact"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphRationalityAllocation",
+   "source_module": "GraphRationalityAllocation",
+   "source_sha256_lf": "188d733473cfbd97a45b4841f0e605a9e28cebc5c7899cc895a56c17e2357740",
+   "body_sha256_lf": "6d7b65f4b4f1c49544b57eb8d66b9c58fca32eec565bc242bc1030d48838df75",
+   "shipped_sha256_lf": "6c89675b5bf73ee46c0b841b7c14bbb036d72d2f178a0f25af57164f0953a00a",
+   "body_identical": true,
+   "imports_old": [
+    "GraphRationalityRestriction"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphRationalityRestriction"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphRationalityEmbedding",
+   "source_module": "GraphRationalityEmbedding",
+   "source_sha256_lf": "af4aba9c7de2c3e83c0121566c0cdb00ecdceb1648ce5c0c561c5d4eb15f61e1",
+   "body_sha256_lf": "80504df2084af2fd94fedf9dad721b4310c063d1a5620ad3182577d297589c27",
+   "shipped_sha256_lf": "a05d5d31f3a834ea7ee01fb7db39d3ba03bf97f9f17e7bf31018aae55ee1f051",
+   "body_identical": true,
+   "imports_old": [
+    "GraphRationalityInduced"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphRationalityInduced"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphRationalityExtension",
+   "source_module": "GraphRationalityExtension",
+   "source_sha256_lf": "443145109864e205d586f5c8511354c445e7a59d333dd593686aacd611447e69",
+   "body_sha256_lf": "c1390a0183c8fd185b0476901d3b41f48d1e3657132283b14b24e084e265d24f",
+   "shipped_sha256_lf": "81880914917396a55ad7b18e3b6bc4a97bfc1a4eb1b8c624eb8a24860149b822",
+   "body_identical": true,
+   "imports_old": [
+    "GraphRationalityInduced"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphRationalityInduced"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphRationalityInduced",
+   "source_module": "GraphRationalityInduced",
+   "source_sha256_lf": "79ef1d7a2c5506f0a3681d0bb6ad63d528ab477b52ff26377d0a12a12d056aca",
+   "body_sha256_lf": "51a33f819ca8b573577771c25d012d48d7ab1d4922d238c33908cfd457a0870c",
+   "shipped_sha256_lf": "44df000ab7f9e29a38496351e9f33e52d6dd2c70e1eb68c6a40c9ca87fc02b23",
+   "body_identical": true,
+   "imports_old": [
+    "GraphRationalityLocality",
+    "GraphBlockInduced"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphRationalityLocality",
+    "PSDBlockAllocation.GraphBlockInduced"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphRationalityLocality",
+   "source_module": "GraphRationalityLocality",
+   "source_sha256_lf": "7c6d4572eb1a6a990594f74cc19b48be130635f5df28c37174bdbf70e91aff96",
+   "body_sha256_lf": "f34d201a5b01d38984831ef120480c74bb27e4e601ec0ce8c2e19ff2fe182c57",
+   "shipped_sha256_lf": "ef2554e32637f9e7f377db942cfba65b50cd97505f216aae80d2530aaa72afb7",
+   "body_identical": true,
+   "imports_old": [
+    "GraphRationalityAllocation"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphRationalityAllocation"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphRationalityRestriction",
+   "source_module": "GraphRationalityRestriction",
+   "source_sha256_lf": "85ec2d8700869fe546b13d7f221655bae22a4916dc67a5f432663de60c10510f",
+   "body_sha256_lf": "372ecf4abf9c9c0b93b61527d1ce695ea319a578b4cadbe6460491752361feca",
+   "shipped_sha256_lf": "91b533b8064b98802385fdad970353304d1236aa47cd1243f4205b49b9588b43",
+   "body_identical": true,
+   "imports_old": [
+    "GraphRationality"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphRationality"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphReciprocal",
+   "source_module": "GraphReciprocal",
+   "source_sha256_lf": "1fef9805cd52a2acd91fa6c24de114d63075507ab4b7d1e542058bf6efa78602",
+   "body_sha256_lf": "fb7abe82aae681e4dad13820f76e687ea0cde22187ad59f5e2b641ce6cb92941",
+   "shipped_sha256_lf": "97c1115defbdc86c3dc1f01378c6d6570df705e6423e27f0b29fa7da7ffb8d47",
+   "body_identical": true,
+   "imports_old": [
+    "GraphGramCut",
+    "ReciprocalProposals",
+    "GraphPairCapacity",
+    "Mathlib.Combinatorics.SimpleGraph.Clique",
+    "Mathlib.Combinatorics.SimpleGraph.Finite",
+    "Mathlib.Analysis.InnerProductSpace.Orthonormal"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphGramCut",
+    "PSDBlockAllocation.ReciprocalProposals",
+    "PSDBlockAllocation.GraphPairCapacity",
+    "Mathlib.Combinatorics.SimpleGraph.Clique",
+    "Mathlib.Combinatorics.SimpleGraph.Finite",
+    "Mathlib.Analysis.InnerProductSpace.Orthonormal"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphReciprocalHomogeneous",
+   "source_module": "GraphReciprocalHomogeneous",
+   "source_sha256_lf": "33752b9946d8071d537aaf4d90351c3e81cf1b5ae6a0b503a73a4651665b65ae",
+   "body_sha256_lf": "f73f7e1dd3b8aadaef6f06c3a4c560ff8da30bffe428b650973c1d78ec2b2e14",
+   "shipped_sha256_lf": "dece80fc30e0032fb8b1c02f96e10159a915829008804029aa2fe1797c061b4f",
+   "body_identical": true,
+   "imports_old": [
+    "FiniteHomogeneous",
+    "GraphReciprocal",
+    "GraphPoweredRetention"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.FiniteHomogeneous",
+    "PSDBlockAllocation.GraphReciprocal",
+    "PSDBlockAllocation.GraphPoweredRetention"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphRetention",
+   "source_module": "GraphRetention",
+   "source_sha256_lf": "a858f428422f3cf6027f4281023dffaee2ce857988da092d8df56a03617bfcae",
+   "body_sha256_lf": "e22a179a10ae2ec7efc0618790e39687913ed56549ba3021aca9f34511fe75ed",
+   "shipped_sha256_lf": "bdf3fc898d2cc2aecfbd29d076b273cee77108443e19ea618f316a87d2cd994d",
+   "body_identical": true,
+   "imports_old": [
+    "GraphPoissonTopology",
+    "GraphPoissonThinning"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphPoissonTopology",
+    "PSDBlockAllocation.GraphPoissonThinning"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphSelectedBounds",
+   "source_module": "GraphSelectedBounds",
+   "source_sha256_lf": "1d977ea6e26344ffb421a3a0b0d99ef35f65b0d7d1c7f1961a134c32519c49ca",
+   "body_sha256_lf": "24570547aa72d2cc9e2c18c92d39582693fcff7dfb49102daa6d2d54dcc90c03",
+   "shipped_sha256_lf": "ae6aacc51d806ea362f0df8c66e5108659dc211f69015e887da0a7473d7c86b9",
+   "body_identical": true,
+   "imports_old": [
+    "GraphSelectedValue"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphSelectedValue"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphSelectedPayload",
+   "source_module": "GraphSelectedPayload",
+   "source_sha256_lf": "e0ee8cf563cf7ec13de4fea740f1307c09b1daa1fefa4dc92c9569a27c7c37c3",
+   "body_sha256_lf": "d1c4a136564fadb81df1f67a18f871315c240eea9e67579c1370a0b01c99cceb",
+   "shipped_sha256_lf": "37888df4480595dce14d52965891d2dde768e69c04e3c9addb864e5216c128cb",
+   "body_identical": true,
+   "imports_old": [
+    "GraphRationalPayload",
+    "ComputableBlockSchedule",
+    "GraphRationalityAllocation"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphRationalPayload",
+    "PSDBlockAllocation.ComputableBlockSchedule",
+    "PSDBlockAllocation.GraphRationalityAllocation"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphSelectedValue",
+   "source_module": "GraphSelectedValue",
+   "source_sha256_lf": "2521f3d5cf039b6a97fd90f5ec8307eec04ebbfac3fa754127d083df27cf313d",
+   "body_sha256_lf": "d3623edfdeae21385bf8147e257c86cb34bc0ef36942fd2466748dbb21294875",
+   "shipped_sha256_lf": "645b103e409915b9e79b1d19847ae4e217f56c115086278350176666bbff3bf3",
+   "body_identical": true,
+   "imports_old": [
+    "GraphRationalityAllocation",
+    "GraphRationalityInduced"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphRationalityAllocation",
+    "PSDBlockAllocation.GraphRationalityInduced"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphSmallCliques",
+   "source_module": "GraphSmallCliques",
+   "source_sha256_lf": "806cdcf5081863d01e287b609e9123263663408d4f1122a1e6f55aed345210cf",
+   "body_sha256_lf": "a8d9586e643c997de241e5f42f6c33d95e96112c3d4b34abc04690452a3458eb",
+   "shipped_sha256_lf": "97c19f47880d667f3e9e5ce59747f2c2295aa17720f7cef6259367d00f2744ee",
+   "body_identical": true,
+   "imports_old": [
+    "GraphEvenClique",
+    "GraphOddClique",
+    "Poisson.FourMass"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphEvenClique",
+    "PSDBlockAllocation.GraphOddClique",
+    "Poisson.FourMass"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphSubquadraticObstruction",
+   "source_module": "GraphSubquadraticObstruction",
+   "source_sha256_lf": "18912da5c61ca018d78b5901bc06cc910bfbff326e3475cce690c66aae8b90a9",
+   "body_sha256_lf": "d3bdf88a5c50a802c74c73ebdbba85f744f8ed47716f5f0e31e539b1ccb6f457",
+   "shipped_sha256_lf": "650cb229f0db20f020fa3a930b6f560e5d6126bd2fdfdddfea23c3cc280706f9",
+   "body_identical": true,
+   "imports_old": [
+    "GraphTriangleFreeOracle",
+    "GraphBookRetention",
+    "TriangleElliptope"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphTriangleFreeOracle",
+    "PSDBlockAllocation.GraphBookRetention",
+    "PSDBlockAllocation.TriangleElliptope"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphThresholdLocality",
+   "source_module": "GraphThresholdLocality",
+   "source_sha256_lf": "fc542b078616b8707efeb10f1d39427a9b9cedb86ef9a9f17bda0ab315b470e3",
+   "body_sha256_lf": "d007e476fc4a326fb478ba11943f8b1056891a7313fa696a52bb2e6b76942b46",
+   "shipped_sha256_lf": "162877f1e84b5950029230e0b52ba7237f98a9dd96e7e78a7c2085708089a78e",
+   "body_identical": true,
+   "imports_old": [
+    "GraphFullThreshold",
+    "GraphBlockLocality",
+    "GraphBlockInduced"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphFullThreshold",
+    "PSDBlockAllocation.GraphBlockLocality",
+    "PSDBlockAllocation.GraphBlockInduced"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphTriangle",
+   "source_module": "GraphTriangle",
+   "source_sha256_lf": "562b23ff16073bf231b5a1a0d9ec02a8147050eef49a5701eb31e6f482150c50",
+   "body_sha256_lf": "fa1e524cf895e116f4acaf777dbc3b7f5717c7240ec9e2c7b3aa4bc95f1a1d42",
+   "shipped_sha256_lf": "e10079571a6168678d7dd3c678073ead790c8b4b4fcce5940638943461788e1c",
+   "body_identical": true,
+   "imports_old": [
+    "GraphReciprocal"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphReciprocal"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.GraphTriangleFreeOracle",
+   "source_module": "GraphTriangleFreeOracle",
+   "source_sha256_lf": "419aa02ffad91fbb741f8c5d8bdae997d16d2203b8b9e2c43dd5cea38a4e5896",
+   "body_sha256_lf": "c58be95e8cf0e0f9564f968b002b87ea2d4c9aa12f51bf30d4c928750e25f992",
+   "shipped_sha256_lf": "c9e1c3329c1c3c35e23be6dc10ac86b194c0f440eb602ee9deed93aa898f26d3",
+   "body_identical": true,
+   "imports_old": [
+    "MatchingPolytope.PSDPowers",
+    "GraphRationality",
+    "GraphReciprocal",
+    "GraphRationalOptimizer"
+   ],
+   "imports_new": [
+    "MatchingPolytope.PSDPowers",
+    "PSDBlockAllocation.GraphRationality",
+    "PSDBlockAllocation.GraphReciprocal",
+    "PSDBlockAllocation.GraphRationalOptimizer"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.HomogeneousSeries",
+   "source_module": "HomogeneousSeries",
+   "source_sha256_lf": "da78a2fe058de7367e2798ea1660477b968df3d3091e9720bc6dc97c5dccf6e9",
+   "body_sha256_lf": "58f72ce468c3e1a41763ced55dde201478d2b4c4d36692a5d935662734c6f06d",
+   "shipped_sha256_lf": "9407262e39f0dcde84fd2895b151758c01804e09b39999e4f35a62f48e1a19d3",
+   "body_identical": true,
+   "imports_old": [
+    "FiniteHomogeneous",
+    "Mathlib.RingTheory.PowerSeries.Exp"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.FiniteHomogeneous",
+    "Mathlib.RingTheory.PowerSeries.Exp"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.HouseCertificate",
+   "source_module": "HouseCertificate",
+   "source_sha256_lf": "a421d56119c889973c71b559e9c0048b32194d5b4a2b6d01fe5735a149dbe952",
+   "body_sha256_lf": "26d27ea51ea17ede96dff1598c42524711bb5327e59421147c922812a5185781",
+   "shipped_sha256_lf": "8b717d2a7898fa459abeecf36405b88ca5b28fe6264f6dac3c76dda6dd5c3f7f",
+   "body_identical": true,
+   "imports_old": [
+    "HouseScalar"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.HouseScalar"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.HouseCoordinateMaximum",
+   "source_module": "HouseCoordinateMaximum",
+   "source_sha256_lf": "9ffc70d057cb35b5678e43d6bcd937082c3e91e0d1b81c384774ff1e2672a06b",
+   "body_sha256_lf": "86b986a3ca094e284d6d2177c0beae35f9e74d20df326687f56e3a1fc97bf546",
+   "shipped_sha256_lf": "b6fc20a6a6be133ba313fcbdaf586bb69b0af48aae8c1d1ab76d6c4af0adb805",
+   "body_identical": true,
+   "imports_old": [
+    "HouseCertificate",
+    "DiagonalCouplingMaximum",
+    "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+    "Mathlib.Analysis.InnerProductSpace.GramMatrix"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.HouseCertificate",
+    "PSDBlockAllocation.DiagonalCouplingMaximum",
+    "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+    "Mathlib.Analysis.InnerProductSpace.GramMatrix",
+    "Mathlib.Analysis.Matrix.PosDef"
+   ],
+   "manual_fix": "added public import Mathlib.Analysis.Matrix.PosDef (previously reached through a private Mathlib import)"
+  },
+  {
+   "module": "PSDBlockAllocation.HouseCycleBranch",
+   "source_module": "HouseCycleBranch",
+   "source_sha256_lf": "44fdb440cdbe4fb35f5df6abd88ab3ba0d3b05e3415eb086a4a422a6a0f4bc6f",
+   "body_sha256_lf": "440c36b99495653c069efdd2581caa2ab93030b40886c8af3f42b7e01dcfb0c5",
+   "shipped_sha256_lf": "20c1919ddde21cf59c5a5c83971a6295431e246b5bffb57cafe645667a3a6b8f",
+   "body_identical": true,
+   "imports_old": [
+    "HouseWeightedObjectives"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.HouseWeightedObjectives"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.HouseForbiddenObstructions",
+   "source_module": "HouseForbiddenObstructions",
+   "source_sha256_lf": "05bcef59c2e4c0306c2c7c64664b1f942a4e77462431453d8c72b1456dc89ff1",
+   "body_sha256_lf": "6732c5b8fc4a09c6e46a23b48e25a4b07595c22cb675638820fdd66dada5bb56",
+   "shipped_sha256_lf": "c08d14c72c7e11dfdf6d5d3dff86cf25dbb0204107e012b81de0d090e66cd1bf",
+   "body_identical": true,
+   "imports_old": [
+    "GraphHouse",
+    "GraphChordalRationality"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphHouse",
+    "PSDBlockAllocation.GraphChordalRationality"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.HouseGramCoordinates",
+   "source_module": "HouseGramCoordinates",
+   "source_sha256_lf": "d488796661f9620070e140e2d50e233a3e436bcd0c5aa8cccbc851fe07159d5c",
+   "body_sha256_lf": "49aee170bbec1bf55fd977d2308816e8e97d9d9fced2871662ee535fc58590cb",
+   "shipped_sha256_lf": "1e4d4c9191010b42f7d38e4953d966e72d0b5a384519629d919547d2d99e6f33",
+   "body_identical": true,
+   "imports_old": [
+    "HouseCoordinateMaximum",
+    "UnifiedPSD.C4Gram"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.HouseCoordinateMaximum",
+    "PSDBlockAllocation.UnifiedPSD.C4Gram"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.HouseScalar",
+   "source_module": "HouseScalar",
+   "source_sha256_lf": "4a3eae25c06deb31f6bd4887299604ee36c8c61baf8366765fd26f598005bbbb",
+   "body_sha256_lf": "46b7037266052ff773cf30f49a89a53b7df61571b5bad348f53fc022e13631f3",
+   "shipped_sha256_lf": "eaffd211c24e2ce097ca0e7bd8330e8760a12e6876afb2760721422dd665f314",
+   "body_identical": true,
+   "imports_old": [
+    "UnifiedPSD.GemAlgebra",
+    "Mathlib.NumberTheory.Real.Irrational"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.UnifiedPSD.GemAlgebra",
+    "Mathlib.NumberTheory.Real.Irrational"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.HouseSideBranch",
+   "source_module": "HouseSideBranch",
+   "source_sha256_lf": "d73c97c7de4775eb154c0eb5cbac589b36eb53ab164d4e68a1bc045e1ed6276f",
+   "body_sha256_lf": "473e9cd2a34a0e17d7ec9ce84bc4062c8aeefc263f82018013c3197b053941c2",
+   "shipped_sha256_lf": "a07628ddda12d9321f88acba7fe3636b3d74c7cdbf9837f01c179278e1decace",
+   "body_identical": true,
+   "imports_old": [
+    "HouseWeightedObjectives",
+    "Mathlib.Topology.Order.Compact"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.HouseWeightedObjectives",
+    "Mathlib.Topology.Order.Compact"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.HouseTriangleBranch",
+   "source_module": "HouseTriangleBranch",
+   "source_sha256_lf": "cd649d7335ad2d35b62b056c6d76b6d0b4396214ed78f20b462c4bcafe3c7651",
+   "body_sha256_lf": "9917cfae7d30a1f636c8353b8bbecea0cbcdeba8b41d264449ce520cd8875728",
+   "shipped_sha256_lf": "32d4ffbec5be64289f802849c975302663fb77d0cc4718a21c951c63cb912270",
+   "body_identical": true,
+   "imports_old": [
+    "HouseWeightedObjectives",
+    "BookEdges"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.HouseWeightedObjectives",
+    "PSDBlockAllocation.BookEdges"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.HouseWeightedCoordinates",
+   "source_module": "HouseWeightedCoordinates",
+   "source_sha256_lf": "cf74462637ed1aceaea9059e276bcb090f9ec7648c54b0d4796f2fb965a7fabe",
+   "body_sha256_lf": "e0fffe2fafad4f8f10baf14af95cee9300085dbb706797d9f16ea6efd4495e03",
+   "shipped_sha256_lf": "8ec0239a82d5f2d926ecbfe1c8811d6c27c37170c70e30dc16a2c3812387099a",
+   "body_identical": true,
+   "imports_old": [
+    "GraphHouse"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphHouse"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.HouseWeightedObjectives",
+   "source_module": "HouseWeightedObjectives",
+   "source_sha256_lf": "ef8ee3b84fab608a750598d3febffefbf782a453d6f5173dfe5d26c599bfbf22",
+   "body_sha256_lf": "443ccbf146b6a2c66b297c20b2c7ce9af5e0ae2fdd6a3e003c0e1cea19a5cf9b",
+   "shipped_sha256_lf": "21e47ebf15a08ce6633ad6f9a0a5ef19deeb8f373e2398c8159b7b094caa8cfb",
+   "body_identical": true,
+   "imports_old": [
+    "HouseWeightedCoordinates"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.HouseWeightedCoordinates"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.HouseWeightedSos",
+   "source_module": "HouseWeightedSos",
+   "source_sha256_lf": "bd44ab57c0b82fdaceb2102aca3102c5ed5da4f3bd76e1316683fa4b7a86c579",
+   "body_sha256_lf": "416ac0e310433413cbcf45d67687e0f8fddf331ec6ec68a774bb493f4959b492",
+   "shipped_sha256_lf": "3301c4b32a8522bc2677ea4be4181559736e2ac07cdaa7df1c25070c1159040a",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.Tactic.LinearCombination",
+    "Mathlib.Algebra.CharZero.Defs",
+    "Mathlib.Algebra.Field.Defs"
+   ],
+   "imports_new": [
+    "Mathlib.Tactic.LinearCombination",
+    "Mathlib.Algebra.CharZero.Defs",
+    "Mathlib.Algebra.Field.Defs"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.K4GramBound",
+   "source_module": "K4GramBound",
+   "source_sha256_lf": "5a23bea7799f5df3d3f44598bf0b7854775338a1111ba4a23b8171d9577721ff",
+   "body_sha256_lf": "2ed47f66e4519dea7ba12a5a836071af61f87e26ddb788382360f79e88f8bcd8",
+   "shipped_sha256_lf": "5aaa97e57310f180ce0f0f6207c00de085a88b6ece788393432fb8d16d5835fc",
+   "body_identical": true,
+   "imports_old": [
+    "TriangleElliptope",
+    "Mathlib.NumberTheory.Real.Irrational"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.TriangleElliptope",
+    "Mathlib.NumberTheory.Real.Irrational"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.K4Realization",
+   "source_module": "K4Realization",
+   "source_sha256_lf": "169537fcbede6c0e5a2a369b905f08cc33de39e911754b5a80ad422033be7e93",
+   "body_sha256_lf": "12b0d799c4da06ed79baaa83526bf94c27a9f2d68c114606e17eed6230041798",
+   "shipped_sha256_lf": "47935bab344863e1625fcc9b5d41b9d59a504362d7b6eaff47b362987b0f0e79",
+   "body_identical": true,
+   "imports_old": [
+    "K4GramBound"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.K4GramBound"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.ListBlockSchedule",
+   "source_module": "ListBlockSchedule",
+   "source_sha256_lf": "c6f29f219c0d19ebc48dea38d90c955fd38a7abe199c757a271c3f25b185dbcb",
+   "body_sha256_lf": "35fa383f98f20c75ff89ddd1a1fae486ae2e4503847861345bf51bed66d22955",
+   "shipped_sha256_lf": "5cc3347d412d5444b53e1cb2e64725dab9d0667f03ec213996a8190dc89d4ccd",
+   "body_identical": true,
+   "imports_old": [
+    "ComputableBlockSchedule"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.ComputableBlockSchedule"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.LocalClockConditionalExpectation",
+   "source_module": "LocalClockConditionalExpectation",
+   "source_sha256_lf": "0aa6fd5f09014187559881da98006c6c98e4e1f595cfa8cc624021c9cdcd1998",
+   "body_sha256_lf": "76150f2f21a51537c5ea123c3a2e2b0e6796ed7ea156c52cd48d89e6a5d2151b",
+   "shipped_sha256_lf": "2cf5ccd0140d4950fea780a8358fe1802ab757860c8edcd775debabcd8bc0fbc",
+   "body_identical": true,
+   "imports_old": [
+    "LocalClockConditionalQ",
+    "Mathlib.MeasureTheory.Integral.Pi"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.LocalClockConditionalQ",
+    "Mathlib.MeasureTheory.Integral.Pi"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.LocalClockConditionalQ",
+   "source_module": "LocalClockConditionalQ",
+   "source_sha256_lf": "bae1726fd731dda211b7317f8a613f747e36d072c57e1e61d2f86f93ca10b8bd",
+   "body_sha256_lf": "0678a31bc13f82e9dcd21ea9ccbff378b5bb715d61d0d768d6ce443f32331492",
+   "shipped_sha256_lf": "073fea8f20178c42d63f1e8a23361acb112df7bf5c7dc46be5c5b65d3aa561ca",
+   "body_identical": true,
+   "imports_old": [
+    "GraphLocalClockState",
+    "ExponentialMinimum",
+    "ReadTwoReal"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphLocalClockState",
+    "PSDBlockAllocation.ExponentialMinimum",
+    "PSDBlockAllocation.ReadTwoReal"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.LocalClockDegree",
+   "source_module": "LocalClockDegree",
+   "source_sha256_lf": "eea891db0581c465e87e59088cfb401c6295f5c45d67500e8989c2f335bc036a",
+   "body_sha256_lf": "eb0599dcde06ff7133b42d373bb4865fef9c75a79b5fac2eb043a07cae40e584",
+   "shipped_sha256_lf": "a124deb47b1f5b676378957d4e80379cd3e6e984a677f81d5c6e1b196ee2b2d8",
+   "body_identical": true,
+   "imports_old": [
+    "LocalClockRates",
+    "GraphReciprocal"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.LocalClockRates",
+    "PSDBlockAllocation.GraphReciprocal"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.LocalClockProductBound",
+   "source_module": "LocalClockProductBound",
+   "source_sha256_lf": "ee01c7b24912c99c572d56adde4d48d088ccc457be31244c268a725a2fc0a018",
+   "body_sha256_lf": "98bd8b208aa88de17afd6e0eb3b5268a455a8de8809a001918da22638eafc981",
+   "shipped_sha256_lf": "96ed25a53e193430d58054e4b23cc92a25f7451b5e59089f4455ee2c0fc4b585",
+   "body_identical": true,
+   "imports_old": [
+    "LocalClockConditionalQ"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.LocalClockConditionalQ"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.LocalClockRates",
+   "source_module": "LocalClockRates",
+   "source_sha256_lf": "a41508a78b9a72dd70a888ee6b78935eca8bc1afd4fd8c3c590f8cf956f9ffe4",
+   "body_sha256_lf": "5ce70a49c193b0006b8460cb136ec82a64596faa03637a63d71b734560dad71d",
+   "shipped_sha256_lf": "80f1d90ffecd616087f7dbb017b1c62d716f7e31ce080fba343ba335b83b02ea",
+   "body_identical": true,
+   "imports_old": [
+    "LocalClockConditionalExpectation"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.LocalClockConditionalExpectation"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.LocalMinimumNonnegative",
+   "source_module": "LocalMinimumNonnegative",
+   "source_sha256_lf": "87f98273d3c57f76e3484be8ec24f4c918220f5ce9bbb012ae18a87102093cfc",
+   "body_sha256_lf": "52795a97234c2caee75dc744467eae2f3628744e4b82ab092474eda9e0e85b94",
+   "shipped_sha256_lf": "5cf24313fd981074dc61e9580abf645e3ba807be4a09231aed4936449fd57a97",
+   "body_identical": true,
+   "imports_old": [
+    "LocalMinimumPositive",
+    "EdgeLawTransport",
+    "GraphPoissonThinning"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.LocalMinimumPositive",
+    "PSDBlockAllocation.EdgeLawTransport",
+    "PSDBlockAllocation.GraphPoissonThinning"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.LocalMinimumPositive",
+   "source_module": "LocalMinimumPositive",
+   "source_sha256_lf": "2a5e16ea4f6fc34dc731f93ef6f48163a9935f7b954b4ce4ee531fffe9b503dd",
+   "body_sha256_lf": "85718b4bbd6eb8bddb3d55a88c27780530c6e7737e0b4e619996a3338373bdd6",
+   "shipped_sha256_lf": "6d756f5d4a25524d7948f90b28b8b814df72fd49fab4158f84bb52ac59107c2b",
+   "body_identical": true,
+   "imports_old": [
+    "LocalClockProductBound",
+    "LocalClockRates",
+    "ActivityCompression",
+    "FiniteProbabilityPushforward"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.LocalClockProductBound",
+    "PSDBlockAllocation.LocalClockRates",
+    "PSDBlockAllocation.ActivityCompression",
+    "PSDBlockAllocation.FiniteProbabilityPushforward"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.LocalMinimumRetention",
+   "source_module": "LocalMinimumRetention",
+   "source_sha256_lf": "a4e916f6cbf4b58ed363913399de8753531219684379a89002f095ee29b950b2",
+   "body_sha256_lf": "ae9e8ed59ed8d9d98ceeafb17a19ead9072709a6f5052495ff01087c5705e8c1",
+   "shipped_sha256_lf": "089c81b20777ec38c4d5851595a895bf19a0c06354d2e7f978b4e2468c445f94",
+   "body_identical": true,
+   "imports_old": [
+    "LocalMinimumNonnegative",
+    "LocalClockDegree",
+    "GraphPoweredRetention"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.LocalMinimumNonnegative",
+    "PSDBlockAllocation.LocalClockDegree",
+    "PSDBlockAllocation.GraphPoweredRetention"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.LocalMinimumTheorem",
+   "source_module": "LocalMinimumTheorem",
+   "source_sha256_lf": "0d5b98d8522c08d7a1df3d9f182a867621ecff6817ac9a9c919e094917387420",
+   "body_sha256_lf": "b74eff5727109e1a27eaff3a36b47e870fb97df69e547b18ad54a3ecf4d37ad9",
+   "shipped_sha256_lf": "dc9df9dfa915e5c40b1961cddc28e28772c31706d1509f34be779ebcfc23ae9f",
+   "body_identical": true,
+   "imports_old": [
+    "LocalMinimumRetention"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.LocalMinimumRetention"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.MatchingHomogeneous",
+   "source_module": "MatchingHomogeneous",
+   "source_sha256_lf": "49e4dbef5c7bd6495a5753bc9bb27c77687f171df6d3542ffeb3ca859e791945",
+   "body_sha256_lf": "325a60c86e58e02db904d906718b6f8a544932a0b9b8a09003bde971cfe88363",
+   "shipped_sha256_lf": "b80f9294fd917a64d8367ce0ad6931ec4fbd5b52db9856abb28092f310b754ad",
+   "body_identical": true,
+   "imports_old": [
+    "HomogeneousSeries",
+    "AllocationPrinciple"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.HomogeneousSeries",
+    "PSDBlockAllocation.AllocationPrinciple"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.MatchingSelectedTransport",
+   "source_module": "MatchingSelectedTransport",
+   "source_sha256_lf": "ece9a373e3ee74cee55c01ecc6513b18be827c7427194f4d111714d3851d7dc2",
+   "body_sha256_lf": "fac387643827afaff31542399f2742c14fbf83cea25e2b3e9f4109ed23fc1668",
+   "shipped_sha256_lf": "0b6233829e413f359da38dce9b6c8e4e62cf83981a3e0647a49ca996d09bc623",
+   "body_identical": true,
+   "imports_old": [
+    "MatchingStateReduction",
+    "GraphSelectedValue"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.MatchingStateReduction",
+    "PSDBlockAllocation.GraphSelectedValue"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.MatchingStateReduction",
+   "source_module": "MatchingStateReduction",
+   "source_sha256_lf": "75ea7feec525a130fd7c98c3db2b83dd49e6568b0f7110d6d087c032bb0d4dea",
+   "body_sha256_lf": "a71e6d163e6e4c8b8a4f5acddf26be0730fb594f1d7ecde4ff9ff2b3fd6d3225",
+   "shipped_sha256_lf": "232d7d89bef67973b9c3e5184ced0b9b8085f3512381ba77e8b218ace792aa25",
+   "body_identical": true,
+   "imports_old": [
+    "GraphReciprocal",
+    "GraphPairCapacity",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphReciprocal",
+    "PSDBlockAllocation.GraphPairCapacity",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.MaterializedAllocationDriver",
+   "source_module": "MaterializedAllocationDriver",
+   "source_sha256_lf": "480e7596a64ef1e46f0a3c66cf39b95fa7d07d09a1b86dbd66b01178acf42785",
+   "body_sha256_lf": "aa62498ea9f3063b0c240b34021b81ed91ac8fd784db40c7ac62af4b47cc8eb9",
+   "shipped_sha256_lf": "606f9f61d4145e5ef4889afb95c0eb6d62cc22b5baa13ea205cabee54ab19f22",
+   "body_identical": true,
+   "imports_old": [
+    "ConstructiveAllocationDP",
+    "ListBlockSchedule"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.ConstructiveAllocationDP",
+    "PSDBlockAllocation.ListBlockSchedule"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.MaterializedAllocationPayload",
+   "source_module": "MaterializedAllocationPayload",
+   "source_sha256_lf": "dfc2ce4bc6aa516cc7a92f3dadd81d8b249a267374a6c081005bf7b989a540ea",
+   "body_sha256_lf": "9db617c6f12a3d941725480b72f1dfec3a361a99766f368f24b706dd23e50823",
+   "shipped_sha256_lf": "23ddfd00cb51adb7c4a5f9ad560bd1587086d261c934c3748060ca79b937e7aa",
+   "body_identical": true,
+   "imports_old": [
+    "MaterializedAllocationTable",
+    "GraphSelectedPayload"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.MaterializedAllocationTable",
+    "PSDBlockAllocation.GraphSelectedPayload"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.MaterializedAllocationTable",
+   "source_module": "MaterializedAllocationTable",
+   "source_sha256_lf": "0b716c887d2957d3d8e5b8a4ac1712b806823b1c3eec947581cf5930bf7936ac",
+   "body_sha256_lf": "fda0ab44502e0ec8093897fdaad762068bafd3e104639213492b4942537c84dc",
+   "shipped_sha256_lf": "6ab6def209bf411ca612ed41af8bd695af4927b1e702d607e7b65ce1883cface",
+   "body_identical": true,
+   "imports_old": [
+    "MaterializedAllocationDriver"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.MaterializedAllocationDriver"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.MixedBookSquareExample",
+   "source_module": "MixedBookSquareExample",
+   "source_sha256_lf": "afed49eb61fdc4f16d235c863d5f97b82da4eefb96f102457fa7d7237c45af83",
+   "body_sha256_lf": "31ef141ac337dbe71030ca32d4b6589d4ff159ae8ba732925ce0997222ad1cd8",
+   "shipped_sha256_lf": "4bfd16fd199cc2907ace8370e0286784adf8c63090db8012b5ee1f1c90fc5081",
+   "body_identical": true,
+   "imports_old": [
+    "MixedBookSquareStructure",
+    "GraphCommonBlockModels",
+    "GraphBlockLocality",
+    "GraphBlockInduced",
+    "C4StrictCurve"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.MixedBookSquareStructure",
+    "PSDBlockAllocation.GraphCommonBlockModels",
+    "PSDBlockAllocation.GraphBlockLocality",
+    "PSDBlockAllocation.GraphBlockInduced",
+    "PSDBlockAllocation.C4StrictCurve"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.MixedBookSquareStructure",
+   "source_module": "MixedBookSquareStructure",
+   "source_sha256_lf": "e4b21fbe6d6f0e0d21cea8fb98c692c75229bf4d9e3458aa875d6e1f25c31e2d",
+   "body_sha256_lf": "0f84ee57b3aa62048e552c0d574760b1f9d2deb671325f93ab7a6d951e0ae3bb",
+   "shipped_sha256_lf": "33f5427355cb58e3497bfa2a2d839628629c96dfd6d50f39a6d83c02b262c99d",
+   "body_identical": true,
+   "imports_old": [
+    "FiniteBlockStructuralTools",
+    "BookGraphCoordinates",
+    "GraphC4"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.FiniteBlockStructuralTools",
+    "PSDBlockAllocation.BookGraphCoordinates",
+    "PSDBlockAllocation.GraphC4"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.NatThresholdBisection",
+   "source_module": "NatThresholdBisection",
+   "source_sha256_lf": "ff5406ce42d246a64be9dac15ea5cb116a2ff078c6e6ef9ce38a9a21cabcad0f",
+   "body_sha256_lf": "afce7e1cb6a7bd32347d33255f18ab781d1e5329b88574cad64401a304a6ba6f",
+   "shipped_sha256_lf": "5f55b8445d6355a5123a1e956aff89697004815af5a5a771e89ad19c3023ad6f",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.Data.Nat.Log",
+    "Lean.Elab.Tactic.Omega"
+   ],
+   "imports_new": [
+    "Mathlib.Data.Nat.Log",
+    "Lean.Elab.Tactic.Omega"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.OneBoundaryReachability",
+   "source_module": "OneBoundaryReachability",
+   "source_sha256_lf": "090e5044e4405351af2756fc8750d8017b5e2862337a396bc0e078edc24922ad",
+   "body_sha256_lf": "f9280940a9a9cfc72a0c2c116543246d0df120096646be739293e95b074f2436",
+   "shipped_sha256_lf": "312cfbe39e62628a3dd31e3c9afedb0fdb5cd51f8c63df31b34f4abd97006a7a",
+   "body_identical": true,
+   "imports_old": [
+    "FiniteBlockConnectivity"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.FiniteBlockConnectivity"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.PairCapacityCuts",
+   "source_module": "PairCapacityCuts",
+   "source_sha256_lf": "c9d2a64719d8a51d45c8157837cdcc6fb5fe1ff8cac84f5ef2fdf94541cf4532",
+   "body_sha256_lf": "d05a53384d800227b0364a445b8f7b40c295c3be7b7596b6d6d76bf929a5b975",
+   "shipped_sha256_lf": "b7a57af94f7b724a4a7095b808ba9ceab8e8176e1c2479a82735a810215e650a",
+   "body_identical": true,
+   "imports_old": [
+    "GeneralPairCapacity",
+    "BipartiteCapacity",
+    "GraphPairCapacity"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GeneralPairCapacity",
+    "PSDBlockAllocation.BipartiteCapacity",
+    "PSDBlockAllocation.GraphPairCapacity"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.PairCapacityTransport",
+   "source_module": "PairCapacityTransport",
+   "source_sha256_lf": "50f08e47d23e87e9a892eaac59d745b7df1806cb5d1337998a78b936acfe6ba5",
+   "body_sha256_lf": "df4c4629eaf86d495e781e5f5f537842fba85ba4339bf251b2405f8528baf9ae",
+   "shipped_sha256_lf": "5deea82d1989c6f02f88134b884a6eb1ea69214acaafe1ecdd7456c33e4f8bb0",
+   "body_identical": true,
+   "imports_old": [
+    "GeneralPairCapacity",
+    "Mathlib.Data.Finset.Pairwise"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GeneralPairCapacity",
+    "Mathlib.Data.Finset.Pairwise"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.PairDualBinary",
+   "source_module": "PairDualBinary",
+   "source_sha256_lf": "dfb0c1fad79ffd027b0d9223068ffe523bb051b06b42eafb4b084f03a9eac7be",
+   "body_sha256_lf": "b4322a4820b5aeddb4c0338fd85b6075fc0387be87a63fab4e5a326c080e49fe",
+   "shipped_sha256_lf": "8afb05dafc1fbb02ee0df81aaf572c3aae9dd15bbf82d829f591c685d5f6658f",
+   "body_identical": true,
+   "imports_old": [
+    "PairPackingDual",
+    "PentagonLaw"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.PairPackingDual",
+    "PSDBlockAllocation.PentagonLaw"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.PairPackingDual",
+   "source_module": "PairPackingDual",
+   "source_sha256_lf": "db4beb7e0b86bd4e59bb685e0a4a97f60e3eb6e803581c3d7f6a35cb482897f3",
+   "body_sha256_lf": "ca3436c05fe166f9d50aa1b66b29a0c47e1c98519e7b4ae0a8bcc5fce8657a1e",
+   "shipped_sha256_lf": "28ff3c24b83fcd4f2c52b73cc93b350132ae0466a8ff0fd0c12bad14c6a057d7",
+   "body_identical": true,
+   "imports_old": [
+    "PairCapacityCuts",
+    "BinaryPairCuts"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.PairCapacityCuts",
+    "PSDBlockAllocation.BinaryPairCuts"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.PairRationalOracle",
+   "source_module": "PairRationalOracle",
+   "source_sha256_lf": "0f737ba5a75a4dc9f5c175aa46e783eeeae74e6056d4919c72a4cccf3baff88f",
+   "body_sha256_lf": "a930373343a9d762c105f6361ea97a42e3c100099f4c60bb2899b6aebae22eb9",
+   "shipped_sha256_lf": "679b93bf7f9d5b7603a768685c8611f5d728baa26dc1d22d59fda8dd24dc0785",
+   "body_identical": true,
+   "imports_old": [
+    "RationalOracleRealization",
+    "TwoCoordinateRational"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalOracleRealization",
+    "PSDBlockAllocation.TwoCoordinateRational"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.PentagonLaw",
+   "source_module": "PentagonLaw",
+   "source_sha256_lf": "d8bfdf1d9ae5cdf483af757f94dff4aae4cbe5c194460aa3b861fe31486e5801",
+   "body_sha256_lf": "0fb29b4d3c0c54be0f44f1966ad1939b3b8578d1264d51c8e82355c1d38f2742",
+   "shipped_sha256_lf": "1f81cb89a6974ccfc38985f5dc72219352c21d8459a4d9f54c4841a9f3721ed6",
+   "body_identical": true,
+   "imports_old": [
+    "PentagonScalar"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.PentagonScalar"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.PentagonPSD",
+   "source_module": "PentagonPSD",
+   "source_sha256_lf": "8c35b5d2e2323bd04248a5e0d4ffc8c9c2fe2a72af4772494618c629ffbdb201",
+   "body_sha256_lf": "d7861b007232a016201278f367ab45ae8f42fa2043dc9f6c1186e4ad4de46293",
+   "shipped_sha256_lf": "6511a3e411602bd2c84aeb4fcf555d436f4e8101ae460805651f0538b4da7043",
+   "body_identical": true,
+   "imports_old": [
+    "PentagonScalar",
+    "GraphReciprocal",
+    "Mathlib.Analysis.Matrix.PosDef"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.PentagonScalar",
+    "PSDBlockAllocation.GraphReciprocal",
+    "Mathlib.Analysis.Matrix.PosDef"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.PentagonScalar",
+   "source_module": "PentagonScalar",
+   "source_sha256_lf": "79537fa240c38b7b08a7c327fc58a21dd03d7a618ee307bc7412459a5f80faef",
+   "body_sha256_lf": "2711915c48b96839771fbf71e65bd7af6f6e4e7fb7d2c1eea4b90d9442843895",
+   "shipped_sha256_lf": "8e6bac25c4f9c7f7b285cb7d753246ed696010e43ff2a9f1af8099ef44f754e5",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryPairCuts",
+    "RetentionCertificates"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryPairCuts",
+    "PSDBlockAllocation.RetentionCertificates"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.PlaneUnit",
+   "source_module": "PlaneUnit",
+   "source_sha256_lf": "3945a3d6e202547dac4d5c1e0d01f8f11f52ae142111d4f0aad5044be708ce53",
+   "body_sha256_lf": "b4916ac28167765692cbacfc419eabfef2ee2e6a5a58a384ffba1f0413e646a6",
+   "shipped_sha256_lf": "9f5d2b0ee7808e298d5a3251183fad19a572e683e603f1aaae0e7608e2282741",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.Analysis.SpecialFunctions.Sqrt",
+    "Mathlib.Tactic"
+   ],
+   "imports_new": [
+    "Mathlib.Analysis.SpecialFunctions.Sqrt",
+    "Mathlib.Tactic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.PoissonChernoff",
+   "source_module": "PoissonChernoff",
+   "source_sha256_lf": "39e30eebb6812a24e148f877442bf16f9839f031049eb6cb1a7d8e503cf9b91c",
+   "body_sha256_lf": "0dd1063a77557e44f92aa6158f2d31468d27a7d7ba7ab6dca153f9c4dee97323",
+   "shipped_sha256_lf": "963741332ed27ed6cbdb04fe03d0e452e597ba7083cd39aec3609b93a3af4098",
+   "body_identical": true,
+   "imports_old": [
+    "RankTwoHomogeneous",
+    "Mathlib.Analysis.Convex.SpecificFunctions.Basic"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RankTwoHomogeneous",
+    "Mathlib.Analysis.Convex.SpecificFunctions.Basic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.PoissonGraphBridge",
+   "source_module": "PoissonGraphBridge",
+   "source_sha256_lf": "7310cadee2afce21ef5cae3d3ccce5908565aedc866b6cbd293d4aa48b5d4fc9",
+   "body_sha256_lf": "7a8de8288606f09739bd830ba5a45e2b604b1ecf3d5378f78701633681ac283d",
+   "shipped_sha256_lf": "3d3f5896117a710dd50df5a60b06a2cc6430e91a3948c4a1a05e266e0a2c90c6",
+   "body_identical": true,
+   "imports_old": [
+    "GraphCliqueRetention",
+    "Poisson.GeneralMassOptimum",
+    "Poisson.Odd"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphCliqueRetention",
+    "Poisson.GeneralMassOptimum",
+    "Poisson.Odd"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.PositiveContactCompact",
+   "source_module": "PositiveContactCompact",
+   "source_sha256_lf": "8a6392750d106d115709fab3c77eb0e9fbfce6261b227817c68e6ad62015b02c",
+   "body_sha256_lf": "752c51f986ff8cabc94e2ea77bce9ea51d49acde7ef659ffcb319c0e21c13e2b",
+   "shipped_sha256_lf": "e5c3bc04e1e0ca20d4075cf960c682db816c1d51d74092abe402854345d8aa53",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+    "Mathlib.Topology.Order.Compact",
+    "Mathlib.Topology.MetricSpace.ProperSpace",
+    "Mathlib.Tactic"
+   ],
+   "imports_new": [
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+    "Mathlib.Topology.Order.Compact",
+    "Mathlib.Topology.MetricSpace.ProperSpace",
+    "Mathlib.Tactic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.QuadraticMaximum",
+   "source_module": "QuadraticMaximum",
+   "source_sha256_lf": "3c0bd0184973499ed455fbaff2813a20934d21cadc02210c8977a054fbd8f3e4",
+   "body_sha256_lf": "6fffdb4044306f95c400f955756b74af98abce166aa39f5046c9937c01423e4b",
+   "shipped_sha256_lf": "fce905ff16b6ec6f2622c84751a8941082fd24b158ee067f4bf7673bf846eb2f",
+   "body_identical": true,
+   "imports_old": [
+    "DiagonalCouplingMaximum"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.DiagonalCouplingMaximum"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RankTwoBlockClassification",
+   "source_module": "RankTwoBlockClassification",
+   "source_sha256_lf": "7aa41fd800cf3aaefcee9aea3a5672abe2e4b5bcc12df451f3c6af6e699d22d2",
+   "body_sha256_lf": "bd94ce7df2f9180a57839f8f48c3ecad540e4150b787ee330571fd72fd57e753",
+   "shipped_sha256_lf": "55ee2a8361f3b82a156eb2dcc9126de4ae8b518b52825e2ed9357ec992fba5ac",
+   "body_identical": true,
+   "imports_old": [
+    "RankTwoSquareClassification",
+    "GraphK2m",
+    "GraphPentagon"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RankTwoSquareClassification",
+    "PSDBlockAllocation.GraphK2m",
+    "PSDBlockAllocation.GraphPentagon"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RankTwoBlockRetention",
+   "source_module": "RankTwoBlockRetention",
+   "source_sha256_lf": "11b5c6a44733eb2b7cb9388fcaafe52f2d437319d422ae69a9a3b87144554923",
+   "body_sha256_lf": "59f01e1d11520047aabb3cfc96c6ba82962233c73a5d192b6b96a4e5e0bb1346",
+   "shipped_sha256_lf": "fe4d0e79c08a610faf0e2a2275cc17968d9ff9fc4347b312ff03522b138fdd94",
+   "body_identical": true,
+   "imports_old": [
+    "RankTwoBlockClassification",
+    "GraphBookRetention",
+    "GraphLocalityTheorems"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RankTwoBlockClassification",
+    "PSDBlockAllocation.GraphBookRetention",
+    "PSDBlockAllocation.GraphLocalityTheorems"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RankTwoCycleClassification",
+   "source_module": "RankTwoCycleClassification",
+   "source_sha256_lf": "c818b1ccd0efc8073ce996ff7f98147b151e84d402b634da95a703f26e6b4c0d",
+   "body_sha256_lf": "37fe89b11e5b0e2ee138ed272a57e60c2993cdee4c988c5e71212aec42919ef4",
+   "shipped_sha256_lf": "9164a7595bfe41b775ad58458ac9ac6e18eb51cff3342703a8a30f196629d716",
+   "body_identical": true,
+   "imports_old": [
+    "RankTwoGraphStructure"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RankTwoGraphStructure"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RankTwoGraphStructure",
+   "source_module": "RankTwoGraphStructure",
+   "source_sha256_lf": "628b7435e96588308c7845f200296ba8f80d752ed4b30b0fe3d23c98b0b02999",
+   "body_sha256_lf": "6fb7219da842fc980adf7d5b945a0d9b2435987dd58081cdb6fa5c5ec4734a8f",
+   "shipped_sha256_lf": "39703f84530bb1d214e8ecc5da2ade34eb2d8537eced4e7b98de103df1dbc396",
+   "body_identical": true,
+   "imports_old": [
+    "FiniteBlockConnectivity",
+    "GraphPairCapacity",
+    "Mathlib.Combinatorics.SimpleGraph.Acyclic",
+    "Mathlib.Data.Fin.Tuple.Embedding"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.FiniteBlockConnectivity",
+    "PSDBlockAllocation.GraphPairCapacity",
+    "Mathlib.Combinatorics.SimpleGraph.Acyclic",
+    "Mathlib.Data.Fin.Tuple.Embedding"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RankTwoHomogeneous",
+   "source_module": "RankTwoHomogeneous",
+   "source_sha256_lf": "f56db570b594ffe8b1109260a35fa933ed15784ff9589d73e5efae68816a63dc",
+   "body_sha256_lf": "f9497f55df167fccf6563401ca54841d3f71e4a430f6009f8c15de7c5cebd0e9",
+   "shipped_sha256_lf": "e6d71b2a9bce396e1999f7a4d0e2772042c9ddd0af3b809d5e11b89a60ee57c6",
+   "body_identical": true,
+   "imports_old": [
+    "GraphPairCapacity"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphPairCapacity"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RankTwoMatchingOracle",
+   "source_module": "RankTwoMatchingOracle",
+   "source_sha256_lf": "371d84b2aa535c603f428d1a81583c1ea0ef60552e1d46d275dbb52b5c03a32c",
+   "body_sha256_lf": "8c19205aa8a917d86bb5a0acde8c31742251aa4473929643862d4fcbcfc8789e",
+   "shipped_sha256_lf": "55aec651aa576a315dd4646d22057341d980f00b6dd0006cf3a3cbf1369d1799",
+   "body_identical": true,
+   "imports_old": [
+    "RationalMatchingValues",
+    "PairCapacityTransport"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalMatchingValues",
+    "PSDBlockAllocation.PairCapacityTransport"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RankTwoSquareClassification",
+   "source_module": "RankTwoSquareClassification",
+   "source_sha256_lf": "42b96b1c2edb9455da67dca878e367244f741108615f384c2ef42a69f270be53",
+   "body_sha256_lf": "b577db64db0347d7c444f46e7bdb7ebce1c9d21dfdc3b3a3a13b592b4fbc0b91",
+   "shipped_sha256_lf": "7be2b858e7cdeb0ad08d973d33f62349cfa5c8f239a13b3c9b1127a307c56a6f",
+   "body_identical": true,
+   "imports_old": [
+    "RankTwoCycleClassification"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RankTwoCycleClassification"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalBlockAdapter",
+   "source_module": "RationalBlockAdapter",
+   "source_sha256_lf": "ccc45ee9792d473be697a75a13bdd85e31753d841bb0da024a12c2dee4123e63",
+   "body_sha256_lf": "83d11900586066cc1472b64b200dfe0350247960db2236b0aceeff71f2e3d71e",
+   "shipped_sha256_lf": "b491cdda193ad3b65abc07fbd1e5b944547bc02b97dcafb9a56d50c06a3d78d8",
+   "body_identical": true,
+   "imports_old": [
+    "RationalPSDDecomposition",
+    "RationalNormalization",
+    "GraphBlockGraphs"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalPSDDecomposition",
+    "PSDBlockAllocation.RationalNormalization",
+    "PSDBlockAllocation.GraphBlockGraphs"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalCompactAssembly",
+   "source_module": "RationalCompactAssembly",
+   "source_sha256_lf": "d1d904125dc38872f92f14d63ec0167e209df828413463d606b5dc14c79dd7a0",
+   "body_sha256_lf": "beeb837d90c0192ec01ae5f807bfd39f54df334f9bd7106d7d9ad2415d494aed",
+   "shipped_sha256_lf": "b23fdd6f1cc26222ca536b20c818a93286f72a778108a442ae7a6dc795d6df0f",
+   "body_identical": true,
+   "imports_old": [
+    "RationalRankTwoRecipe",
+    "MatchingHomogeneous"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalRankTwoRecipe",
+    "PSDBlockAllocation.MatchingHomogeneous"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalCompactDescription",
+   "source_module": "RationalCompactDescription",
+   "source_sha256_lf": "cdf203d4945e7fbc88c817baca1d5c62d41394d9a5c2f141b1f22b1499330678",
+   "body_sha256_lf": "7a2659398f22ee992110928cb5cbf9f3fb152c420c7eeff5220c0061cb98a1fc",
+   "shipped_sha256_lf": "7c4ef367c4040ffa1a791102a4419094eee9b865081694d4460092b896bc95d4",
+   "body_identical": true,
+   "imports_old": [
+    "RationalCompactAssembly"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalCompactAssembly"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalCompactSamples",
+   "source_module": "RationalCompactSamples",
+   "source_sha256_lf": "ba7f291d7430593264c0f2c94693d0980abef982291ada2d4b7199e0ce6ddb4f",
+   "body_sha256_lf": "38b260515cf404c2e9b49475cc5dbbe43dac2661a4694b9027f6bff00713bbb4",
+   "shipped_sha256_lf": "eb2ec6d948dcf90919d940ff009bf508c606c0a481aa7fda5808dec8373f8e2a",
+   "body_identical": true,
+   "imports_old": [
+    "GraphBlockEdgePartition",
+    "RationalPairLaws",
+    "RankTwoHomogeneous"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphBlockEdgePartition",
+    "PSDBlockAllocation.RationalPairLaws",
+    "PSDBlockAllocation.RankTwoHomogeneous"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalComputedBlockData",
+   "source_module": "RationalComputedBlockData",
+   "source_sha256_lf": "23a1720d9072917223445c351789da1f32f8a22f9c0b4d9a6bb96432bff11ad4",
+   "body_sha256_lf": "b825fa977a191b5308679d5424a56c389c34ee3b2aa041491fd185b7a22509d3",
+   "shipped_sha256_lf": "ee82cc3810a32dc49a065128f713316b683cea9fe052d5ee4b39a85f3ca3a9f8",
+   "body_identical": true,
+   "imports_old": [
+    "RationalScheduledDecomposition",
+    "RationalBlockAdapter"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalScheduledDecomposition",
+    "PSDBlockAllocation.RationalBlockAdapter"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalDiagonalMaximum",
+   "source_module": "RationalDiagonalMaximum",
+   "source_sha256_lf": "edc940bf394eccc09c980e52852036ca6c51fb02cbb1496876cf2da9416a7495",
+   "body_sha256_lf": "82b5db47fe3f1156059c7695aeed968c6e66662d5e3e90a82ce10e66e7c92d8d",
+   "shipped_sha256_lf": "e84b4b44e1f3ff454d7ca0d6e4e133de22ccb5770aeb1cf39dde5b5bcb83b1e8",
+   "body_identical": true,
+   "imports_old": [
+    "FiniteCoordinatePairs"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.FiniteCoordinatePairs"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalEffectiveCut",
+   "source_module": "RationalEffectiveCut",
+   "source_sha256_lf": "391cc05be02d130ff9ef891aa7fdbb4450407b18262cdf26b9000318e001644a",
+   "body_sha256_lf": "8162d06e8a35448ce7e2c45fa9afd28009a9c9ae379315cf70579ad6c01b0176",
+   "shipped_sha256_lf": "78cee228e2daa3035519a86e4d03d53b37e7875b8aeacca22da6aa5de0ab9da0",
+   "body_identical": true,
+   "imports_old": [
+    "RationalPivotDescent",
+    "GraphCutAdapter"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalPivotDescent",
+    "PSDBlockAllocation.GraphCutAdapter"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalFlow",
+   "source_module": "RationalFlow",
+   "source_sha256_lf": "d7988c94c71c537dc8d441611ddb2b93d6bcdf986acc2070c838877169b5f4a8",
+   "body_sha256_lf": "6905e17e78fce5d4d02101ac65cd58a287c9723ac4b89f3bd14fde9b0a5b97c0",
+   "shipped_sha256_lf": "736a4e225b5b4d4472191016b3670a2f0635e3226cd9fa00dd5ff2b43ce27c74",
+   "body_identical": true,
+   "imports_old": [
+    "BaranyaiLib.IntegralFlow",
+    "Mathlib.Data.Rat.Cast.Order",
+    "Mathlib.Algebra.BigOperators.Field"
+   ],
+   "imports_new": [
+    "BaranyaiLib.IntegralFlow",
+    "Mathlib.Data.Rat.Cast.Order",
+    "Mathlib.Algebra.BigOperators.Field"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalGramProjection",
+   "source_module": "RationalGramProjection",
+   "source_sha256_lf": "c03588ec34bb87a18999ae75143042b28ec7dc4ad80cbc33543ca42ab668094b",
+   "body_sha256_lf": "62d6f1e8052714244bf9ed377b31d299d3fbcedcbdd65e44b57df3166e9fae64",
+   "shipped_sha256_lf": "4bf4a14e911e4898f7b4f720cf01447cc921756bd1f9c4de039e92f695ea458e",
+   "body_identical": true,
+   "imports_old": [
+    "RationalLinearDescent",
+    "UnifiedPSD.GramSplit",
+    "Mathlib.LinearAlgebra.Finsupp.LinearCombination"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalLinearDescent",
+    "PSDBlockAllocation.UnifiedPSD.GramSplit",
+    "Mathlib.LinearAlgebra.Finsupp.LinearCombination"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalHeightBounds",
+   "source_module": "RationalHeightBounds",
+   "source_sha256_lf": "31b42aabd3c7309aba421c37405eac60a74e18c7c82d616c85382a1b510ca9e1",
+   "body_sha256_lf": "8c33c07b547897ef19eeea5a5b30e92f2ce327e32c792ee44a9a5a9bb78b1e21",
+   "shipped_sha256_lf": "bf7a43cfef2b0fde43410ae25965492ebb1f08ac3d6cc40beb552fcbc00313ed",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.Data.Rat.Lemmas",
+    "Mathlib.Data.Nat.Size",
+    "Mathlib.Tactic"
+   ],
+   "imports_new": [
+    "Mathlib.Data.Rat.Lemmas",
+    "Mathlib.Data.Nat.Size",
+    "Mathlib.Tactic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalLinearDescent",
+   "source_module": "RationalLinearDescent",
+   "source_sha256_lf": "97ac50d65e3b159d9e0c7998bc8c0407321e4b8d1b941bfadaa2bca0f393cf60",
+   "body_sha256_lf": "f48ca5a557dc1b24011e6845b61adab5f2a0e0f14612188978309c8713140579",
+   "shipped_sha256_lf": "576a46aea38f677b2a1a81cf597d93f2398ca7b25b31b50fa10234c0d73eede6",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.LinearAlgebra.Basis.VectorSpace",
+    "Mathlib.LinearAlgebra.Matrix.ToLin",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Tactic"
+   ],
+   "imports_new": [
+    "Mathlib.LinearAlgebra.Basis.VectorSpace",
+    "Mathlib.LinearAlgebra.Matrix.ToLin",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Tactic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalMatchingValues",
+   "source_module": "RationalMatchingValues",
+   "source_sha256_lf": "36246bad805e3e5c5d07a115a356dd0e8bde4592b376fcafbf7088e94fc98e4a",
+   "body_sha256_lf": "5ac1579d25579fa9bf617fa524b879ef44652a1d633fb928f93a5f2aed665121",
+   "shipped_sha256_lf": "b9a2c337e57d8f12a2f529641c6d6b3ad53625cfa042f3ea188e6c78fde4935a",
+   "body_identical": true,
+   "imports_old": [
+    "MatchingStateReduction",
+    "CommonDenominatorBounds"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.MatchingStateReduction",
+    "PSDBlockAllocation.CommonDenominatorBounds"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalMatrixCut",
+   "source_module": "RationalMatrixCut",
+   "source_sha256_lf": "66918c24a71161371d1e0f65b9863ee303cc93af4e1edc05015f8100f0d4a558",
+   "body_sha256_lf": "90737118009694e5089633076236d4e5df5374b7f3bf9cf1549f998f853691ef",
+   "shipped_sha256_lf": "c855c9099d9d1fc981b99168b7fd9ddffdc129d6b3eeb9ec9e091622f9006103",
+   "body_identical": true,
+   "imports_old": [
+    "RationalGramProjection",
+    "RationalMatrixEntries",
+    "GraphCutAdapter"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalGramProjection",
+    "PSDBlockAllocation.RationalMatrixEntries",
+    "PSDBlockAllocation.GraphCutAdapter"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalMatrixEntries",
+   "source_module": "RationalMatrixEntries",
+   "source_sha256_lf": "92f35976be2ceff074e37e663193bfa86fb89aef00fbfedabf79bab2d352fe09",
+   "body_sha256_lf": "9649cf79c84a0ff97eb2925ed915648a6b632327ad07d9740f37e6e704d68ae2",
+   "shipped_sha256_lf": "f86f306faaba8b9d83d7610071302f446932bb064f521fde1b4c9e9970476d9c",
+   "body_identical": true,
+   "imports_old": [
+    "GraphMatrixCut"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphMatrixCut"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalMaximizingPair",
+   "source_module": "RationalMaximizingPair",
+   "source_sha256_lf": "b5327d4847cf5a3d92e961228997d35362d9fd376a997f95e06040ac78ef4f34",
+   "body_sha256_lf": "339b833dcd78abb628eb69273cd19f09616f61811c142edf3ea136b4046f8b74",
+   "shipped_sha256_lf": "cc55296f0771baf926e01284c8b1e132af5622e27dc587eb2b3e3499998b152d",
+   "body_identical": true,
+   "imports_old": [
+    "RationalPairSelection"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalPairSelection"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalNormalization",
+   "source_module": "RationalNormalization",
+   "source_sha256_lf": "f9e90d0c48006c391234be23c09330e2cb2fdeff2f0fecc26dbce74d72294c84",
+   "body_sha256_lf": "a7cd9d96823f7b610e45cf29683cdb788e5a699a9b80770a569f3aea6fe137f6",
+   "shipped_sha256_lf": "e2d2f992fe6d9e4628d1682bbce6180995f7ecd3ab9de51851b7b93051b81300",
+   "body_identical": true,
+   "imports_old": [
+    "RationalMatrixEntries"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalMatrixEntries"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalOracleBounds",
+   "source_module": "RationalOracleBounds",
+   "source_sha256_lf": "e7e7bd784a7489cf1ea43838f1dbdfda7fa0dda6b3252c4a9a906c61a42c4595",
+   "body_sha256_lf": "4cd7fec1ad6bb8c0c591df7a34dc50133565ac8c7fd69fba46315c37e248fce2",
+   "shipped_sha256_lf": "4ba38ba0d68865129bfdd9ab387d64afeb9350848acc1248c988edb943235110",
+   "body_identical": true,
+   "imports_old": [
+    "RationalHeightBounds",
+    "TriangleRationalOracle"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalHeightBounds",
+    "PSDBlockAllocation.TriangleRationalOracle"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalOracleRealization",
+   "source_module": "RationalOracleRealization",
+   "source_sha256_lf": "54a2509d468e7eac0ab828419903e9f02d262170fb605a84e5a5da8b4e748c2b",
+   "body_sha256_lf": "a5be4b4d2164a89047ea90af226ee4fdb8abed999b59c34873c0fffc6e1e29a8",
+   "shipped_sha256_lf": "90edc06fa2e7cf3f8fe019bb01bf1954703c8010b1d98810261b4b1719240d15",
+   "body_identical": true,
+   "imports_old": [
+    "RationalOracleBounds"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalOracleBounds"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalPSDDecomposition",
+   "source_module": "RationalPSDDecomposition",
+   "source_sha256_lf": "f3fa7576032300faf2e30869eca87e56ede982c3177e1b243c5fca0a776c6a41",
+   "body_sha256_lf": "ffa5b997a237fc8b15b12e799e580c15573742ab7d2147acb2946940510496e7",
+   "shipped_sha256_lf": "8c76acb1ca1bd8c499a4a8d33be06b8766282ac50aa252684f93a33e037d4f39",
+   "body_identical": true,
+   "imports_old": [
+    "RationalMatrixCut",
+    "GraphPSDDecomposition"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalMatrixCut",
+    "PSDBlockAllocation.GraphPSDDecomposition"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalPairEnumeration",
+   "source_module": "RationalPairEnumeration",
+   "source_sha256_lf": "41b5d1c167d65a4d81285e8da80fe606f4253226c313e5eb126e6a243affa57b",
+   "body_sha256_lf": "c2865a3979309aefaa7ea97d62f06a67c455eb49cd3e20bf1cd217a0c237dff5",
+   "shipped_sha256_lf": "89185321fb965650f76c80389fe23b1cf5549415154f6398fadb0bd3b4f9078f",
+   "body_identical": true,
+   "imports_old": [
+    "PairRationalOracle",
+    "Mathlib.Data.List.Sublists",
+    "Mathlib.Data.List.Sort",
+    "Mathlib.Data.Nat.Choose.Basic"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.PairRationalOracle",
+    "Mathlib.Data.List.Sublists",
+    "Mathlib.Data.List.Sort",
+    "Mathlib.Data.Nat.Choose.Basic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalPairLaws",
+   "source_module": "RationalPairLaws",
+   "source_sha256_lf": "bbde048ab7213a12cfbcd2aa1bfe9ae14972f968d821fdb0451dd1c928a92468",
+   "body_sha256_lf": "a92d2a2afa9cbd81d7d0cc5843b628dc7a87dd633a1ff5ba2ab860a1c24c734b",
+   "shipped_sha256_lf": "67e39b3031042879fbbd28e5094555332e2ff7740569590a1fa88dfbb5f5db20",
+   "body_identical": true,
+   "imports_old": [
+    "PairCapacityCuts",
+    "PairCapacityTransport",
+    "GraphPairCapacity",
+    "RationalFlow"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.PairCapacityCuts",
+    "PSDBlockAllocation.PairCapacityTransport",
+    "PSDBlockAllocation.GraphPairCapacity",
+    "PSDBlockAllocation.RationalFlow"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalPairSelection",
+   "source_module": "RationalPairSelection",
+   "source_sha256_lf": "ca97c346377537bb81d3dc69104622c6ea9d6fce36d05ad1eef1c8d314e7114e",
+   "body_sha256_lf": "a389884f6b1bda38199887b36a4525865559e7adbbb4d8be7ed5074cba590060",
+   "shipped_sha256_lf": "d4ed893d2c8fe86f236f3d7021e8b07a4a13d9065ff6dfd4e08ebea3f5391a01",
+   "body_identical": true,
+   "imports_old": [
+    "RationalPairEnumeration",
+    "RationalDiagonalMaximum",
+    "Mathlib.Data.List.MinMax"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalPairEnumeration",
+    "PSDBlockAllocation.RationalDiagonalMaximum",
+    "Mathlib.Data.List.MinMax"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalPivotDescent",
+   "source_module": "RationalPivotDescent",
+   "source_sha256_lf": "fc11733db2d1cb7adc1c0f8dec40312afb7ee284ae6cbd5ffb42e5ab0c5b2d29",
+   "body_sha256_lf": "23a90233e0a84db5e7b03be510134658b4ce377ca3e8d0ff0a4eb1f2127d7072",
+   "shipped_sha256_lf": "4053c64b049ebadbeb165a94337524d18b0e2796cd8a304f2ce0d55193a7ae84",
+   "body_identical": true,
+   "imports_old": [
+    "RationalLinearDescent",
+    "RationalGramProjection"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalLinearDescent",
+    "PSDBlockAllocation.RationalGramProjection"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalPivotTabulated",
+   "source_module": "RationalPivotTabulated",
+   "source_sha256_lf": "d9f781e8ba73bedc10e4276a3ad2d0f6a0b5bf8880f24b7637639577ab7a6bc6",
+   "body_sha256_lf": "554cd28b2581803ef3941c4cd4b10ec197786b9be53c501bdb6d06d41a49863b",
+   "shipped_sha256_lf": "04c6f2216023d39b204c2082b84159ab69c00b400aff3dfdc5f1334f934acf1c",
+   "body_identical": true,
+   "imports_old": [
+    "RationalEffectiveCut"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalEffectiveCut"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalPowerBounds",
+   "source_module": "RationalPowerBounds",
+   "source_sha256_lf": "28e9c22b94e683de20e8b5ff05634e48738c23e2194c7402fc974d4df39e2ff4",
+   "body_sha256_lf": "3cb0365b0d409b02f7b7132d0b8487ca9650a356d43858f7da4a62c363688096",
+   "shipped_sha256_lf": "6835570b885d56b5ebd5cb6f6298ff0cc1bb8f0f07971f82e2ab66dd843cc04a",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+    "Mathlib.Analysis.Complex.Exponential",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Tactic"
+   ],
+   "imports_new": [
+    "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+    "Mathlib.Analysis.Complex.Exponential",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Tactic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalRankTwoRecipe",
+   "source_module": "RationalRankTwoRecipe",
+   "source_sha256_lf": "830e3aad238c30d6b8cd94563dafc64478ab26f2967ec1e9eec410bcee76b712",
+   "body_sha256_lf": "1cfa08b73f02f9615be57ffaf52f77dd0d30affc9bace4673f0c86bcfb21d4e3",
+   "shipped_sha256_lf": "1b131720738bd629ff1e98fb7a64914f6904c0a01d0f3c127af181d763d74d7b",
+   "body_identical": true,
+   "imports_old": [
+    "RationalBlockAdapter",
+    "RationalCompactSamples",
+    "GraphCommonBlockTheorem"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalBlockAdapter",
+    "PSDBlockAllocation.RationalCompactSamples",
+    "PSDBlockAllocation.GraphCommonBlockTheorem"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalScheduledDecomposition",
+   "source_module": "RationalScheduledDecomposition",
+   "source_sha256_lf": "18c0034993ea9b35f9a334f5bedf92a8d7e3fcc4e34b549b61ed9e1094e45eb1",
+   "body_sha256_lf": "fba4a420471f1fc36f034ba7e66ffdff16c1e3f7d216ea1164453ebcc5dac5f0",
+   "shipped_sha256_lf": "f1dce70c3f1d71542678f8ee79fc400c826b42e399d19501af796bdfb8671e14",
+   "body_identical": true,
+   "imports_old": [
+    "RationalPivotTabulated",
+    "ComputableBlockSchedule",
+    "GraphPSDDecomposition"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalPivotTabulated",
+    "PSDBlockAllocation.ComputableBlockSchedule",
+    "PSDBlockAllocation.GraphPSDDecomposition"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.ReadTwoHolder",
+   "source_module": "ReadTwoHolder",
+   "source_sha256_lf": "79a154df020aee930505514c7cfcfd3ecc65e52de9056dccc2edc614e561087b",
+   "body_sha256_lf": "b16de596392b647b27c0b62739d14460af90b9eb91082f76e3a873aeda35e6fc",
+   "shipped_sha256_lf": "8a224bc14319f9dce25e23be199cc94daeb2f305c49d8a523860ac28e95376ed",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.MeasureTheory.Integral.MeanInequalities",
+    "Mathlib.MeasureTheory.Integral.Pi"
+   ],
+   "imports_new": [
+    "Mathlib.MeasureTheory.Integral.MeanInequalities",
+    "Mathlib.MeasureTheory.Integral.Pi"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.ReadTwoReal",
+   "source_module": "ReadTwoReal",
+   "source_sha256_lf": "0fd7de6552a2eeb8c88f393efbf8fbfd98467c55acbbf2251c046fcd98042cb1",
+   "body_sha256_lf": "ec846ea2ef00b8eba1f2e010f633e7d4acfb450f3083a46af8d26edefcad28bd",
+   "shipped_sha256_lf": "4dd7e5871dc90782f37f3a0ae4a28abaeac2a84914d9f5f0d0dd47f4664ca141",
+   "body_identical": true,
+   "imports_old": [
+    "ReadTwoHolder"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.ReadTwoHolder"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.ReciprocalProposals",
+   "source_module": "ReciprocalProposals",
+   "source_sha256_lf": "9a2a0b40c286069e679a6219d4903cf38894fac3ca3e7900a737b66d56b31dc9",
+   "body_sha256_lf": "afcc3fd1ffa3979d2e3ecb27bc01a55fe03ef9b7b72a1a9bb0413406b6b76ef4",
+   "shipped_sha256_lf": "ba66b8c0c07285d35d1c338ceadcb62e8d4bf632968d017bbae0e25c95e34ca2",
+   "body_identical": true,
+   "imports_old": [
+    "AllocationPrinciple",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.AllocationPrinciple",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RetentionCertificates",
+   "source_module": "RetentionCertificates",
+   "source_sha256_lf": "fc763ea1c8cd487ea99f508f8199f5661c5d3c4cfc283327e6267eae13caafff",
+   "body_sha256_lf": "28434688b866012a55df6a5dc4fa3ef65e0d500730c84673a4b36b10ff2823fa",
+   "shipped_sha256_lf": "2d08a62ce051c642e5e58c47f60cc128066f82963dc848b6b573ea780c6df379",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Basic.Real.Basic"
+   ],
+   "imports_new": [
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Basic.Real.Basic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.SelectedValueScale",
+   "source_module": "SelectedValueScale",
+   "source_sha256_lf": "1dfd4f80d9aa786a3ad5b3d696edb0e9d4e576dcc345b8a1b685dd9cd7d4d3fc",
+   "body_sha256_lf": "9639373e0a5b12ea295f01eb1c9e63fcf0ca1b69b45c81626341c6ef8f8a366e",
+   "shipped_sha256_lf": "971ad6960636843695a2d6d273b016e8ad8191de01a58419b65a0c6273a91bed",
+   "body_identical": true,
+   "imports_old": [
+    "BookFastMessages",
+    "RationalMatchingValues"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookFastMessages",
+    "PSDBlockAllocation.RationalMatchingValues"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.SeriesTailBounds",
+   "source_module": "SeriesTailBounds",
+   "source_sha256_lf": "c55b78f53591cf767cff74f77c114a8f12e7b41537b3ca8900ac2df8aa6189d6",
+   "body_sha256_lf": "6d6b2c590a826649b8655667b4baa84e2c9382d2925b34c97945cb986044e7a8",
+   "shipped_sha256_lf": "1230319bbe4f5e3bd5644d2ddb3818a6771b8a527e35d5bb1f9c546c7bec3dbd",
+   "body_identical": true,
+   "imports_old": [
+    "RationalPowerBounds",
+    "Mathlib.Analysis.SpecialFunctions.Exponential",
+    "Mathlib.Analysis.SpecificLimits.Normed"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalPowerBounds",
+    "Mathlib.Analysis.SpecialFunctions.Exponential",
+    "Mathlib.Analysis.SpecificLimits.Normed"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.SquareBudgetFromKappa",
+   "source_module": "SquareBudgetFromKappa",
+   "source_sha256_lf": "195dbf155391c6deed4b34096f771634d9f3a93fde80217c2a241084d18d1784",
+   "body_sha256_lf": "33ded589dd2df74a307f319ce1308003dd40dfa15b33252bd4f21ec46fe014a8",
+   "shipped_sha256_lf": "bf47e0d1b8a5c7b883bbec82fb70edf023f150616805a145a2ea5efead599ddd",
+   "body_identical": true,
+   "imports_old": [
+    "WidthTwoScalar",
+    "GraphC4"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.WidthTwoScalar",
+    "PSDBlockAllocation.GraphC4"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.TableOneConsequences",
+   "source_module": "TableOneConsequences",
+   "source_sha256_lf": "892af6b800ca711b959cabb42520bf87ccde06997111cee9d054fac05238b395",
+   "body_sha256_lf": "c952fe513b5c8ad3e86d604c042e53262a7d04f320de02281e41a9218b0d4ca4",
+   "shipped_sha256_lf": "df04ab24072c3b1fdf7568b56ed177c6080046067aac7756e7daaae7fd5c9ac7",
+   "body_identical": true,
+   "imports_old": [
+    "GraphChordalRationality",
+    "GraphFullThreshold",
+    "GraphHouse"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphChordalRationality",
+    "PSDBlockAllocation.GraphFullThreshold",
+    "PSDBlockAllocation.GraphHouse"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.TriangleCycleConnectivity",
+   "source_module": "TriangleCycleConnectivity",
+   "source_sha256_lf": "79d642c1ba0c536963bb0051a18b5e93a6f029ca2f2cca99b756abd80ab51768",
+   "body_sha256_lf": "92c88119a5a6dc535d11944e6cafe5a1b75ff1eed68f4e771d325dbc7c2447ca",
+   "shipped_sha256_lf": "f9611d2fbdee8e1eea62e639f6bc18553c442391153308de1f82960553ae7c26",
+   "body_identical": true,
+   "imports_old": [
+    "TriangleCycleFamily"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.TriangleCycleFamily"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.TriangleCycleFamily",
+   "source_module": "TriangleCycleFamily",
+   "source_sha256_lf": "3d7c204130c97ab410c45ee247d34d7a924510bf2144df6787d0960d6fa1278e",
+   "body_sha256_lf": "b5e6cef2d4802d63e78d39f1d0dc3ca5a2a30ac63e1d3f35e31900b1fc2b79f1",
+   "shipped_sha256_lf": "594bc76a2a889ed2142dcde2c021c2e77ab2238c7242e16e3fddb3e2811089c6",
+   "body_identical": true,
+   "imports_old": [
+    "FiniteBlockStructuralTools",
+    "Mathlib.Combinatorics.SimpleGraph.CycleGraph",
+    "Mathlib.Data.Fintype.Option"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.FiniteBlockStructuralTools",
+    "Mathlib.Combinatorics.SimpleGraph.CycleGraph",
+    "Mathlib.Data.Fintype.Option"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.TriangleCycleObstructions",
+   "source_module": "TriangleCycleObstructions",
+   "source_sha256_lf": "da36c2e4b3cac02217b73e742732720fd5433168d829cdad6bc78c066b5f3436",
+   "body_sha256_lf": "9cb3b3270170974d554aa314f900b0588bf2d9030d17828fdb2bc564d2344ada",
+   "shipped_sha256_lf": "43e781c67ab40222de0720a39451d9482296c19e5affc0d4bb20356b5e805c4b",
+   "body_identical": true,
+   "imports_old": [
+    "TriangleCycleProperBlocks",
+    "GraphHouse",
+    "GraphRationalityEmbedding",
+    "Mathlib.Logic.Equiv.Fin.Basic"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.TriangleCycleProperBlocks",
+    "PSDBlockAllocation.GraphHouse",
+    "PSDBlockAllocation.GraphRationalityEmbedding",
+    "Mathlib.Logic.Equiv.Fin.Basic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.TriangleCycleProperBlocks",
+   "source_module": "TriangleCycleProperBlocks",
+   "source_sha256_lf": "accca8cebcf1d6b7eb4f3b42fa8aaec6b921b865005237f9321a873f30d4ac0a",
+   "body_sha256_lf": "c87a28308b58ee458727a42616d0974feb2cca6d92d785a883f3f3f2f3aa3fec",
+   "shipped_sha256_lf": "4f39f9234010ef801f1760a8916087a5f2d3dce54676b3193c03e4e135fc1a01",
+   "body_identical": true,
+   "imports_old": [
+    "TriangleCycleConnectivity",
+    "RankTwoGraphStructure",
+    "GraphBookTriangleDP",
+    "GraphRationalityInduced"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.TriangleCycleConnectivity",
+    "PSDBlockAllocation.RankTwoGraphStructure",
+    "PSDBlockAllocation.GraphBookTriangleDP",
+    "PSDBlockAllocation.GraphRationalityInduced"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.TriangleElliptope",
+   "source_module": "TriangleElliptope",
+   "source_sha256_lf": "191ea069909f8b22eb98b498b74dcd46d88e214f4dc8d7bf5932635174f9a3a0",
+   "body_sha256_lf": "bf77e069632e7216fe2b6141274e448dd52bfc9f5f130b3445805c8899be81e8",
+   "shipped_sha256_lf": "559afe35b07876343bd05cec0f322ba7e6a8b4d445fa9349bdcb18eea0406bcb",
+   "body_identical": true,
+   "imports_old": [
+    "TriangleRationalOracle",
+    "GraphGramCut"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.TriangleRationalOracle",
+    "PSDBlockAllocation.GraphGramCut"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.TriangleFreeFastMessages",
+   "source_module": "TriangleFreeFastMessages",
+   "source_sha256_lf": "079a85eab703a4a1c944996f3720a5f47a3dec422878bdc4f031ba2d93f6b1d1",
+   "body_sha256_lf": "f8c581fc869dd1afb850ffa5a98eb6c39bc40f36353e9147bbc40c6b2d515481",
+   "shipped_sha256_lf": "b91c4e8ddf9838a6836be32963bb6c56370109f5c1f0be2343a12e057646e35a",
+   "body_identical": true,
+   "imports_old": [
+    "TriangleFreeSelectedReduction",
+    "RationalMatchingValues",
+    "AllocationMessages"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.TriangleFreeSelectedReduction",
+    "PSDBlockAllocation.RationalMatchingValues",
+    "PSDBlockAllocation.AllocationMessages"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.TriangleFreeSelectedReduction",
+   "source_module": "TriangleFreeSelectedReduction",
+   "source_sha256_lf": "0f89bfc46b8db247189fab110c3bb98a67a0e3c9b38ec8aee1ceeda3feb2f39f",
+   "body_sha256_lf": "8460329461998b7a5d2ae4c2081adbe3cdf3bfb62e8ab0070f3937d62d1201e4",
+   "shipped_sha256_lf": "78e95fb08d5f3eaca69996e7e20173ac7f15d3e90fecc8547aafc2ed69f4c79c",
+   "body_identical": true,
+   "imports_old": [
+    "MatchingSelectedTransport",
+    "GraphMatchingStateBridge"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.MatchingSelectedTransport",
+    "PSDBlockAllocation.GraphMatchingStateBridge"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.TriangleMatchingStateSelection",
+   "source_module": "TriangleMatchingStateSelection",
+   "source_sha256_lf": "599d3a8a5fdc6cfe568373d178392f6e9ed549c8ba84f62e6a3589812804cabc",
+   "body_sha256_lf": "35778037b27fd4fa6366c387a761b7f249bc4d7c464cd7e0e8837a5bf99bc241",
+   "shipped_sha256_lf": "ff2a7adac6ca17b380416a69a449b3d1f95fc70291148f32ffe0ed4cc26e3c30",
+   "body_identical": true,
+   "imports_old": [
+    "TriangleFreeFastMessages"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.TriangleFreeFastMessages"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.TrianglePlanarHull",
+   "source_module": "TrianglePlanarHull",
+   "source_sha256_lf": "14343255f15283a3b084f7c2a6e041855a0790f62adfcff66bc757234cd31442",
+   "body_sha256_lf": "9ebdd73cbc08a7cefad588ff09c1eeca4a449fad99fdb33a362e0bcea25de48e",
+   "shipped_sha256_lf": "a806b3cf333ccf591dedda4dc64497a497a95fbb48a67ef964ab8c3e9930d12f",
+   "body_identical": true,
+   "imports_old": [
+    "TriangleElliptope",
+    "Mathlib.Analysis.Convex.Combination"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.TriangleElliptope",
+    "Mathlib.Analysis.Convex.Combination"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.TriangleRationalOracle",
+   "source_module": "TriangleRationalOracle",
+   "source_sha256_lf": "4da2987b3484096c764621fd178e1a683e9ccdc2a3e34af574f7849fb0009052",
+   "body_sha256_lf": "72eca13063e2a3fc1d0fbe9f78c9c88579b911a1c4fada316986d6ed88d72be6",
+   "shipped_sha256_lf": "816f34460228431b26c64a5d61f219c12c60002b2604bb1c14583ed33513ba15",
+   "body_identical": true,
+   "imports_old": [
+    "TriangleSupportScalar",
+    "PlaneUnit"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.TriangleSupportScalar",
+    "PSDBlockAllocation.PlaneUnit"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.TriangleRealSupport",
+   "source_module": "TriangleRealSupport",
+   "source_sha256_lf": "f6cb8af926b296e2c8a59e2e75d3cd12a934f92d645314ccd5e93195e53f00c0",
+   "body_sha256_lf": "d117c32fa3ea8b551b439d20df11fa73a2fb3366b5480f5fdcc746fcf1451b85",
+   "shipped_sha256_lf": "a89873234917382fde6259e8f68311e9dc7b75494d2949dde770cd4b57d69c40",
+   "body_identical": true,
+   "imports_old": [
+    "BookPairImages"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookPairImages"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.TriangleScalar",
+   "source_module": "TriangleScalar",
+   "source_sha256_lf": "410c6d3ce6e77a40b8668a572e1bd43b57171dcfa45bb5d9f58bd5a1d3a8c111",
+   "body_sha256_lf": "05888aea6c9fd82571213bda570e0f7736a9cd2a32eb01e962323eb7cf39c11d",
+   "shipped_sha256_lf": "77dd2b561a7289c023e3254a39c88541c19450837b4933fdcef2521285591825",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.SplitIfs"
+   ],
+   "imports_new": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.SplitIfs"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.TriangleSupportScalar",
+   "source_module": "TriangleSupportScalar",
+   "source_sha256_lf": "faa05acc25fc35d0d848c131da87491a9999396fe18915ea3eed354d402a2bec",
+   "body_sha256_lf": "e56cf57a2c610cc5b53ec6a3b16ec6fb0e82fa7b59324e120d446de5032c97ff",
+   "shipped_sha256_lf": "b260c630476b51765ad73e48879807dc9135d8d981871046b28d39e045511fba",
+   "body_identical": true,
+   "imports_old": [
+    "TriangleScalar",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt",
+    "Mathlib.Data.Rat.Cast.Order",
+    "Mathlib.Tactic"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.TriangleScalar",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt",
+    "Mathlib.Data.Rat.Cast.Order",
+    "Mathlib.Tactic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.TwoCoordinateRational",
+   "source_module": "TwoCoordinateRational",
+   "source_sha256_lf": "21dc8e36120ab544b45f83bf853b23cad5f0adebd15b5f1900ee444e51b0b1a4",
+   "body_sha256_lf": "555cdb656d99f9d959d2644d389e5f8f81338e754037e60e7da0a2f07bc2c8cb",
+   "shipped_sha256_lf": "a2b2793b0d9f1bef387e78c7c401a779ed18043c576e8a6b27b00cf97f97c1ae",
+   "body_identical": true,
+   "imports_old": [
+    "TriangleRationalOracle"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.TriangleRationalOracle"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.TwoMomentReduction",
+   "source_module": "TwoMomentReduction",
+   "source_sha256_lf": "e0e252a3f09add27b998a43cf6d591684e58d33d6b19f88896a8a09125413cd0",
+   "body_sha256_lf": "9c1a8baad491c1ac83aaf06e69a3ae474afd3669699d197ffa047483968f3837",
+   "shipped_sha256_lf": "b5b2ab496969ae1adbb2a72a86b560d21981b943c32aa874fbb4591aaf2041ec",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Tactic"
+   ],
+   "imports_new": [
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Tactic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.UnifiedPSD",
+   "source_module": "UnifiedPSD",
+   "source_sha256_lf": "426a7c6cb47d52e3b83aeecd12f8c32efd412e70381dab122db5e1627a38d5c8",
+   "body_sha256_lf": "bc42e044b47e02f5b8af49f246bebff07d0358926ee9eadee20cea5d3d77a8de",
+   "shipped_sha256_lf": "49d274d90a2bc16b5c974e10ddbdde407503c709cb7ebdabfcda9c2a808e5bb5",
+   "body_identical": true,
+   "imports_old": [
+    "UnifiedPSD.BlockComposition",
+    "UnifiedPSD.PoissonRankTwo",
+    "UnifiedPSD.MatchingGenerating",
+    "UnifiedPSD.C4Gram",
+    "UnifiedPSD.BookPoisson",
+    "UnifiedPSD.DeterministicSelection",
+    "UnifiedPSD.GramSplit",
+    "UnifiedPSD.GemAlgebra"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.UnifiedPSD.BlockComposition",
+    "PSDBlockAllocation.UnifiedPSD.PoissonRankTwo",
+    "PSDBlockAllocation.UnifiedPSD.MatchingGenerating",
+    "PSDBlockAllocation.UnifiedPSD.C4Gram",
+    "PSDBlockAllocation.UnifiedPSD.BookPoisson",
+    "PSDBlockAllocation.UnifiedPSD.DeterministicSelection",
+    "PSDBlockAllocation.UnifiedPSD.GramSplit",
+    "PSDBlockAllocation.UnifiedPSD.GemAlgebra"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.UnifiedPSD.BlockComposition",
+   "source_module": "UnifiedPSD.BlockComposition",
+   "source_sha256_lf": "53905975428c500a1378a2cc0ccfdbd68824188e509edf8bee38b4f8ebb0bc18",
+   "body_sha256_lf": "819d712a9cc05af980876ca3d9d39c7495f121dfeba28c71f4c812222d116359",
+   "shipped_sha256_lf": "c1f3b65684e0ccac3970cc2c569be8522c9dea78cb7f100352f89b4b22516081",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+   ],
+   "imports_new": [
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.UnifiedPSD.BookPoisson",
+   "source_module": "UnifiedPSD.BookPoisson",
+   "source_sha256_lf": "5bdd7afb889281388fbc7df364fe215cc64be0acd74bb7bfe4d44c6f67b2564a",
+   "body_sha256_lf": "a96910fbd369a5ce567406fdec1ebb4bcef617f9403793536314d90ef1275446",
+   "shipped_sha256_lf": "ded2f5ae730d41820440471b57c92947439fa1473468f4b82397617dad473856",
+   "body_identical": true,
+   "imports_old": [
+    "UnifiedPSD.PoissonRankTwo",
+    "Mathlib.Analysis.InnerProductSpace.Orthonormal",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Data.Fintype.BigOperators"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.UnifiedPSD.PoissonRankTwo",
+    "Mathlib.Analysis.InnerProductSpace.Orthonormal",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Data.Fintype.BigOperators"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.UnifiedPSD.C4Gram",
+   "source_module": "UnifiedPSD.C4Gram",
+   "source_sha256_lf": "20796b07af81e67f1c7a6ea9f41752179bc9962ddeebc89219e8e29df81e9c26",
+   "body_sha256_lf": "962ea039cbca27c0d096cceed4b5c361c9347273dfe31c18f5744e332534e0c0",
+   "shipped_sha256_lf": "9c73d0e63cf599d5bb91257da95e32fd5fc9b2df33460fc1bec644edd7558f71",
+   "body_identical": true,
+   "imports_old": [
+    "UnifiedPSD.BookPoisson"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.UnifiedPSD.BookPoisson"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.UnifiedPSD.DeterministicSelection",
+   "source_module": "UnifiedPSD.DeterministicSelection",
+   "source_sha256_lf": "ea9428e35a28ef5305f75f0083ec0973c8a893d790f0c5bfc20dfae10f9e8745",
+   "body_sha256_lf": "7b04a74ae24e1d5aacdb7a0c78d1edf19bab2c31a82248ccb6d4d7d6787088f7",
+   "shipped_sha256_lf": "d042fb294bf66ad436b3cf75a439e0f0aaa19627dee5dacd734a0ef4c293a7a1",
+   "body_identical": true,
+   "imports_old": [
+    "UnifiedPSD.BlockComposition",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.UnifiedPSD.BlockComposition",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.UnifiedPSD.GemAlgebra",
+   "source_module": "UnifiedPSD.GemAlgebra",
+   "source_sha256_lf": "7b235463bd7b518fc5d7baf4918006f2f8498a7187d96301371d8000478e288e",
+   "body_sha256_lf": "d95f3e8909233af65c91bddf5e6dabd57988803cf046030e7415a8d4af1126d1",
+   "shipped_sha256_lf": "b049251ccbe116377868dc0e30a293efa776ccf670c4c1c6378d9c93f8d186ca",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Basic.Real.Basic"
+   ],
+   "imports_new": [
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Basic.Real.Basic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.UnifiedPSD.GramSplit",
+   "source_module": "UnifiedPSD.GramSplit",
+   "source_sha256_lf": "887f2443ac83aad9095ceac8596d7b0b162fa13003abfef75b9f0298aa2d1cbc",
+   "body_sha256_lf": "e3d32e76221c9d5644c2c77849ad30eead67a57c90e1b320024d3437bbadbbf6",
+   "shipped_sha256_lf": "ed9a2de0905f964b2f88e1b1db64bfc3841d6b7f66b8312cef82a51ad9b10b68",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.Analysis.InnerProductSpace.Projection.Basic",
+    "Mathlib.Analysis.Normed.Module.FiniteDimension",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Defs",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum"
+   ],
+   "imports_new": [
+    "Mathlib.Analysis.InnerProductSpace.Projection.Basic",
+    "Mathlib.Analysis.Normed.Module.FiniteDimension",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Defs",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.UnifiedPSD.MatchingGenerating",
+   "source_module": "UnifiedPSD.MatchingGenerating",
+   "source_sha256_lf": "33dbdedaf577b4f30d9735ec1e2e4f54a2dfaa102f317526648ccb956ea16e6d",
+   "body_sha256_lf": "45bd27ddd0e183d70b265cb67671208ba3261aadb602f1eb8df79a397e88a9a3",
+   "shipped_sha256_lf": "58b61a1e769815484a441c9aa2aef818768e35d241a158b08b7a75f466b63701",
+   "body_identical": true,
+   "imports_old": [
+    "UnifiedPSD.BlockComposition",
+    "UnifiedPSD.PoissonRankTwo"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.UnifiedPSD.BlockComposition",
+    "PSDBlockAllocation.UnifiedPSD.PoissonRankTwo"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.UnifiedPSD.PoissonRankTwo",
+   "source_module": "UnifiedPSD.PoissonRankTwo",
+   "source_sha256_lf": "40ccc0444fe75f787a5ecac0795317325e2a1924f2a73647ba77b1d0c72f8a54",
+   "body_sha256_lf": "c88eeb55ede31f2fe08b522ee3e160a6d3153bca675b3dbe0cade192a1dc8b0c",
+   "shipped_sha256_lf": "7fb6d164625aa61febc4effb1b024c1a130a46a01f48d4cfdbfe45a67a51c674",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.Analysis.Complex.Exponential",
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Data.Fintype.Powerset",
+    "Mathlib.Tactic.FinCases",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Convert",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Positivity"
+   ],
+   "imports_new": [
+    "Mathlib.Analysis.Complex.Exponential",
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Data.Fintype.Powerset",
+    "Mathlib.Tactic.FinCases",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Convert",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Positivity"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.UniformMessageScale",
+   "source_module": "UniformMessageScale",
+   "source_sha256_lf": "b33bcf7035a1c630f5564138714cf564f085fdf278782395e8efc1e33242a870",
+   "body_sha256_lf": "526d2afd72409074579c5a278e37e26b20e177c71a4cf499dace7f84dc5507df",
+   "shipped_sha256_lf": "28e31f27b9c0c74b2031e16afede8163bd1e4ff5e7c07963cdb5cc2976bb6dfa",
+   "body_identical": true,
+   "imports_old": [
+    "RationalPairSelection",
+    "AllocationExecutionArithmetic"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalPairSelection",
+    "PSDBlockAllocation.AllocationExecutionArithmetic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.VertexInseparability",
+   "source_module": "VertexInseparability",
+   "source_sha256_lf": "4d76499c2aafad472b45a9e794809627c4495f73a4b507f4f5f233c88171c5ee",
+   "body_sha256_lf": "a859c6559d4920af40388e1aa65a1bbc39efe9fc9bb0ef692f61b16630575cfd",
+   "shipped_sha256_lf": "db3bb365ecb49559fd71b3e9e867426e52bdf3835fa4947e87548c79357e2a45",
+   "body_identical": true,
+   "imports_old": [
+    "OneBoundaryReachability"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.OneBoundaryReachability"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.WeightedMatchingRecovery",
+   "source_module": "WeightedMatchingRecovery",
+   "source_sha256_lf": "0370b10aadc551468afa700f32b913982e94dff79d6b3425edfbf14d277340ba",
+   "body_sha256_lf": "e25af6947bdf038df93fc294c65abba90e5a10fd52d3f7f0e0bb1c54e7e9be45",
+   "shipped_sha256_lf": "38ded50be65492cc8e6905eefe4548edfaac486b11f8c4b0f52318e42bc2e64c",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Data.Rat.Cast.Order",
+    "Mathlib.Tactic.Linarith"
+   ],
+   "imports_new": [
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Data.Rat.Cast.Order",
+    "Mathlib.Tactic.Linarith"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.WeightedPerfectNumerics",
+   "source_module": "WeightedPerfectNumerics",
+   "source_sha256_lf": "3c9ec6c0b0fce53515a054f75167896ec0fcdfab756898a9be7a1a644252e0f7",
+   "body_sha256_lf": "6afe429e5abc1dc76a136f08595d88740577df2e34902c5cd2b44d3d541637b4",
+   "shipped_sha256_lf": "89a6320c027eb2dd62935a09f645c7adf7a717b604d746aa3dc156494444fc0c",
+   "body_identical": true,
+   "imports_old": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Data.Nat.Size",
+    "Mathlib.Tactic"
+   ],
+   "imports_new": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Data.Nat.Size",
+    "Mathlib.Tactic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.WheelStructuralFacts",
+   "source_module": "WheelStructuralFacts",
+   "source_sha256_lf": "7c7b44ad39a01dd2fe36f1733bbfcfefd5a63d3c604a82065cbf31b84a355d13",
+   "body_sha256_lf": "389ee8fcddaccfa36880e39cd6c687094f00bbb79c5b1046f3f051c3b72058a4",
+   "shipped_sha256_lf": "8e5ce50322763683d79881feb3e8fa7423827719f0378ea3bf880585d6a74850",
+   "body_identical": true,
+   "imports_old": [
+    "HouseForbiddenObstructions",
+    "FiniteBlockConnectivity",
+    "GraphC4"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.HouseForbiddenObstructions",
+    "PSDBlockAllocation.FiniteBlockConnectivity",
+    "PSDBlockAllocation.GraphC4"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.WidthTwoLaw",
+   "source_module": "WidthTwoLaw",
+   "source_sha256_lf": "8f8687ea8191d2a3fb7d271809ee025ac6a0f756ed35f8bb3966393982deed37",
+   "body_sha256_lf": "133f5786d82a0b467df9c354e0e134bdc0eeb4edf737e8e91c4a1bc5eead8442",
+   "shipped_sha256_lf": "5cd10ac5ad65b546bd711458440484b7019db903d6414c85dd0da8f4cf282458",
+   "body_identical": true,
+   "imports_old": [
+    "SquareBudgetFromKappa",
+    "BinaryPairCuts"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.SquareBudgetFromKappa",
+    "PSDBlockAllocation.BinaryPairCuts"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.WidthTwoScalar",
+   "source_module": "WidthTwoScalar",
+   "source_sha256_lf": "2ca354be1e3682baf9152506b9e90849a861a1d67d328cd9f540951882e53348",
+   "body_sha256_lf": "dc2db111e936f70a7b770f08a8553a75f857702c171edc2b34ff1f74da067901",
+   "shipped_sha256_lf": "b289ed34f0d1e68f5cbbf088268666c8bf07d1c9dcfb008a4f3ad0a073780808",
+   "body_identical": true,
+   "imports_old": [
+    "CappedPowerSupport",
+    "RetentionCertificates"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.CappedPowerSupport",
+    "PSDBlockAllocation.RetentionCertificates"
+   ]
+  }
+ ]
+}
