@@ -14,10 +14,17 @@ SOURCE = {
     'retentionFactors_eq_Icc': 'Lemma 2.5 (retention factors form [0, kappa_r(G)])',
     'exists_block_psd_decomposition': 'Lemma 2.6 (block PSD decomposition)',
     'universallyRational_iff_induced_blocks': 'Proposition 2.7',
+    'heterogeneous_retention_iff': 'Theorem 2.8',
     'kappa_eq_min_induced_blocks': 'Corollary 2.9',
     'kappa_eq_one_of_no_blocks': 'Corollary 2.9 (no blocks)',
     'square_poissonAdmissible_not_convex': 'Example 2.4',
     'exists_two_coordinate_matrix_maximum': 'Lemma 3.1 / Lemma C.1',
+    'book_formula': 'Proposition 3.2 (formula (3.3), with the number of pairs)',
+    'exists_polynomialTime_book_oracle': 'Proposition 3.2 (rational input, polynomial bit time)',
+    'exists_polynomialTime_block_optimizer': 'Theorem 3.4',
+    'encodeSolution_ne_nil_and_injective': 'Theorem 3.4 (check: output words are unambiguous)',
+    'encodeInstance_injective': 'Theorem 3.4 (check: the input word determines G and w)',
+    'length_encodeInstance_le': 'Theorem 3.4 (check: length of the input word)',
     'chordal_four_conditions': 'Theorem 3.5 (equivalences)',
     'ternary_irrational_of_not_bookBlocks': 'Theorem 3.5 (ternary irrational witness)',
     'house_integer_witness': 'Proposition 3.6 (weights and value 20 - 12 sqrt 2)',
@@ -37,6 +44,8 @@ SOURCE = {
     'threshold_finite_iff': 'Proposition 5.1 (finiteness)',
     'threshold_eq_max_induced_blocks': 'Proposition 5.1 (block locality of the threshold)',
     'half_le_kappa_triangleFree': 'Proposition 5.2',
+    'exists_compact_rational_law': 'Corollary 5.3 at r = 2 and the compact rational description',
+    'compact_table_size': 'Corollary 5.3 (size of the compact description)',
     'kappa_odd_clique': 'Corollary 5.4 (odd cliques)',
     'kappa_K4': 'Corollary 5.4 (K_4)',
     'kappa_K5': 'Corollary 5.4 (K_5)',
@@ -55,6 +64,9 @@ align = ''.join(
     f'      module: "PSDBlockAllocationChallenge"\n      status: "proved"\n' for n in names)
 
 head = open(os.path.join(ROOT, 'scripts', 'formalization.head.yaml.txt'), encoding='utf-8').read()
+nmod = sum(f.endswith('.lean') for _, _, fs in os.walk(os.path.join(ROOT, 'PSDBlockAllocation'))
+           for f in fs)
+head = head.replace('NSTMT', str(len(names))).replace('NMOD', str(nmod))
 tail = ('\nacknowledgements: >-\n  Mathlib and the Lean community; Certo for the exported '
         'polynomial identities.\n')
 open(os.path.join(ROOT, 'formalization.yaml'), 'w', encoding='utf-8', newline='\n').write(

@@ -4,8 +4,8 @@ version: "v0.4"
 project:
   name: "Block allocation for sparse semidefinite images: rational optimization and Poisson matching laws"
   description: >-
-    Graph-level results of Paper IV (Preprint 1.0.1) of the PSD series, stated with Mathlib
-    definitions and the definitions module PSDBlockAllocationSpec. G is a finite simple graph
+    Graph-level and algorithmic results of Paper IV (Preprint 1.0.1) of the PSD series, stated
+    with Mathlib definitions and the definitions module PSDBlockAllocationSpec. G is a finite simple graph
     on a finite type V (possibly empty); edge vectors are indexed by G.edgeSet. A supported
     correlation of G is a PSD real matrix R with unit diagonal and R_uv = 0 for distinct
     non-adjacent u, v. A vector z is Poisson-admissible if some finite probability weight on
@@ -20,10 +20,26 @@ project:
     admissible set of C_4 is not convex); Lemma 2.5 (compactness, thinning 0 <= y <= z, the
     retention factors of the powered image are exactly [0, kappa_r(G)]); Lemma 2.6 (every PSD
     matrix supported on G is a nonnegative diagonal plus PSD matrices supported on the blocks);
-    Proposition 2.7 (G universally rational iff every block is); Corollary 2.9 (for r >= 2,
+    Proposition 2.7 (G universally rational iff every block is); Theorem 2.8 (for exponents r_B >=
+    2 and factors 0 <= t_B <= 1 on the blocks, the vector t_B |R_e|^(r_B), B the block of e, is
+    admissible for every supported correlation R iff t_B <= kappa_{r_B}(G[B]) for every block);
+    Corollary 2.9 (for r >= 2,
     kappa_r(G) is the minimum over the blocks, and 1 without blocks); for 0 < r < 2 the path
     with two edges has kappa_r < 1. (Section 3) Lemma 3.1/C.1 (two-vector diagonal coupling
-    maximum with joint support <= 2, any dimension >= 1); Theorem 3.5 (for chordal G:
+    maximum with joint support <= 2, any dimension >= 1); Proposition 3.2 for the book with m >= 0
+    leaves: formula (3.3) for all real a, b in R^m and real c (the optimum is the largest of the
+    values of the pairs i < j of the m + 2 coordinates, and there are C(m+2, 2) such pairs), and,
+    for rational a, b, c, one Turing machine, polynomial in the length of the binary word of
+    (a, b, c), whose output is the word of the optimum and of the rational squares of the edge
+    entries of one optimal supported correlation; Theorem 3.4: there is one function f on binary
+    words, computed by one Turing machine (Mathlib's Turing.TM2ComputableInPolyTime, all stack
+    alphabets finite) in time polynomial in the length of the input word, such that for every n,
+    every graph G on Fin n and all rational edge weights w, if every block of G is a book or
+    triangle-free then f maps the word of (G, w) to the word of (phi_G(w), Q), where Q is the
+    rational n x n matrix of the squared entries of a supported correlation of G attaining
+    phi_G(w), and otherwise f returns the empty word; the output words are nonempty and determine
+    (phi_G(w), Q), the input word determines n, G and w, and its length is at most 12 (L + 6) n^2
+    + 6 n + 1 if all numerators and denominators have at most L >= 1 binary digits; Theorem 3.5 (for chordal G:
     universally rational iff rational optimal squares iff all blocks are books iff no K_4 and
     no induced gem; otherwise a {-1,0,1} weight vector with irrational optimum); Proposition
     3.6 (house weights in {-1,0,1,2} with value 20 - 12 sqrt 2, not universally rational); K_n
@@ -40,7 +56,13 @@ project:
     (kappa_r(K_{2s-1}) = 1/(2s-1) for s >= 2, kappa_r(K_4) = (3 - sqrt 3)/6, kappa_r(K_5) = 1/5,
     kappa_r(K_n) transcendental iff n even and n >= 6, all for r >= 0); Corollary 5.5 (blocks all
     cliques and an edge present: kappa_r(G) = kappa_r(K_q) for the largest block order q, r >=
-    2). (Appendix A) gem weights in {-1,0,1} with optimum H(lambda) at the nonnegative root of
+    2); Corollary 5.3 at r = 2 with the compact rational description after it (blocks books,
+    pentagons or K_{2,m} with m >= 2, rational supported correlation Q: there are rational tables
+    p, of a probability on "no block" or a block for each vertex, and w, of a probability on the
+    matchings with at most two edges for each block, such that keeping the edges of the matching of
+    B whose two endpoints chose B gives a law with marginals kappa_2(G[B]) Q_e^2, the Poisson
+    product bound and, for every a >= 0 and degree k, E e_k(a on the kept edges) <= (sum_e z_e
+    a_e)^k / k!; there are at most |E| blocks and (|E| + 1)^2 such matchings). (Appendix A) gem weights in {-1,0,1} with optimum H(lambda) at the nonnegative root of
     P, the gem is not universally rational, P has exactly one nonnegative root and H is
     irrational there.
   authors:
@@ -50,7 +72,7 @@ project:
     - "Juan Pablo Traverso Gianini"
 
 classification:
-  arxiv: ["math.CO", "math.OC", "math.PR"]
+  arxiv: ["math.CO", "math.OC", "math.PR", "cs.CC"]
   msc2020: ["05C50", "90C22", "05C70", "60C05", "68V20"]
 
 repository:
@@ -64,45 +86,84 @@ sources:
     type: "preprint"
     location: >-
       Paper IV, Preprint 1.0.1 (December 12, 2026): Theorem 2.2, Example 2.4, Lemmas 2.5 and
-      2.6, Proposition 2.7, Corollary 2.9 and the remark on r < 2, Lemma 3.1, Theorem 3.5,
+      2.6, Proposition 2.7, Theorem 2.8, Corollary 2.9 and the remark on r < 2, Lemma 3.1,
+      Proposition 3.2, Theorem 3.4, Theorem 3.5,
       Proposition 3.6, Table 1 (complete graphs), Proposition 4.1, Lemma 4.2, Theorem 4.3,
       Theorems 4.6 and 4.7, Proposition 4.8, Corollaries 4.9 and 4.10, Propositions 5.1 and
-      5.2, Corollaries 5.4 and 5.5, Proposition A.1, Corollary A.2, Proposition B.1, Lemma C.1
+      5.2, Corollary 5.3 at r = 2 and the paragraph after it, Corollaries 5.4 and 5.5, Proposition A.1, Corollary A.2, Proposition B.1, Lemma C.1
     relationship: "formalizes"
     note: >-
       The author's own preprint. The DOI 10.5281/zenodo.25058093 is active (Zenodo record
       25058093, version 1.0.1, published 2026-12-12); release tag paper-iv-v1.0.1 (commit
       ef9f5ba3219f28aa57434b7831ffdf3b8350fb9c) of jtraverso/lovasz-theta, directory
       preprints/PSD-QUADRATIC-IV/ (manuscript, formal companion, validation). Manuscripts
-      CC-BY-4.0, the author's code Apache-2.0. The library of this repository is the part of
-      the release's Lean source (05_formalization/source/lean, root PaperIV) that does not
-      depend on the vendored LeanPool/BeyondBethe and OAI libraries, ported to the Lean module
-      system; the reused registered code is required, not copied (DEDUP_REPORT.md).
+      CC-BY-4.0, the author's code Apache-2.0. The library of this repository is the Lean source
+      of the release (05_formalization/source/lean, root PaperIV), ported to the Lean module
+      system, without the second version of the book oracle, in complexitylib's
+      machine model (see status.scope) and with three modules added for this package
+      (AlgorithmStatements, BookFormulaStatement, CompactLawStatement); the reused registered
+      code and the openai/math modules are required, not copied (DEDUP_REPORT.md).
     license: "CC-BY-4.0"
     author_endorsement: "participated"
+  - title: "openai/math: Lean formalizations (modules OAI.Combinatorics.KMedianRecovery, OAI.Combinatorics.PerfectMatching, OAI.Computability.MatchingCount)"
+    authors:
+      - "OpenAI"
+    id: "https://github.com/openai/math"
+    type: "other"
+    location: "commit d8a83e95f2784780115951f4e26343f0de305676, directory lean/OAI"
+    relationship: "other"
+    note: >-
+      Third-party Lean code, Apache-2.0, not a Palomar entry. 94 of its modules, ported to Lean
+      4.35.0-rc3 with header and import changes only, are required from the separate repository
+      jtraverso/openai-math-lean435, which lists every modified file and claims no authorship.
+      They supply the composable stack machines with polynomial time bounds in Mathlib's model,
+      rational arithmetic on binary words, the ellipsoid iteration, the perfect-matching polytope
+      and minimum odd cuts used by the proof of Theorem 3.4. Seven modules of this package (BinaryRecursiveEval, BinaryRecursiveInvariant, OracleEllipsoid,
+      OracleEllipsoidHeight, BinaryOddMincut, BinaryTerminalMincut, PairMatrixBridge) repeat or
+      adapt openai/math declarations, with the attribution in their headers. No definition of
+      these modules occurs
+      in a compared statement; the binary encodings of the Challenge have the same bodies as
+      theirs.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
 
 status:
   scope: >-
-    Thirty-nine compared statements; the proofs are in the library PSDBlockAllocation of this
-    repository (297 modules, namespace UnifiedPSD) and in the required registered entries
-    (Poisson bounds for marked matchings, Edmonds/Paper II matching polytope, chordal graph
-    classes, Dross max-flow min-cut, Baranyai integral flows). Hypotheses and caps: finite
-    vertex types; real exponents with r >= 2 wherever stated (r >= 0 for books without leaves
-    and for cliques, 0 < r < 2 for the path); budgets alpha >= 0 with vertex sums <= 1;
-    matching number <= 2 in Lemma 4.2, Theorem 4.3 and (per block) Corollary 4.9, with z >= 0
-    in Theorem 4.3; triangle-free G in Propositions 5.1 (second part) and 5.2; s >= 2 and n >= 2
-    for cliques, n >= 4 for K_n not universally rational; m >= 2 (Nontrivial I) for K_{2,m}; at
-    least one leaf for kappa = 1/3 of books; 0 <= c <= 1 and delta >= 0 in Corollary 4.10; a
-    nonempty index type in Lemma 3.1. Not formalized in this package: Theorem 3.4 (the
-    polynomial-time binary Turing-machine optimizer and its encodings), the computed rational
-    law tables (RationalComputed*), Proposition 3.2 for rational data via the machine, and the
-    other statements whose Lean proofs in the release depend on the vendored LeanPool
-    BeyondBethe/Complexitylib (registered elsewhere as PALOMAR-2026-08-29-000006, at a
-    different Lean version) or OAI libraries; they are formalized in the release but not
-    packaged here. Not compared although proved in the library: Theorem 2.8 (heterogeneous
-    block exponents), Corollaries 2.3 and 5.3, Propositions 3.2 (real formula) and 3.3, Lemma
-    2.1, Proposition C.2, Appendix D, the examples of Section 7 and the Section 7.2 bounds.
-    Open questions of Section 7 (Conjecture 7.1, W_4, exact infima) are not claimed.
+    NSTMT compared statements; the proofs are in the library PSDBlockAllocation of this
+    repository (NMOD modules, namespace UnifiedPSD), in the required registered entries (Poisson
+    bounds for marked matchings, Edmonds/Paper II matching polytope, chordal graph classes, Dross
+    max-flow min-cut, Baranyai integral flows) and in the required port of 94 openai/math modules.
+    Hypotheses and caps: finite vertex types; real exponents with r >= 2 wherever stated (r >= 0
+    for books without leaves and for cliques, 0 < r < 2 for the path); budgets alpha >= 0 with
+    vertex sums <= 1; matching number <= 2 in Lemma 4.2, Theorem 4.3 and (per block) Corollary
+    4.9, with z >= 0 in Theorem 4.3; triangle-free G in Propositions 5.1 (second part) and 5.2;
+    s >= 2 and n >= 2 for cliques, n >= 4 for K_n not universally rational; m >= 2 (Nontrivial I)
+    for K_{2,m}; at least one leaf for kappa = 1/3 of books; 0 <= c <= 1 and delta >= 0 in
+    Corollary 4.10; a nonempty index type in Lemma 3.1; rational weights in the two algorithmic
+    statements. What the algorithmic statements do not say: the polynomial is not explicit, and
+    the number of steps counts Mathlib's TM2 steps; for Proposition 3.2 the number C(m+2, 2) is
+    proved for the pairs in formula (3.3), and that the machine makes exactly that many calls to a
+    fixed-size oracle is not stated as a theorem; the block assignment that the release's
+    optimizer also returns is dropped from the output word. The compact rational law is stated as
+    existence of the tables; the library obtains them from an executable Lean program
+    (RationalComputedCompactTables.compute at the sharp factors), but an executable definition is
+    not a computability theorem and no running time is claimed for it. Not included although
+    present in the release: a second proof of the algorithmic sentence of Proposition 3.2 in the
+    machine model of complexitylib (endpoints RationalOracleMachine.pairProgram_realized,
+    BookPairGlobalMachine.bookProgram_polytime_realized,
+    BookPairMachineCorrectness.bookProgram_attains_padded,
+    BookPairGraphMachine.bookProgram_graph_polytime,
+    BookPairInputMachine.leafProgram_graph_polytime), which is the one cited by the release's
+    coverage map, and the residual-comparison machine (MaterializedScalingFlow.residualFlag_mem_FP,
+    residualFlag_correct and the module MachineResidualScan), audited in the release; they need
+    the Beyond Bethe library (PALOMAR-2026-08-29-000006, at another Lean version), and no
+    compared statement uses them. Here that sentence is proved in Mathlib's model instead. Proved
+    in the library but not compared: Lemma 2.1, Corollary 2.3, the adapter (2.6) of Lemma 2.6,
+    the explicit oracle formulas (3.4) and (3.5), Proposition 3.3, Corollaries 4.4 and 4.5, the
+    continuity and strict monotonicity statements around Theorem 4.7, the exact local-minimum law
+    of Proposition 5.2, parts 2 and 3 of Corollary 5.3 for general r, Corollary 5.4 for K_{2s}
+    beyond s = 2 in closed form, Proposition C.2, Appendix D, the examples and bounds of Section
+    7. Open questions of Section 7 (Conjecture 7.1, W_4, exact infima) are not claimed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -120,8 +181,10 @@ automation:
         4.35.0-rc3, Mathlib c55e6e786f49471c72fbddbec5415808896aec1e), produced under the
         direction of the author with Claude Code and Certo-generated polynomial identities. For
         this package the agent classified the vendored code, replaced the copies of registered
-        entries by lake requires, ported the remaining 297 modules to the Lean module system
-        (header-only, recorded in scripts/PORT-RECORD.json), wrote the Mathlib-only definitions
+        entries by lake requires, ported the remaining modules to the Lean module system
+        (changes recorded in scripts/PORT-RECORD.json), ported the 94 openai/math modules in a
+        separate repository, wrote three modules that restate library results in the form of the
+        compared statements, wrote the Mathlib-only definitions
         module PSDBlockAllocationSpec, the Challenge and the thin Solution wrappers, compiled
         locally module by module and checked #print axioms.
       cost:
@@ -149,15 +212,45 @@ fidelity:
     {-1, 0, 1, 2} (the library uses the published weights 1, 1, -1, 0, 2, 2); the gem
     statement likewise. Theorem 2.2 is the graph form (the composed law is on the matchings
     of G). Corollary 4.10 is stated for an arbitrary finite outcome type with a Poisson
-    weight.
+    weight. Theorem 3.4: polynomial time is Mathlib's Turing.TM2ComputableInPolyTime (finitely
+    many stacks, labels and internal states; the definition requires a finite alphabet only for
+    the input stack, so the statement adds that every stack alphabet is finite); a machine takes
+    words, and one machine serves all n. The input word holds the zero-one adjacency matrix and
+    the symmetric weight matrix (zero off the edges), entry by entry, each rational by its sign
+    bit and the binary digits of the reduced numerator and denominator, with a self-delimiting
+    pairing that doubles the length of the first component. The vertices are Fin n. The output is
+    the matrix of all squared entries (one on the diagonal, zero off the edges) instead of the
+    vector indexed by the edges; the real matrix R is not computed and occurs only in the
+    correctness statement. Input outside the class is recognized and gives the empty word, which
+    is not the code of any solution. Proposition 3.2: the number m of leaves is not given
+    separately; it is the number of entries of the encoded vectors a and b, each of which takes at
+    least ten bits. Corollary 5.3: the factor of a block is written as its retention constant
+    kappa_2(G[B]); its values 1, 1/3 and 7/8 are the compared statements kappa_book,
+    kappa_book_no_leaves, kappa_cycleGraph_five, kappa_completeBipartite_fin_two and
+    kappa_square_two.
 
 related_formalizations:
+  - id: "PALOMAR-2026-08-29-000006"
+    relationship: "other"
+    note: >-
+      Nima Anari's Beyond Bethe permanent approximation (nimaanari/formalization-beyond-bethe),
+      with Samuel Schlesinger's complexitylib. The Paper IV release vendors a port of it for the
+      second version of the book oracle described in status.scope; this package neither contains
+      nor requires any of that code.
+related_formalizations:
+  - id: "PALOMAR-2026-08-29-000006"
+    relationship: "other"
+    note: >-
+      Nima Anari's Beyond Bethe permanent approximation (nimaanari/formalization-beyond-bethe),
+      with Samuel Schlesinger's complexitylib. The Paper IV release vendors a port of it for the
+      second version of the book oracle described in status.scope; this package neither contains
+      nor requires any of that code.
   - id: "PALOMAR-2026-12-11-000022"
     relationship: "builds-on"
     note: >-
       Poisson bounds for marked matchings (jtraverso/poisson-matchings), required at
       22d24d9d7cb1bf958e27960e29a49b83fd3ca444 (the registered sources with a root lakefile,
-      submitted as version 2): clique series and transcendence (Corollary 5.4) and the
+      registered as version 2): clique series and transcendence (Corollary 5.4) and the
       thinning identities.
   - id: "PALOMAR-2026-12-10-000051"
     relationship: "builds-on"

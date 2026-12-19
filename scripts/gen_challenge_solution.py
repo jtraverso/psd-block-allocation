@@ -25,7 +25,8 @@ LIB = ['UnifiedPSD.PoissonRankTwo', 'GraphPairCapacity', 'GraphRetention', 'Grap
        'C4ThresholdEnclosure', 'GraphPentagon', 'GraphK2m', 'RankTwoBlockRetention',
        'PoissonChernoff', 'GraphThresholdLocality', 'LocalMinimumRetention', 'GraphOddClique',
        'GraphSmallCliques', 'GraphCliqueArithmetic', 'GraphSubquadraticObstruction',
-       'GraphGemRationality', 'GemPositiveRoot']
+       'GraphGemRationality', 'GemPositiveRoot', 'AlgorithmStatements',
+       'BookFormulaStatement', 'CompactLawStatement', 'GraphBlockEdgePartition']
 
 COPY = ('/-\nCopyright (c) 2026 Juan Pablo Traverso Gianini. All rights reserved.\n'
         'Released under Apache 2.0 license as described in the file LICENSE.\n'

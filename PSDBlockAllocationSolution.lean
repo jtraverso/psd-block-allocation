@@ -44,6 +44,10 @@ public import PSDBlockAllocation.GraphCliqueArithmetic
 public import PSDBlockAllocation.GraphSubquadraticObstruction
 public import PSDBlockAllocation.GraphGemRationality
 public import PSDBlockAllocation.GemPositiveRoot
+public import PSDBlockAllocation.AlgorithmStatements
+public import PSDBlockAllocation.BookFormulaStatement
+public import PSDBlockAllocation.CompactLawStatement
+public import PSDBlockAllocation.GraphBlockEdgePartition
 
 /-!
 # Block allocation for sparse semidefinite images: Solution
@@ -193,6 +197,245 @@ theorem hasFeasiblePairMasses_iff (G : SimpleGraph V) [DecidableRel G.Adj]
 
 theorem rayDenom_eq : rayDenom = C4Curve.rayDenom := rfl
 
+/-! ### Encodings -/
+
+theorem encodeWords_eq (ws : List (List Bool)) :
+    encodeWords ws = OAI.MetricKMedianRecovery.BitMachine.WordList.encode ws := by
+  induction ws with
+  | nil => rfl
+  | cons x xs ih =>
+    change true :: pairWord x (encodeWords xs) = _
+    rw [ih]
+    rfl
+
+theorem encodeRat_eq (q : ℚ) :
+    encodeRat q = OAI.MetricKMedianRecovery.BitMachine.BinaryRational.encode q := rfl
+
+theorem encodeVector_eq {n : ℕ} (v : Fin n → ℚ) :
+    encodeVector v = OAI.MetricKMedianRecovery.BitMachine.RationalMatrix.rowEncode v := by
+  rw [OAI.MetricKMedianRecovery.BitMachine.RationalMatrix.rowEncode_eq, ← encodeWords_eq]
+  rfl
+
+theorem encodeMatrix_eq {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) :
+    encodeMatrix A = OAI.MetricKMedianRecovery.BitMachine.RationalMatrix.encode A := by
+  unfold encodeMatrix OAI.MetricKMedianRecovery.BitMachine.RationalMatrix.encode
+  rw [encodeWords_eq]
+  simp only [encodeVector_eq]
+
+theorem pairWord_eq (x y : List Bool) :
+    pairWord x y = OAI.MetricKMedianRecovery.pairBits (x, y) := rfl
+
+theorem encodeInstance_eq {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
+    (w : G.edgeSet → ℚ) : encodeInstance G w = BinaryGlobalAllocation.input G w := by
+  unfold encodeInstance BinaryGlobalAllocation.input
+  rw [encodeMatrix_eq, encodeMatrix_eq]
+  rfl
+
+theorem encodeBook_eq {m : ℕ} (a b : Fin m → ℚ) (c : ℚ) :
+    encodeBook a b c = BinaryBookPair.input a b c := by
+  unfold encodeBook BinaryBookPair.input
+  rw [encodeVector_eq, encodeVector_eq]
+  rfl
+
+theorem pairWord_inj {x y x' y' : List Bool} (h : pairWord x y = pairWord x' y') :
+    x = x' ∧ y = y' := by
+  rw [pairWord_eq, pairWord_eq] at h
+  have h1 := congrArg OAI.MetricKMedianRecovery.BitMachine.extractPrefix h
+  have h2 := congrArg OAI.MetricKMedianRecovery.BitMachine.discardPrefix h
+  simp only [OAI.MetricKMedianRecovery.BitMachine.extractPrefix_pairBits,
+    OAI.MetricKMedianRecovery.BitMachine.discardPrefix_pairBits] at h1 h2
+  exact ⟨h1, h2⟩
+
+theorem encodeRat_injective : Function.Injective encodeRat := by
+  intro p q h
+  have h' := congrArg OAI.MetricKMedianRecovery.BitMachine.BinaryRational.decode h
+  simpa only [encodeRat_eq,
+    OAI.MetricKMedianRecovery.BitMachine.BinaryRational.decode_encode] using h'
+
+theorem encodeWords_injective : Function.Injective encodeWords := by
+  intro xs
+  induction xs with
+  | nil =>
+    intro ys h
+    cases ys with
+    | nil => rfl
+    | cons y ys => exact absurd h (List.cons_ne_nil _ _).symm
+  | cons x xs ih =>
+    intro ys h
+    cases ys with
+    | nil => exact absurd h (List.cons_ne_nil _ _)
+    | cons y ys =>
+      obtain ⟨h1, h2⟩ := pairWord_inj (List.cons.inj h).2
+      rw [h1, ih h2]
+
+theorem encodeVector_injective {n : ℕ} : Function.Injective (encodeVector (n := n)) := by
+  intro u v h
+  have h' := List.ofFn_injective (encodeWords_injective h)
+  funext i
+  exact encodeRat_injective (congrFun h' i)
+
+theorem encodeMatrix_size {n m : ℕ} {A : Matrix (Fin n) (Fin n) ℚ}
+    {B : Matrix (Fin m) (Fin m) ℚ} (h : encodeMatrix A = encodeMatrix B) : n = m := by
+  have h' := congrArg List.length (encodeWords_injective h)
+  simpa only [List.length_ofFn] using h'
+
+theorem encodeMatrix_injective {n : ℕ} : Function.Injective (encodeMatrix (n := n)) := by
+  intro A B h
+  have h' := List.ofFn_injective (encodeWords_injective h)
+  funext i
+  exact encodeVector_injective (congrFun h' i)
+
+theorem length_encodeRat_le (q : ℚ) (L : ℕ) (hn : q.num.natAbs.size ≤ L) (hd : q.den.size ≤ L) :
+    (encodeRat q).length ≤ 3 * L + 3 := by
+  rw [encodeRat_eq, OAI.MetricKMedianRecovery.BitMachine.BinaryRational.encode_length]
+  omega
+
+theorem length_encodeWords_ofFn_le {n : ℕ} (f : Fin n → List Bool) (K : ℕ)
+    (h : ∀ i, (f i).length ≤ K) : (encodeWords (List.ofFn f)).length ≤ n * (2 * K + 2) := by
+  rw [encodeWords_eq, OAI.MetricKMedianRecovery.BitMachine.WordList.length_encode, List.map_ofFn,
+    List.sum_ofFn, List.length_ofFn]
+  have hs : ∑ i, (List.length ∘ f) i ≤ n * K := by
+    refine (Finset.sum_le_card_nsmul _ _ K (fun i _ => h i)).trans (le_of_eq ?_)
+    simp
+  calc 2 * (∑ i, (List.length ∘ f) i) + 2 * n ≤ 2 * (n * K) + 2 * n := by omega
+    _ = n * (2 * K + 2) := by ring
+
+theorem length_encodeMatrix_le {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (L : ℕ)
+    (h : ∀ i j, (A i j).num.natAbs.size ≤ L ∧ (A i j).den.size ≤ L) :
+    (encodeMatrix A).length ≤ n * (2 * (n * (2 * (3 * L + 3) + 2)) + 2) :=
+  length_encodeWords_ofFn_le _ _ (fun i => length_encodeWords_ofFn_le _ _
+    (fun j => length_encodeRat_le _ L (h i j).1 (h i j).2))
+
+/-! ### The optimizer class -/
+
+theorem cliqueFree_induce_iff {W : Type*} [DecidableEq W] (G : SimpleGraph W) (B : Finset W) :
+    (G.induce (B : Set W)).CliqueFree 3 ↔ (GraphBlockGraphs.blockGraph G B).CliqueFree 3 := by
+  constructor
+  · intro h s hs
+    obtain ⟨a, b, c, hab, hac, hbc, _⟩ := SimpleGraph.is3Clique_iff.mp hs
+    exact h {⟨a, hab.2.1⟩, ⟨b, hab.2.2⟩, ⟨c, hac.2.2⟩}
+      (SimpleGraph.is3Clique_iff.mpr ⟨⟨a, hab.2.1⟩, ⟨b, hab.2.2⟩, ⟨c, hac.2.2⟩,
+        (hab.1 : G.Adj a b), (hac.1 : G.Adj a c), (hbc.1 : G.Adj b c), rfl⟩)
+  · intro h s hs
+    obtain ⟨a, b, c, hab, hac, hbc, _⟩ := SimpleGraph.is3Clique_iff.mp hs
+    exact h {a.val, b.val, c.val} (SimpleGraph.is3Clique_iff.mpr ⟨_, _, _,
+      ⟨hab, a.property, b.property⟩, ⟨hac, a.property, c.property⟩,
+      ⟨hbc, b.property, c.property⟩, rfl⟩)
+
+theorem bookOn_iff {W : Type*} (G : SimpleGraph W) (S : Finset W) (a b : W) :
+    BookOn G S a b ↔ ChordalBookStructure.BookOn G S a b :=
+  ⟨fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2⟩, fun h => ⟨h.1, h.2, h.3, h.4⟩⟩
+
+theorem bookOrTriangleFreeBlocks_iff (G : SimpleGraph V) [DecidableRel G.Adj] :
+    BookOrTriangleFreeBlocks G ↔ GraphBookTriangleDP.BookOrTriangleFreeBlocks G := by
+  simp only [BookOrTriangleFreeBlocks, GraphBookTriangleDP.BookOrTriangleFreeBlocks, blocks_eq,
+    bookOn_iff, cliqueFree_induce_iff]
+
+/-! ### The book -/
+
+theorem elliptopeSupport_eq (α β γ : ℝ) :
+    elliptopeSupport α β γ = TriangleRealSupport.support α β γ := by
+  unfold elliptopeSupport TriangleRealSupport.support
+  congr 1
+  ext v
+  constructor
+  · rintro ⟨r, s, t, h, rfl⟩
+    exact ⟨![r, s, t], h, rfl⟩
+  · rintro ⟨p, h, rfl⟩
+    exact ⟨p 0, p 1, p 2, h, rfl⟩
+
+theorem pairValue_eq {m : ℕ} (a b : Fin m → ℝ) (c : ℝ) :
+    pairValue a b c = fun p => BookFormulaStatement.value (padZero a) (padZero b) c p.1 p.2 := by
+  funext p
+  simp only [pairValue, BookFormulaStatement.value, elliptopeSupport_eq]
+
+/-! ### Compact laws -/
+
+/-- `keptEdges` for an arbitrary finite family of vertex sets. -/
+def keptOf (G : SimpleGraph V) [DecidableRel G.Adj] (F : Finset (Finset V))
+    (χ : V → Option F) (σ : F → SmallMatching G) : Finset G.edgeSet :=
+  @Finset.filter _ (fun e => ∃ B, χ (edgeLeft G e) = some B ∧ χ (edgeRight G e) = some B ∧
+    e ∈ (σ B).val) (fun _ => Classical.propDecidable _) Finset.univ
+
+theorem mem_keptOf (G : SimpleGraph V) [DecidableRel G.Adj] (F : Finset (Finset V))
+    (χ : V → Option F) (σ : F → SmallMatching G) (e : G.edgeSet) :
+    e ∈ keptOf G F χ σ ↔ ∃ B, χ (edgeLeft G e) = some B ∧ χ (edgeRight G e) = some B ∧
+      e ∈ (σ B).val :=
+  (@Finset.mem_filter _ (fun e => ∃ B, χ (edgeLeft G e) = some B ∧ χ (edgeRight G e) = some B ∧
+    e ∈ (σ B).val) (fun _ => Classical.propDecidable _) Finset.univ e).trans
+    ⟨fun h => h.2, fun h => ⟨Finset.mem_univ e, h⟩⟩
+
+theorem nonempty_models (G : SimpleGraph V) [DecidableRel G.Adj] (hG : CommonBlocks G) :
+    Nonempty (GraphCommonBlockTheorem.Models G) := by
+  have h : ∀ B : GraphBlockGraphs.BlockIndex G,
+      Nonempty (GraphCommonBlockModels.Model (G.induce (B.val : Set V))) := by
+    intro B
+    rcases hG B.val (by rw [blocks_eq]; exact B.property) with ⟨a, b, hb⟩ | h | h
+    · exact CompactLawStatement.nonempty_model_of_book ((bookOn_iff G B.val a b).mp hb)
+    · exact CompactLawStatement.nonempty_model_of_pentagon h
+    · exact CompactLawStatement.nonempty_model_of_width h
+  exact ⟨fun B => (h B).some⟩
+
+theorem exists_compact_law_of_eq (G : SimpleGraph V) [DecidableRel G.Adj]
+    (F : Finset (Finset V)) (hF : F = FiniteBlockDecomposition.blocks G Finset.univ)
+    (hG : CommonBlocks G) (Q : Matrix V V ℚ)
+    (hQ : SupportedCorrelation G (fun u v => (Q u v : ℝ))) :
+    ∃ (p : V → Option F → ℚ) (w : F → SmallMatching G → ℚ) (z : G.edgeSet → ℚ),
+      (∀ v c, 0 ≤ p v c) ∧ (∀ v, ∑ c, p v c = 1) ∧
+      (∀ B s, 0 ≤ w B s) ∧ (∀ B, ∑ s, w B s = 1) ∧
+      (∀ B s, w B s ≠ 0 → ∀ e ∈ s.val, edgeLeft G e ∈ B.val ∧ edgeRight G e ∈ B.val) ∧
+      (∀ e, ∃ B ∈ F, edgeLeft G e ∈ B ∧ edgeRight G e ∈ B ∧
+        (z e : ℝ) = kappa (G.induce (B : Set V)) 2 * (Q (edgeLeft G e) (edgeRight G e) : ℝ) ^ 2) ∧
+      IsPoissonWeight (fun ω : (V → Option F) × (F → SmallMatching G) => keptOf G F ω.1 ω.2)
+        (fun e => (z e : ℝ)) (fun ω => (((∏ v, p v (ω.1 v)) * ∏ B, w B (ω.2 B) : ℚ) : ℝ)) ∧
+      ∀ a : G.edgeSet → ℝ, (∀ e, 0 ≤ a e) → ∀ k : ℕ,
+        homogeneousMoment (fun ω : (V → Option F) × (F → SmallMatching G) => keptOf G F ω.1 ω.2)
+          (fun ω => (((∏ v, p v (ω.1 v)) * ∏ B, w B (ω.2 B) : ℚ) : ℝ)) a k ≤
+          (∑ e, (z e : ℝ) * a e) ^ k / (k.factorial : ℝ) := by
+  subst hF
+  let order : LinearOrder V :=
+    LinearOrder.lift' (Fintype.equivFin V) (Fintype.equivFin V).injective
+  have hdec : ‹DecidableEq V› = @LinearOrder.toDecidableEq V order := Subsingleton.elim _ _
+  subst hdec
+  obtain ⟨models⟩ := nonempty_models G hG
+  let : Fintype (CompactLawStatement.SmallMatching G) :=
+    inferInstanceAs (Fintype (SmallMatching G))
+  obtain ⟨p, w, hp, hp1, hw, hw1, hsupp, law, hlaw, hhom⟩ :=
+    CompactLawStatement.exists_small_table_law G models Q hQ
+  have hstate : (fun ω : (V → Option (GraphBlockGraphs.BlockIndex G)) ×
+      (GraphBlockGraphs.BlockIndex G → SmallMatching G) =>
+        keptOf G (FiniteBlockDecomposition.blocks G Finset.univ) ω.1 ω.2) =
+      CompactLawStatement.smallState G := by
+    funext ω
+    ext e
+    rw [mem_keptOf]
+    exact (CompactLawStatement.mem_smallState G ω e).symm
+  have hweight : (fun ω : (V → Option (GraphBlockGraphs.BlockIndex G)) ×
+      (GraphBlockGraphs.BlockIndex G → SmallMatching G) =>
+        (((∏ v, p v (ω.1 v)) * ∏ B, w B (ω.2 B) : ℚ) : ℝ)) = law.weight :=
+    funext (fun ω => (hlaw ω).symm)
+  refine ⟨p, w, fun e => RationalRankTwoRecipe.factorTwo
+    (models (GraphBlockGraphs.edgeOwner G e)) * Q (edgeLeft G e) (edgeRight G e) ^ 2,
+    hp, hp1, hw, hw1, hsupp, ?_, ?_, ?_⟩
+  · intro e
+    refine ⟨(GraphBlockGraphs.edgeOwner G e).val, (GraphBlockGraphs.edgeOwner G e).property,
+      (GraphBlockGraphs.edgeOwner_contains G e).1, (GraphBlockGraphs.edgeOwner_contains G e).2, ?_⟩
+    rw [kappa_eq]
+    exact (CompactLawStatement.sharpMarginal_rational G models Q e).symm.trans
+      (CompactLawStatement.sharpMarginal_eq_kappa G models Q e)
+  · have hz : (fun e : G.edgeSet => ((RationalRankTwoRecipe.factorTwo
+        (models (GraphBlockGraphs.edgeOwner G e)) *
+          Q (edgeLeft G e) (edgeRight G e) ^ 2 : ℚ) : ℝ)) =
+        RationalRankTwoRecipe.sharpMarginal G models (RationalEffectiveCut.realMatrix Q) :=
+      funext (fun e => (CompactLawStatement.sharpMarginal_rational G models Q e).symm)
+    rw [hstate, hweight, hz]
+    exact ⟨law.nonneg, law.normalized, law.marginal, law.poisson⟩
+  · intro a ha k
+    rw [hstate, hweight]
+    have h := hhom a ha k
+    simp only [CompactLawStatement.sharpMarginal_rational] at h
+    exact h
+
 end Bridge
 
 open UnifiedPSD Bridge
@@ -263,6 +506,36 @@ theorem universallyRational_iff_induced_blocks (G : SimpleGraph V) [DecidableRel
       ∀ B ∈ blocks G Finset.univ, UniversallyRational (G.induce (B : Set V)) := by
   rw [blocks_eq]
   exact GraphRationalityInduced.universallyRational_iff_induced_blocks G
+
+/-- Theorem 2.8: for exponents `r_B ≥ 2` and factors `t_B ∈ [0, 1]` on the blocks, the vector
+`z_e = t_B |R_e|^{r_B}` (`B` the block of `e`) is Poisson-admissible for every supported
+correlation matrix `R` exactly when `t_B ≤ κ_{r_B}(G[B])` for every block `B`. -/
+theorem heterogeneous_retention_iff (G : SimpleGraph V) [DecidableRel G.Adj]
+    (r t : Finset V → ℝ) (hr : ∀ B ∈ blocks G Finset.univ, 2 ≤ r B)
+    (ht₀ : ∀ B ∈ blocks G Finset.univ, 0 ≤ t B) (ht₁ : ∀ B ∈ blocks G Finset.univ, t B ≤ 1) :
+    (∀ R : Matrix V V ℝ, SupportedCorrelation G R → ∀ z : G.edgeSet → ℝ,
+      (∀ B ∈ blocks G Finset.univ, ∀ e, edgeLeft G e ∈ B → edgeRight G e ∈ B →
+        z e = t B * poweredEdge G R (r B) e) → PoissonAdmissible G z) ↔
+      ∀ B ∈ blocks G Finset.univ, t B ≤ kappa (G.induce (B : Set V)) (r B) := by
+  rw [blocks_eq] at hr ht₀ ht₁ ⊢
+  simp only [kappa_eq]
+  rw [← GraphLocalityTheorems.heterogeneous_retention_iff_induced G r t hr ht₀ ht₁]
+  constructor
+  · intro h R hR
+    refine (poissonAdmissible_iff G _).1 (h R hR _ ?_)
+    intro B hB e hu hv
+    have ho : (⟨B, hB⟩ : GraphBlockGraphs.BlockIndex G) = GraphBlockGraphs.edgeOwner G e :=
+      GraphBlockGraphs.edgeOwner_unique G e ⟨B, hB⟩ hu hv
+    unfold GraphBlockLocality.blockMarginal
+    rw [← ho]
+    rfl
+  · intro h R hR z hz
+    have hz' : z = GraphBlockLocality.blockMarginal G r t R := by
+      funext e
+      exact hz _ (GraphBlockGraphs.edgeOwner G e).property e
+        (GraphBlockGraphs.edgeOwner_contains G e).1 (GraphBlockGraphs.edgeOwner_contains G e).2
+    rw [hz']
+    exact (poissonAdmissible_iff G _).2 (h R hR)
 
 /-- Corollary 2.9: for `r ≥ 2` the retention constant is the minimum over the blocks. -/
 theorem kappa_eq_min_induced_blocks (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℝ)
@@ -345,6 +618,138 @@ theorem house_not_universallyRational : ¬ UniversallyRational house := by
 theorem complete_not_universallyRational {n : ℕ} (hn : 4 ≤ n) :
     ¬ UniversallyRational (⊤ : SimpleGraph (Fin n)) := by
   exact TableOneConsequences.complete_not_universallyRational hn
+
+/-! ### Section 3: the book oracle and the polynomial-time optimizer -/
+
+/-- Proposition 3.2, formula (3.3): for all real coefficients and every `m ≥ 0`, the optimum of
+the book with `m` leaves is the largest of the values of the pairs `i < j` of the `m + 2`
+coordinates, and there are `(m + 2).choose 2` such pairs. -/
+theorem book_formula {m : ℕ} (a b : Fin m → ℝ) (c : ℝ) :
+    IsGreatest (pairValue a b c '' {p | p.1 < p.2}) (bookOptimum a b c) ∧
+      (Finset.univ.filter (fun p : Fin (m + 2) × Fin (m + 2) => p.1 < p.2)).card =
+        (m + 2).choose 2 := by
+  constructor
+  · rw [pairValue_eq]
+    exact BookFormulaStatement.isGreatest_pair_values a b c
+  · simpa using Fintype.card_product_filter_lt (α := Fin (m + 2))
+
+/-- Proposition 3.2, rational input: one polynomial-time Turing machine computes, from the
+binary word of rational `a, b, c` with any number `m ≥ 0` of leaves, the optimum of the book and
+the rational squared edge entries of an optimal supported correlation matrix. -/
+theorem exists_polynomialTime_book_oracle :
+    ∃ f : List Bool → List Bool, PolynomialTime f ∧
+      ∀ (m : ℕ) (a b : Fin m → ℚ) (c : ℚ),
+        ∃ (value zxy : ℚ) (zx zy : Fin m → ℚ),
+          f (encodeBook a b c) = encodeBookSolution value zxy zx zy ∧
+          bookOptimum (fun i => (a i : ℝ)) (fun i => (b i : ℝ)) c = (value : ℝ) ∧
+          ∃ R : Matrix (Bool ⊕ Fin m) (Bool ⊕ Fin m) ℝ,
+            SupportedCorrelation bookGraph R ∧
+            R (.inl false) (.inl true) ^ 2 = (zxy : ℝ) ∧
+            (∀ i, R (.inl false) (.inr i) ^ 2 = (zx i : ℝ)) ∧
+            (∀ i, R (.inl true) (.inr i) ^ 2 = (zy i : ℝ)) ∧
+            bookObjective (fun i => (a i : ℝ)) (fun i => (b i : ℝ)) c R = (value : ℝ) := by
+  refine ⟨AlgorithmStatements.bookOracle,
+    AlgorithmStatements.exists_tm2 AlgorithmStatements.bookOracle_computes, ?_⟩
+  intro m a b c
+  obtain ⟨value, zxy, zx, zy, hcode, R, hR, hxy, hx, hy, hval, hmax⟩ :=
+    AlgorithmStatements.bookOracle_correct a b c
+  refine ⟨value, zxy, zx, zy, ?_, ?_, R, hR, hxy, hx, hy, hval⟩
+  · rw [encodeBook_eq, hcode]
+    unfold encodeBookSolution
+    rw [encodeVector_eq, encodeVector_eq]
+    rfl
+  · refine IsGreatest.csSup_eq ⟨⟨R, hR, hval⟩, ?_⟩
+    rintro _ ⟨T, hT, rfl⟩
+    exact hmax T hT
+
+/-- Theorem 3.4: one polynomial-time Turing machine takes the binary word of a graph `G` on
+`Fin n` (any `n`) and of rational edge weights `w`. If every block of `G` is a book or
+triangle-free, it returns the word of the rational optimum `φ_G(w)` and of the rational matrix of
+the squared entries of a supported correlation matrix attaining it. Otherwise it returns the empty
+word. -/
+theorem exists_polynomialTime_block_optimizer :
+    ∃ f : List Bool → List Bool, PolynomialTime f ∧
+      ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (w : G.edgeSet → ℚ),
+        (BookOrTriangleFreeBlocks G →
+          ∃ (value : ℚ) (Q : Matrix (Fin n) (Fin n) ℚ),
+            f (encodeInstance G w) = encodeSolution value Q ∧
+            phi G (fun e => (w e : ℝ)) = (value : ℝ) ∧
+            ∃ R : Matrix (Fin n) (Fin n) ℝ,
+              SupportedCorrelation G R ∧ (∀ u v, R u v ^ 2 = (Q u v : ℝ)) ∧
+              objective G (fun e => (w e : ℝ)) R = (value : ℝ)) ∧
+        (¬ BookOrTriangleFreeBlocks G → f (encodeInstance G w) = []) := by
+  refine ⟨AlgorithmStatements.optimizer,
+    AlgorithmStatements.exists_tm2 AlgorithmStatements.optimizer_computes, ?_⟩
+  intro n G _ w
+  rw [encodeInstance_eq, bookOrTriangleFreeBlocks_iff]
+  refine ⟨fun hG => ?_, fun hG => AlgorithmStatements.optimizer_reject G w hG⟩
+  obtain ⟨value, Q, hcode, hphi, hR⟩ := AlgorithmStatements.optimizer_correct G w hG
+  refine ⟨value, Q, ?_, hphi, hR⟩
+  rw [hcode]
+  unfold encodeSolution
+  rw [encodeMatrix_eq]
+  rfl
+
+/-- The output words of the optimizer are nonempty and determine the value and the matrix. -/
+theorem encodeSolution_ne_nil_and_injective {n : ℕ} :
+    (∀ (value : ℚ) (Q : Matrix (Fin n) (Fin n) ℚ), encodeSolution value Q ≠ []) ∧
+      Function.Injective (fun p : ℚ × Matrix (Fin n) (Fin n) ℚ => encodeSolution p.1 p.2) := by
+  constructor
+  · intro value Q h
+    have h' := congrArg List.length h
+    simp [encodeSolution, pairWord] at h'
+  · rintro ⟨p, P⟩ ⟨q, Q⟩ h
+    obtain ⟨h1, h2⟩ := pairWord_inj h
+    exact Prod.ext (encodeRat_injective h1) (encodeMatrix_injective h2)
+
+/-- The input word of the optimizer determines the number of vertices, the graph and the
+weights. -/
+theorem encodeInstance_injective {n m : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
+    (w : G.edgeSet → ℚ) (H : SimpleGraph (Fin m)) [DecidableRel H.Adj] (z : H.edgeSet → ℚ)
+    (h : encodeInstance G w = encodeInstance H z) :
+    ∃ hnm : n = m, (∀ u v, G.Adj u v ↔ H.Adj (Fin.cast hnm u) (Fin.cast hnm v)) ∧
+      ∀ u v, weightMatrix G w u v = weightMatrix H z (Fin.cast hnm u) (Fin.cast hnm v) := by
+  obtain ⟨h1, h2⟩ := pairWord_inj h
+  have hnm := encodeMatrix_size h1
+  subst hnm
+  refine ⟨rfl, ?_, ?_⟩
+  · intro u v
+    have huv := congrFun (congrFun (encodeMatrix_injective h1) u) v
+    simp only [adjacencyMatrix] at huv
+    change G.Adj u v ↔ H.Adj u v
+    by_cases hg : G.Adj u v <;> by_cases hh : H.Adj u v <;> simp_all
+  · intro u v
+    exact congrFun (congrFun (encodeMatrix_injective h2) u) v
+
+/-- The input word has length at most `12 (L + 6) n² + 6 n + 1` when the numerators and
+denominators of the weights have at most `L ≥ 1` binary digits. -/
+theorem length_encodeInstance_le {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
+    (w : G.edgeSet → ℚ) (L : ℕ) (hL : 1 ≤ L)
+    (hw : ∀ e, (w e).num.natAbs.size ≤ L ∧ (w e).den.size ≤ L) :
+    (encodeInstance G w).length ≤ 12 * (L + 6) * n ^ 2 + 6 * n + 1 := by
+  have ha : (encodeMatrix (adjacencyMatrix G)).length ≤
+      n * (2 * (n * (2 * (3 * 1 + 3) + 2)) + 2) := by
+    apply length_encodeMatrix_le
+    intro i j
+    unfold adjacencyMatrix
+    split <;> simp
+  have hb : (encodeMatrix (weightMatrix G w)).length ≤
+      n * (2 * (n * (2 * (3 * L + 3) + 2)) + 2) := by
+    apply length_encodeMatrix_le
+    intro i j
+    unfold weightMatrix
+    split
+    · exact hw _
+    · exact ⟨by simp, by simpa using hL⟩
+  have hlen : (encodeInstance G w).length =
+      2 * (encodeMatrix (adjacencyMatrix G)).length + 1 +
+        (encodeMatrix (weightMatrix G w)).length := by
+    rw [encodeInstance, pairWord_eq]
+    exact OAI.MetricKMedianRecovery.BitMachine.pairBits_length _
+  rw [hlen]
+  calc _ ≤ 2 * (n * (2 * (n * (2 * (3 * 1 + 3) + 2)) + 2)) + 1 +
+        n * (2 * (n * (2 * (3 * L + 3) + 2)) + 2) := by omega
+    _ = 12 * (L + 6) * n ^ 2 + 6 * n + 1 := by ring
 
 /-! ### Section 4: matching number two, books, the four-cycle, the pentagon, `K_{2,m}` -/
 
@@ -504,6 +909,42 @@ for `0 < r < 2`. -/
 theorem path_kappa_lt_one (r : ℝ) (hr0 : 0 < r) (hr2 : r < 2) : kappa path r < 1 := by
   rw [kappa_eq]
   exact GraphSubquadraticObstruction.path_kappa_lt_one r hr0 hr2
+
+/-! ### Section 5: compact rational laws -/
+
+/-- Corollary 5.3 at `r = 2` and the compact rational description after it: if every block of `G`
+is a book, a pentagon or `K_{2,m}` with `m ≥ 2` and `Q` is a supported correlation matrix with
+rational entries, then there are rational tables `p` (the category of each vertex) and `w` (a law
+on matchings with at most two edges for each block, supported on the edges of the block) whose
+product law on kept edges has the marginals `κ_2(G[B]) Q_e²` (`B` the block of `e`), the Poisson
+product bound, and every homogeneous bound. -/
+theorem exists_compact_rational_law (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hG : CommonBlocks G) (Q : Matrix V V ℚ)
+    (hQ : SupportedCorrelation G (fun u v => (Q u v : ℝ))) :
+    ∃ (p : V → Option (blocks G Finset.univ) → ℚ)
+      (w : blocks G Finset.univ → SmallMatching G → ℚ) (z : G.edgeSet → ℚ),
+      (∀ v c, 0 ≤ p v c) ∧ (∀ v, ∑ c, p v c = 1) ∧
+      (∀ B s, 0 ≤ w B s) ∧ (∀ B, ∑ s, w B s = 1) ∧
+      (∀ B s, w B s ≠ 0 → ∀ e ∈ s.val, edgeLeft G e ∈ B.val ∧ edgeRight G e ∈ B.val) ∧
+      (∀ e, ∃ B ∈ blocks G Finset.univ, edgeLeft G e ∈ B ∧ edgeRight G e ∈ B ∧
+        (z e : ℝ) = kappa (G.induce (B : Set V)) 2 * (Q (edgeLeft G e) (edgeRight G e) : ℝ) ^ 2) ∧
+      IsPoissonWeight (fun ω => keptEdges G ω.1 ω.2) (fun e => (z e : ℝ)) (tableWeight G p w) ∧
+      ∀ a : G.edgeSet → ℝ, (∀ e, 0 ≤ a e) → ∀ k : ℕ,
+        homogeneousMoment (fun ω => keptEdges G ω.1 ω.2) (tableWeight G p w) a k ≤
+          (∑ e, (z e : ℝ) * a e) ^ k / (k.factorial : ℝ) := by
+  exact exists_compact_law_of_eq G (blocks G Finset.univ) (blocks_eq G _) hG Q hQ
+
+/-- Size of the two tables: at most one block per edge, and at most `(|E| + 1)²` matchings with
+at most two edges. -/
+theorem compact_table_size (G : SimpleGraph V) [DecidableRel G.Adj] :
+    (blocks G (Finset.univ : Finset V)).card ≤ Fintype.card G.edgeSet ∧
+      Fintype.card (SmallMatching G) ≤ (Fintype.card G.edgeSet + 1) ^ 2 := by
+  constructor
+  · rw [blocks_eq]
+    exact GraphBlockEdgePartition.blocks_finset_card_le_edges G
+  · let : Fintype (CompactLawStatement.SmallMatching G) :=
+      inferInstanceAs (Fintype (SmallMatching G))
+    exact CompactLawStatement.card_smallMatching_le G
 
 /-! ### Appendix A: the gem -/
 

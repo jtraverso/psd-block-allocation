@@ -32,6 +32,9 @@ the unordered pair).
   `fullRetentionThreshold G`: the infimum of the exponents `r ≥ 2` with `kappa G r = 1`.
 * `blocks G S`: the blocks of `G` inside `S` (maximal vertex sets of size at least two with no
   separation of order at most one).
+* `PolynomialTime f`: a Turing machine of Mathlib's model computes `f` on words in time
+  polynomial in the input length; `encodeInstance`, `encodeSolution`, `encodeBook`,
+  `encodeBookSolution`: the binary encodings of the optimizer and of the book oracle.
 -/
 
 @[expose] public section
@@ -282,6 +285,148 @@ instance : DecidableRel path.Adj := fun i j =>
 /-- `G` is isomorphic to `K_{2,m}` for some `m ≥ 2`. -/
 def HasWidthTwoModel {V : Type*} (G : SimpleGraph V) : Prop :=
   ∃ m : ℕ, 2 ≤ m ∧ Nonempty (completeBipartiteGraph (Fin 2) (Fin m) ≃g G)
+
+/-! ## Binary encodings and polynomial time
+
+Words are lists of bits. `Turing.TM2ComputableInPolyTime` is Mathlib's notion: a machine with
+finitely many stacks, finitely many labels and finitely many internal states, and a polynomial
+`p` such that the machine halts on every input `x` with the stated output after at most
+`p (length x)` steps. -/
+
+/-- A function on words computed by one Turing machine of Mathlib's model in time polynomial in
+the length of the input word. All stack alphabets of the machine are finite. -/
+def PolynomialTime (f : List Bool → List Bool) : Prop :=
+  ∃ c : Turing.TM2ComputableInPolyTime (id : List Bool → List Bool) id f,
+    ∀ k : c.tm.K, Finite (c.tm.Γ k)
+
+/-- A pair of words: every bit `b` of `x` is written `1 b`, then a `0`, then `y`. -/
+def pairWord (x y : List Bool) : List Bool :=
+  x.flatMap (fun b => [true, b]) ++ [false] ++ y
+
+/-- An integer: the sign bit followed by the binary digits of the absolute value (least
+significant first). -/
+def encodeInt (z : ℤ) : List Bool := decide (z < 0) :: z.natAbs.bits
+
+/-- A rational number: its reduced numerator and its positive denominator, in binary. -/
+def encodeRat (q : ℚ) : List Bool := pairWord (encodeInt q.num) q.den.bits
+
+/-- A list of words: `1` followed by the pair of the first word and the remaining list; the empty
+list is the empty word. -/
+def encodeWords : List (List Bool) → List Bool
+  | [] => []
+  | x :: xs => true :: pairWord x (encodeWords xs)
+
+/-- A rational vector, as the list of its entries. -/
+def encodeVector {n : ℕ} (v : Fin n → ℚ) : List Bool :=
+  encodeWords (List.ofFn fun i => encodeRat (v i))
+
+/-- A rational square matrix, as the list of its rows. -/
+def encodeMatrix {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) : List Bool :=
+  encodeWords (List.ofFn fun i => encodeVector (A i))
+
+/-- The zero-one adjacency matrix. -/
+def adjacencyMatrix {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] :
+    Matrix (Fin n) (Fin n) ℚ :=
+  fun u v => if G.Adj u v then 1 else 0
+
+/-- The symmetric matrix of the edge weights, zero outside the edges. -/
+def weightMatrix {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (w : G.edgeSet → ℚ) :
+    Matrix (Fin n) (Fin n) ℚ :=
+  fun u v => if h : G.Adj u v then w ⟨s(u, v), G.mem_edgeSet.mpr h⟩ else 0
+
+/-- The input word of the optimizer: the graph and its rational edge weights. -/
+def encodeInstance {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
+    (w : G.edgeSet → ℚ) : List Bool :=
+  pairWord (encodeMatrix (adjacencyMatrix G)) (encodeMatrix (weightMatrix G w))
+
+/-- The output word of the optimizer: a rational value and a rational matrix. -/
+def encodeSolution {n : ℕ} (value : ℚ) (Q : Matrix (Fin n) (Fin n) ℚ) : List Bool :=
+  pairWord (encodeRat value) (encodeMatrix Q)
+
+/-- Every block of `G` is a book or a triangle-free graph. -/
+def BookOrTriangleFreeBlocks {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+    Prop :=
+  ∀ B ∈ blocks G Finset.univ,
+    (∃ a b, BookOn G B a b) ∨ (G.induce (B : Set V)).CliqueFree 3
+
+/-! ## The book oracle -/
+
+/-- The book objective `∑ a_i R_{xi}² + ∑ b_i R_{yi}² + c R_{xy}²`, with hubs `x = inl false`,
+`y = inl true` and leaves `inr i`. -/
+def bookObjective {m : ℕ} (a b : Fin m → ℝ) (c : ℝ)
+    (R : Matrix (Bool ⊕ Fin m) (Bool ⊕ Fin m) ℝ) : ℝ :=
+  (∑ i, a i * R (.inl false) (.inr i) ^ 2) + (∑ i, b i * R (.inl true) (.inr i) ^ 2) +
+    c * R (.inl false) (.inl true) ^ 2
+
+/-- The optimum `Φ_{B_m}(a, b, c)` over the supported correlations of the book with `m` leaves. -/
+def bookOptimum {m : ℕ} (a b : Fin m → ℝ) (c : ℝ) : ℝ :=
+  sSup (bookObjective a b c '' {R | SupportedCorrelation (bookGraph (ι := Fin m)) R})
+
+/-- `h(α, β, γ)`: the maximum of `α r + β s + γ t` over the `3 × 3` correlation matrices with
+off-diagonal entries `r, s, t`. -/
+def elliptopeSupport (α β γ : ℝ) : ℝ :=
+  sSup {v | ∃ r s t : ℝ, (!![1, r, s; r, 1, t; s, t, 1] : Matrix (Fin 3) (Fin 3) ℝ).PosSemidef ∧
+    v = α * r + β * s + γ * t}
+
+/-- The vector `a` followed by two zeros. -/
+def padZero {m : ℕ} (a : Fin m → ℝ) : Fin (m + 2) → ℝ := Fin.append a (fun _ : Fin 2 => 0)
+
+/-- The value of the coordinate pair `(i, j)` in formula (3.3). -/
+def pairValue {m : ℕ} (a b : Fin m → ℝ) (c : ℝ) (p : Fin (m + 2) × Fin (m + 2)) : ℝ :=
+  (padZero a p.1 + padZero a p.2 + padZero b p.1 + padZero b p.2 + c +
+    elliptopeSupport (padZero a p.1 - padZero a p.2) (padZero b p.1 - padZero b p.2) c) / 2
+
+/-- The input word of the book oracle: the two vectors of hub-leaf weights and the hub weight. -/
+def encodeBook {m : ℕ} (a b : Fin m → ℚ) (c : ℚ) : List Bool :=
+  pairWord (encodeVector a) (pairWord (encodeVector b) (encodeRat c))
+
+/-- The output word of the book oracle: the value, the square of the hub-hub entry and the two
+vectors of squares of the hub-leaf entries. -/
+def encodeBookSolution {m : ℕ} (value zxy : ℚ) (zx zy : Fin m → ℚ) : List Bool :=
+  pairWord (encodeRat value) (pairWord (encodeRat zxy)
+    (pairWord (encodeVector zx) (encodeVector zy)))
+
+/-! ## Compact rational laws -/
+
+section Compact
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+/-- Every block of `G` is a book, a pentagon, or `K_{2,m}` with `m ≥ 2`. -/
+def CommonBlocks (G : SimpleGraph V) : Prop :=
+  ∀ B ∈ blocks G Finset.univ, (∃ a b, BookOn G B a b) ∨
+    Nonempty (SimpleGraph.cycleGraph 5 ≃g G.induce (B : Set V)) ∨
+    HasWidthTwoModel (G.induce (B : Set V))
+
+/-- The matchings of `G` with at most two edges. -/
+def SmallMatching (G : SimpleGraph V) := {s : Finset G.edgeSet // IsMatching G s ∧ s.card ≤ 2}
+
+instance (G : SimpleGraph V) [DecidableRel G.Adj] : Fintype (SmallMatching G) :=
+  @Subtype.fintype _ (fun s => IsMatching G s ∧ s.card ≤ 2)
+    (fun _ => Classical.propDecidable _) _
+
+/-- The edges kept by the sampling rule: each vertex chooses a block or none (`χ`), each block
+has a small matching (`σ`), and an edge of the matching of `B` is kept when both endpoints have
+chosen `B`. -/
+def keptEdges (G : SimpleGraph V) [DecidableRel G.Adj]
+    (χ : V → Option (blocks G Finset.univ)) (σ : blocks G Finset.univ → SmallMatching G) :
+    Finset G.edgeSet :=
+  @Finset.filter _ (fun e => ∃ B, χ (edgeLeft G e) = some B ∧ χ (edgeRight G e) = some B ∧
+    e ∈ (σ B).val) (fun _ => Classical.propDecidable _) Finset.univ
+
+/-- The product weight of the two tables `p` and `w`. -/
+def tableWeight (G : SimpleGraph V) [DecidableRel G.Adj]
+    (p : V → Option (blocks G Finset.univ) → ℚ) (w : blocks G Finset.univ → SmallMatching G → ℚ)
+    (ω : (V → Option (blocks G Finset.univ)) × (blocks G Finset.univ → SmallMatching G)) : ℝ :=
+  (((∏ v, p v (ω.1 v)) * ∏ B, w B (ω.2 B) : ℚ) : ℝ)
+
+/-- The expected elementary symmetric polynomial of degree `k` of the numbers `a_e`, `e` in the
+random edge set. -/
+def homogeneousMoment {E Ω : Type*} [Fintype Ω] (states : Ω → Finset E) (weight : Ω → ℝ)
+    (a : E → ℝ) (k : ℕ) : ℝ :=
+  ∑ ω, weight ω * ∑ T ∈ (states ω).powersetCard k, ∏ e ∈ T, a e
+
+end Compact
 
 /-! ## Scalar functions -/
 

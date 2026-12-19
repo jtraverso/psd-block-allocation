@@ -33,6 +33,12 @@ name = "baranyai_factorization"
 git = "https://github.com/jtraverso/baranyai-theorem"
 rev = "0ff6d6f4005b0b68114e0b99e6d342742918b629"
 
+# Third-party code (OpenAI, Apache-2.0), not registered: a port of openai/math modules.
+[[require]]
+name = "openai_math_lean435"
+git = "https://github.com/jtraverso/openai-math-lean435.git"
+rev = "e68f684a8f4ee7429f8f74cdef28595029331a07"
+
 [[lean_lib]]
 name = "PSDBlockAllocation"
 globs = ["PSDBlockAllocation.+"]

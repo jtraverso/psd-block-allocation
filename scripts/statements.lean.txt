@@ -60,6 +60,19 @@ theorem universallyRational_iff_induced_blocks (G : SimpleGraph V) [DecidableRel
       ∀ B ∈ blocks G Finset.univ, UniversallyRational (G.induce (B : Set V)) := by
   sorry
 
+-- @thm heterogeneous_retention_iff
+/-- Theorem 2.8: for exponents `r_B ≥ 2` and factors `t_B ∈ [0, 1]` on the blocks, the vector
+`z_e = t_B |R_e|^{r_B}` (`B` the block of `e`) is Poisson-admissible for every supported
+correlation matrix `R` exactly when `t_B ≤ κ_{r_B}(G[B])` for every block `B`. -/
+theorem heterogeneous_retention_iff (G : SimpleGraph V) [DecidableRel G.Adj]
+    (r t : Finset V → ℝ) (hr : ∀ B ∈ blocks G Finset.univ, 2 ≤ r B)
+    (ht₀ : ∀ B ∈ blocks G Finset.univ, 0 ≤ t B) (ht₁ : ∀ B ∈ blocks G Finset.univ, t B ≤ 1) :
+    (∀ R : Matrix V V ℝ, SupportedCorrelation G R → ∀ z : G.edgeSet → ℝ,
+      (∀ B ∈ blocks G Finset.univ, ∀ e, edgeLeft G e ∈ B → edgeRight G e ∈ B →
+        z e = t B * poweredEdge G R (r B) e) → PoissonAdmissible G z) ↔
+      ∀ B ∈ blocks G Finset.univ, t B ≤ kappa (G.induce (B : Set V)) (r B) := by
+  sorry
+
 -- @thm kappa_eq_min_induced_blocks
 /-- Corollary 2.9: for `r ≥ 2` the retention constant is the minimum over the blocks. -/
 theorem kappa_eq_min_induced_blocks (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℝ)
@@ -133,6 +146,81 @@ theorem house_not_universallyRational : ¬ UniversallyRational house := by
 /-- Table 1: complete graphs `K_n` with `n ≥ 4` are not universally rational. -/
 theorem complete_not_universallyRational {n : ℕ} (hn : 4 ≤ n) :
     ¬ UniversallyRational (⊤ : SimpleGraph (Fin n)) := by
+  sorry
+
+/-! ### Section 3: the book oracle and the polynomial-time optimizer -/
+
+-- @thm book_formula
+/-- Proposition 3.2, formula (3.3): for all real coefficients and every `m ≥ 0`, the optimum of
+the book with `m` leaves is the largest of the values of the pairs `i < j` of the `m + 2`
+coordinates, and there are `(m + 2).choose 2` such pairs. -/
+theorem book_formula {m : ℕ} (a b : Fin m → ℝ) (c : ℝ) :
+    IsGreatest (pairValue a b c '' {p | p.1 < p.2}) (bookOptimum a b c) ∧
+      (Finset.univ.filter (fun p : Fin (m + 2) × Fin (m + 2) => p.1 < p.2)).card =
+        (m + 2).choose 2 := by
+  sorry
+
+-- @thm exists_polynomialTime_book_oracle
+/-- Proposition 3.2, rational input: one polynomial-time Turing machine computes, from the
+binary word of rational `a, b, c` with any number `m ≥ 0` of leaves, the optimum of the book and
+the rational squared edge entries of an optimal supported correlation matrix. -/
+theorem exists_polynomialTime_book_oracle :
+    ∃ f : List Bool → List Bool, PolynomialTime f ∧
+      ∀ (m : ℕ) (a b : Fin m → ℚ) (c : ℚ),
+        ∃ (value zxy : ℚ) (zx zy : Fin m → ℚ),
+          f (encodeBook a b c) = encodeBookSolution value zxy zx zy ∧
+          bookOptimum (fun i => (a i : ℝ)) (fun i => (b i : ℝ)) c = (value : ℝ) ∧
+          ∃ R : Matrix (Bool ⊕ Fin m) (Bool ⊕ Fin m) ℝ,
+            SupportedCorrelation bookGraph R ∧
+            R (.inl false) (.inl true) ^ 2 = (zxy : ℝ) ∧
+            (∀ i, R (.inl false) (.inr i) ^ 2 = (zx i : ℝ)) ∧
+            (∀ i, R (.inl true) (.inr i) ^ 2 = (zy i : ℝ)) ∧
+            bookObjective (fun i => (a i : ℝ)) (fun i => (b i : ℝ)) c R = (value : ℝ) := by
+  sorry
+
+-- @thm exists_polynomialTime_block_optimizer
+/-- Theorem 3.4: one polynomial-time Turing machine takes the binary word of a graph `G` on
+`Fin n` (any `n`) and of rational edge weights `w`. If every block of `G` is a book or
+triangle-free, it returns the word of the rational optimum `φ_G(w)` and of the rational matrix of
+the squared entries of a supported correlation matrix attaining it. Otherwise it returns the empty
+word. -/
+theorem exists_polynomialTime_block_optimizer :
+    ∃ f : List Bool → List Bool, PolynomialTime f ∧
+      ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (w : G.edgeSet → ℚ),
+        (BookOrTriangleFreeBlocks G →
+          ∃ (value : ℚ) (Q : Matrix (Fin n) (Fin n) ℚ),
+            f (encodeInstance G w) = encodeSolution value Q ∧
+            phi G (fun e => (w e : ℝ)) = (value : ℝ) ∧
+            ∃ R : Matrix (Fin n) (Fin n) ℝ,
+              SupportedCorrelation G R ∧ (∀ u v, R u v ^ 2 = (Q u v : ℝ)) ∧
+              objective G (fun e => (w e : ℝ)) R = (value : ℝ)) ∧
+        (¬ BookOrTriangleFreeBlocks G → f (encodeInstance G w) = []) := by
+  sorry
+
+-- @thm encodeSolution_ne_nil_and_injective
+/-- The output words of the optimizer are nonempty and determine the value and the matrix. -/
+theorem encodeSolution_ne_nil_and_injective {n : ℕ} :
+    (∀ (value : ℚ) (Q : Matrix (Fin n) (Fin n) ℚ), encodeSolution value Q ≠ []) ∧
+      Function.Injective (fun p : ℚ × Matrix (Fin n) (Fin n) ℚ => encodeSolution p.1 p.2) := by
+  sorry
+
+-- @thm encodeInstance_injective
+/-- The input word of the optimizer determines the number of vertices, the graph and the
+weights. -/
+theorem encodeInstance_injective {n m : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
+    (w : G.edgeSet → ℚ) (H : SimpleGraph (Fin m)) [DecidableRel H.Adj] (z : H.edgeSet → ℚ)
+    (h : encodeInstance G w = encodeInstance H z) :
+    ∃ hnm : n = m, (∀ u v, G.Adj u v ↔ H.Adj (Fin.cast hnm u) (Fin.cast hnm v)) ∧
+      ∀ u v, weightMatrix G w u v = weightMatrix H z (Fin.cast hnm u) (Fin.cast hnm v) := by
+  sorry
+
+-- @thm length_encodeInstance_le
+/-- The input word has length at most `12 (L + 6) n² + 6 n + 1` when the numerators and
+denominators of the weights have at most `L ≥ 1` binary digits. -/
+theorem length_encodeInstance_le {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
+    (w : G.edgeSet → ℚ) (L : ℕ) (hL : 1 ≤ L)
+    (hw : ∀ e, (w e).num.natAbs.size ≤ L ∧ (w e).den.size ≤ L) :
+    (encodeInstance G w).length ≤ 12 * (L + 6) * n ^ 2 + 6 * n + 1 := by
   sorry
 
 /-! ### Section 4: matching number two, books, the four-cycle, the pentagon, `K_{2,m}` -/
@@ -285,6 +373,39 @@ theorem kappa_eq_largest_clique (G : SimpleGraph V) [DecidableRel G.Adj]
 /-- The hypothesis `r ≥ 2` in Corollary 2.9 is needed: the path with two edges has `κ_r < 1`
 for `0 < r < 2`. -/
 theorem path_kappa_lt_one (r : ℝ) (hr0 : 0 < r) (hr2 : r < 2) : kappa path r < 1 := by
+  sorry
+
+/-! ### Section 5: compact rational laws -/
+
+-- @thm exists_compact_rational_law
+/-- Corollary 5.3 at `r = 2` and the compact rational description after it: if every block of `G`
+is a book, a pentagon or `K_{2,m}` with `m ≥ 2` and `Q` is a supported correlation matrix with
+rational entries, then there are rational tables `p` (the category of each vertex) and `w` (a law
+on matchings with at most two edges for each block, supported on the edges of the block) whose
+product law on kept edges has the marginals `κ_2(G[B]) Q_e²` (`B` the block of `e`), the Poisson
+product bound, and every homogeneous bound. -/
+theorem exists_compact_rational_law (G : SimpleGraph V) [DecidableRel G.Adj]
+    (hG : CommonBlocks G) (Q : Matrix V V ℚ)
+    (hQ : SupportedCorrelation G (fun u v => (Q u v : ℝ))) :
+    ∃ (p : V → Option (blocks G Finset.univ) → ℚ)
+      (w : blocks G Finset.univ → SmallMatching G → ℚ) (z : G.edgeSet → ℚ),
+      (∀ v c, 0 ≤ p v c) ∧ (∀ v, ∑ c, p v c = 1) ∧
+      (∀ B s, 0 ≤ w B s) ∧ (∀ B, ∑ s, w B s = 1) ∧
+      (∀ B s, w B s ≠ 0 → ∀ e ∈ s.val, edgeLeft G e ∈ B.val ∧ edgeRight G e ∈ B.val) ∧
+      (∀ e, ∃ B ∈ blocks G Finset.univ, edgeLeft G e ∈ B ∧ edgeRight G e ∈ B ∧
+        (z e : ℝ) = kappa (G.induce (B : Set V)) 2 * (Q (edgeLeft G e) (edgeRight G e) : ℝ) ^ 2) ∧
+      IsPoissonWeight (fun ω => keptEdges G ω.1 ω.2) (fun e => (z e : ℝ)) (tableWeight G p w) ∧
+      ∀ a : G.edgeSet → ℝ, (∀ e, 0 ≤ a e) → ∀ k : ℕ,
+        homogeneousMoment (fun ω => keptEdges G ω.1 ω.2) (tableWeight G p w) a k ≤
+          (∑ e, (z e : ℝ) * a e) ^ k / (k.factorial : ℝ) := by
+  sorry
+
+-- @thm compact_table_size
+/-- Size of the two tables: at most one block per edge, and at most `(|E| + 1)²` matchings with
+at most two edges. -/
+theorem compact_table_size (G : SimpleGraph V) [DecidableRel G.Adj] :
+    (blocks G (Finset.univ : Finset V)).card ≤ Fintype.card G.edgeSet ∧
+      Fintype.card (SmallMatching G) ≤ (Fintype.card G.edgeSet + 1) ^ 2 := by
   sorry
 
 /-! ### Appendix A: the gem -/

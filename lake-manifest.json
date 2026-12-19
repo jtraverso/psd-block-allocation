@@ -75,6 +75,18 @@
       "configFile": "lakefile.toml"
     },
     {
+      "url": "https://github.com/jtraverso/openai-math-lean435.git",
+      "type": "git",
+      "subDir": null,
+      "scope": "",
+      "rev": "e68f684a8f4ee7429f8f74cdef28595029331a07",
+      "name": "openai_math_lean435",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "e68f684a8f4ee7429f8f74cdef28595029331a07",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
       "url": "https://github.com/leanprover-community/plausible",
       "type": "git",
       "subDir": null,

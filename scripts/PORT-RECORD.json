@@ -1,11 +1,16 @@
 {
  "source": "jtraverso/lovasz-theta tag paper-iv-v1.0.1, preprints/PSD-QUADRATIC-IV/05_formalization/source/lean",
  "body": "text after the import block; identical up to the inserted `@[expose] public section` line and adjacent blank lines",
- "modules": 297,
+ "modules": 439,
  "manual_fixes": {
   "GraphPoissonThinning": "retentionWeight, retentionWeight_nonneg, retention_transform, retention_normalized, marker_product and retention_marginal deleted (registered in poisson-matchings); import of Poisson.Transport, open PoissonRoute, and module docstring adjusted",
   "ComputableBlockSchedule": "scheduleFromGraph: implicit arguments (G := G) (S := S) given explicitly to computeSchedule",
-  "HouseCoordinateMaximum": "added public import Mathlib.Analysis.Matrix.PosDef (previously reached through a private Mathlib import)"
+  "HouseCoordinateMaximum": "added public import Mathlib.Analysis.Matrix.PosDef (previously reached through a private Mathlib import)",
+  "BinaryPathFlow": "equal_computes made public (the module system forbids a private declaration in the exposed body of a public definition)",
+  "RationalExpressionMachine": "declarations that use LeanPool.BeyondBethe removed, module docstring and imports adjusted (TRIM in port_module_system.py)",
+  "RationalOracleMachine": "declarations that use LeanPool.BeyondBethe removed, module docstring and imports adjusted (TRIM in port_module_system.py)",
+  "BookPairGraphMachine": "declarations that use LeanPool.BeyondBethe removed, module docstring and imports adjusted (TRIM in port_module_system.py)",
+  "MaterializedScalingFlow": "declarations that use LeanPool.BeyondBethe removed, module docstring and imports adjusted (TRIM in port_module_system.py)"
  },
  "files": [
   {
@@ -127,6 +132,1030 @@
    ]
   },
   {
+   "module": "PSDBlockAllocation.BinaryAllocationDriver",
+   "source_module": "BinaryAllocationDriver",
+   "source_sha256_lf": "622b3afc0d54ee252e9f17d7cef443538c11af289e51d046fb065f2a8564417e",
+   "body_sha256_lf": "db11b0918a07b6831f93def52605aa3d60070ce9001a63db16a1bb2a884b2e3e",
+   "shipped_sha256_lf": "47065404ade0161dd2f98193b95976cb398c51c2801a2d67281e6da4c5b687d7",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryAllocationForward"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryAllocationForward"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryAllocationForward",
+   "source_module": "BinaryAllocationForward",
+   "source_sha256_lf": "deffdbe3091ce3674e7beedc6f979cecf9e772fee98aaf0f827665c4eca5bbc5",
+   "body_sha256_lf": "b03e1aada94bb6e54ba7a5a28f262ecc9d961e93800b060a5bfc1bcd83745bad",
+   "shipped_sha256_lf": "667cc86809468fb5512a3e762a2adfffe5d10271852a6897d0b5de74e3b0888a",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryAllocationStep",
+    "ConcreteAllocationUniformHeight"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryAllocationStep",
+    "PSDBlockAllocation.ConcreteAllocationUniformHeight"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryAllocationReplay",
+   "source_module": "BinaryAllocationReplay",
+   "source_sha256_lf": "e99b759c96d54adab425b845ec6de84d633aaa0b2ef131ea9c39a4d854522591",
+   "body_sha256_lf": "b3bea5f5cc1084bce49bb1ebc323f4a1b1f59580e057326f1c8f5c0ab7358e43",
+   "shipped_sha256_lf": "082d8ec573fe2422fc0c56dfb5c33af186b54c863be056258bc08b6e6761199a",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryGraphMask",
+    "MaterializedAllocationDriver"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryGraphMask",
+    "PSDBlockAllocation.MaterializedAllocationDriver"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryAllocationSquares",
+   "source_module": "BinaryAllocationSquares",
+   "source_sha256_lf": "1b0b1ba4e201b03a12cdc1885a80972efa3da0dd0d2842b8e24becfe2b3777c7",
+   "body_sha256_lf": "12d0a83f3cd8195ea3f09221acfdee12553987b5e9eda76bb40959377233e4d3",
+   "shipped_sha256_lf": "c14cc11a9f75b221f840bbd7978cbf4195a9c7fcc2c7a375e2807f710ce71cd5",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryAllocationDriver",
+    "BinaryMatrixTransform",
+    "MaterializedAllocationPayload"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryAllocationDriver",
+    "PSDBlockAllocation.BinaryMatrixTransform",
+    "PSDBlockAllocation.MaterializedAllocationPayload"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryAllocationStep",
+   "source_module": "BinaryAllocationStep",
+   "source_sha256_lf": "eecb027ff1a41730fcda78e1d4fd06b3286063e05eb65d78f9a1e5391f3a02b1",
+   "body_sha256_lf": "f18da49ff863adc24cb44642c4a4b0419a693221c83e6d5e5a577ff39bd160b5",
+   "shipped_sha256_lf": "ed17200363d3d6cd2f892437202dec2c2cfafbfc67c30c4a965e80ffd904b311",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryAllocationReplay",
+    "OAI.Combinatorics.KMedianRecovery.Encoding.Words"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryAllocationReplay",
+    "OAI.Combinatorics.KMedianRecovery.Encoding.Words"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryBlockEnumeration",
+   "source_module": "BinaryBlockEnumeration",
+   "source_sha256_lf": "398a20c6611ae69733d5a9996dd64994bb6f1c1ab2d7436def06eefc6c1f18d6",
+   "body_sha256_lf": "4ae8a4f4372a7ba6ebd9cb53f24153c0b266e1cde21d470b2793d610f1ebda1b",
+   "shipped_sha256_lf": "ef4e02fbff6c69a6834d0d14e5de2a2b0b2260dc536256f385103623e9d39745",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryBlockInseparability",
+    "BinaryGraphQuery",
+    "BinaryWordLists",
+    "ListBlockSchedule"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryBlockInseparability",
+    "PSDBlockAllocation.BinaryGraphQuery",
+    "PSDBlockAllocation.BinaryWordLists",
+    "PSDBlockAllocation.ListBlockSchedule"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryBlockInseparability",
+   "source_module": "BinaryBlockInseparability",
+   "source_sha256_lf": "34afe52bd5ed3cf6f69150fabe085a197c072846334c01894e4990317d46d1b1",
+   "body_sha256_lf": "7b53fbfc97dad739e09a07ef2f2058779242c85709358eadebf264e09c3cda6b",
+   "shipped_sha256_lf": "a77be81e5dda32f8bd4f6043bbb62c34baada78b8c7ab4d619843069f1a905bb",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryGraphMask",
+    "BinaryGraphConnectivity",
+    "GraphMaskedConnectivity",
+    "ComputableBlockEnumeration"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryGraphMask",
+    "PSDBlockAllocation.BinaryGraphConnectivity",
+    "PSDBlockAllocation.GraphMaskedConnectivity",
+    "PSDBlockAllocation.ComputableBlockEnumeration"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryBookCandidates",
+   "source_module": "BinaryBookCandidates",
+   "source_sha256_lf": "71185cc7f08888ee240a378a2f16c07e1834f95b59305b3acd96aaa43143d450",
+   "body_sha256_lf": "7468563f7695782710584b2ca64643296fda3ce9d1b1ec31ddeb9aedd2208484",
+   "shipped_sha256_lf": "b67ad39a0a449a955a44ff5f5903b7d3c812da8e5d6e11b353042e3957621548",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryFiniteMasks",
+    "BinaryWordProduct",
+    "BinaryWordFilter",
+    "ConcreteBookState"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryFiniteMasks",
+    "PSDBlockAllocation.BinaryWordProduct",
+    "PSDBlockAllocation.BinaryWordFilter",
+    "PSDBlockAllocation.ConcreteBookState"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryBookGraphInput",
+   "source_module": "BinaryBookGraphInput",
+   "source_sha256_lf": "6a535c2fcb7a54742c1603c8a10040048a2a977624652a25d7c5d8c16b6c703a",
+   "body_sha256_lf": "4906f5cfe08cee41ca7a8b20ca843dc496f875f4eff768a4cb4fd16d7c5d8e82",
+   "shipped_sha256_lf": "f5814fa983a768d77a4414b8076d0c79ea3fefdcc10d3b08d1e49d0eb489d290",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryGraphQuery",
+    "BinaryBookPair",
+    "BookPaddedWeights"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryGraphQuery",
+    "PSDBlockAllocation.BinaryBookPair",
+    "PSDBlockAllocation.BookPaddedWeights"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryBookHubs",
+   "source_module": "BinaryBookHubs",
+   "source_sha256_lf": "8f2ece720b8b6346522690c53aaae9245576a78de527ac8cd5b42c2dfca71980",
+   "body_sha256_lf": "4846e092199ee2e6d2e73112c43729607fbe6132008e3a703cb68cdc064eaf64",
+   "shipped_sha256_lf": "f1760f88611f39cf8826afe9de2314c547e2f71718bbba01e09c2536b9980fa7",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryGraphRecognition",
+    "BinaryWordProduct"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryGraphRecognition",
+    "PSDBlockAllocation.BinaryWordProduct"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryBookMatrix",
+   "source_module": "BinaryBookMatrix",
+   "source_sha256_lf": "09c2e181307d4452668377ed08e0d60b308d40933692c1192e702d33cc53a72f",
+   "body_sha256_lf": "b06e4ed5e1c5a95f2212609760f80e75b1cfe15e17c095a5f7a1fc89034df526",
+   "shipped_sha256_lf": "e4f5ab42912c4d4529eff7f85c43b614ca6cf269c72c3ba9adcc1f24fd95179d",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryBookRecord",
+    "BinaryBookGraphInput",
+    "BinaryMatrixTransform",
+    "BookOutputTransport",
+    "BinaryPayloadDecode"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryBookRecord",
+    "PSDBlockAllocation.BinaryBookGraphInput",
+    "PSDBlockAllocation.BinaryMatrixTransform",
+    "PSDBlockAllocation.BookOutputTransport",
+    "PSDBlockAllocation.BinaryPayloadDecode"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryBookOutput",
+   "source_module": "BinaryBookOutput",
+   "source_sha256_lf": "26a7c005e316eb6c0085706a2fb9bcfe95a39e7183cc05496d8654b547669f6e",
+   "body_sha256_lf": "f263e31e7c3c1ccae35582ceb02a9809ae6e2a77adc72372d681cd5ce91e86e5",
+   "shipped_sha256_lf": "22b086fe1afd184da5bd6b599ce8699df475203293092e409e706c83dfa958a2",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryBookMatrix",
+    "BinaryBookScores"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryBookMatrix",
+    "PSDBlockAllocation.BinaryBookScores"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryBookPadded",
+   "source_module": "BinaryBookPadded",
+   "source_sha256_lf": "0fb8f26a9e6784b8c0cd298a8466b70b28d9415f4fd868e52927e67e1c758cac",
+   "body_sha256_lf": "e2c7a605aad04fd4799acb497415b1e7d190afc2e8ec471a70b48399fdba7a38",
+   "shipped_sha256_lf": "0a21c870134775df140121be7974f57f4c8befebaed5e062b76818416435e451",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryBookPair",
+    "BookMaximumRealization"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryBookPair",
+    "PSDBlockAllocation.BookMaximumRealization"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryBookPair",
+   "source_module": "BinaryBookPair",
+   "source_sha256_lf": "9c19e4f83b9f099250a5e4b7a5dc24a80d3914d93575e43efc3f600d71b0599d",
+   "body_sha256_lf": "88d808f2cfa77e356dde495bda1b56eb5d5dff7a20bde4e887f52922318b1fb2",
+   "shipped_sha256_lf": "3a4656bb45ce5d9c826278eb7d26046e042eb86989d49907e825368888a33f10",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryRationalExpressions",
+    "BinaryRationalArgmax",
+    "BinaryWordLists",
+    "RationalMaximizingPair"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryRationalExpressions",
+    "PSDBlockAllocation.BinaryRationalArgmax",
+    "PSDBlockAllocation.BinaryWordLists",
+    "PSDBlockAllocation.RationalMaximizingPair"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryBookRecord",
+   "source_module": "BinaryBookRecord",
+   "source_sha256_lf": "0331d61ca6a5863ffdbdf0f6dc3c45da3af2e9306ee96747b4067f04b09b6aa4",
+   "body_sha256_lf": "f62a2dfcb79ec26089edeafc7eb052beb2559e48875f5a753895746c2ce94ff1",
+   "shipped_sha256_lf": "5de1f20f2840c34cde14916b5ce750c39c5e89f1a7b3d53fc5210f7ebf032679",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryBookPadded",
+    "BinaryFiniteBool"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryBookPadded",
+    "PSDBlockAllocation.BinaryFiniteBool"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryBookScores",
+   "source_module": "BinaryBookScores",
+   "source_sha256_lf": "01e1a923678513167f8b3cb8e4a22f229e4d69c41188557e2cccb1c5b8fbc355",
+   "body_sha256_lf": "0c98c876ce8206249757180a463441efce9b220c184423e7ed032755ccaf5094",
+   "shipped_sha256_lf": "c3bffddcf6f306930f0c2f914722844f458318339891af017b124d443726d381",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryBookValue",
+    "BinaryBookCandidates"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryBookValue",
+    "PSDBlockAllocation.BinaryBookCandidates"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryBookSelection",
+   "source_module": "BinaryBookSelection",
+   "source_sha256_lf": "58848b3150c58bf3673dfe4ef7198984bde82cce999226f866fde9f5fdc0c2f9",
+   "body_sha256_lf": "0891295f310660a2eedea7a3b11012693d1b7d394ddec1727bcd0794d8ec3b89",
+   "shipped_sha256_lf": "432d67cc7e160ed75fb5f7bfab1ccc2e35d9c6dda8d5dd26434090174b1c75ed",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryBookScores",
+    "ConstructiveAllocationDP"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryBookScores",
+    "PSDBlockAllocation.ConstructiveAllocationDP"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryBookValue",
+   "source_module": "BinaryBookValue",
+   "source_sha256_lf": "cedd606f237c42d0fa5a838b99b6fb2883ea28d39de0841e32a6cf21f7522ea9",
+   "body_sha256_lf": "ad3edb2bbf79a77c53fa33e73389b6a0e23f68cd544acd31f1c3bdf3fdbb4421",
+   "shipped_sha256_lf": "323fbb03a324243e01c93bd44125952dda768293cab43af43930fbf6c67cf9ae",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryBookPadded",
+    "BinaryBookGraphInput"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryBookPadded",
+    "PSDBlockAllocation.BinaryBookGraphInput"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryCapacityScaling",
+   "source_module": "BinaryCapacityScaling",
+   "source_sha256_lf": "89a53546b633818856b8bee4d8d5b52d170b2995a2861b1b6da4900c9ea8a2c4",
+   "body_sha256_lf": "e4148da51771d559d3fc31aeb1fd25260eb68b3c6670bc66b0a2e64188f5fa36",
+   "shipped_sha256_lf": "7b09b716ac4f84d6fb7b8ef07124e1ccd3d612435cb692c87fbc45d3ab880ea3",
+   "body_identical": true,
+   "imports_old": [
+    "OAI.Computability.MatchingCount.UnitMincut",
+    "Mathlib.Data.Nat.Size"
+   ],
+   "imports_new": [
+    "OAI.Computability.MatchingCount.UnitMincut",
+    "Mathlib.Data.Nat.Size"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryConcreteMatching",
+   "source_module": "BinaryConcreteMatching",
+   "source_sha256_lf": "412378bef3819f7149bfe4aef9dec48b05b0892b9eff9e3522e979b49e9c3068",
+   "body_sha256_lf": "72ac253de1b2836ea29bd6634f806b79c04f0b9cae6b9a3bad8a5ed354e1a37a",
+   "shipped_sha256_lf": "276f9125f672c254fa19c177fdee01ee23e55c092ea25fe23e917fc684b33cf7",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryRationalMatching",
+    "BinaryConcreteMatchingDecision"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryRationalMatching",
+    "PSDBlockAllocation.BinaryConcreteMatchingDecision"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryConcreteMatchingDecision",
+   "source_module": "BinaryConcreteMatchingDecision",
+   "source_sha256_lf": "ac465581291ef6ca9237a58d5fcd9a2f06c98d4b2a9ba93a5bff496b35ce3bf2",
+   "body_sha256_lf": "76c2179b30910faec0533ba2a827ce556b1e716a8d2600826997f697da685eac",
+   "shipped_sha256_lf": "2d0b4ad14571236b2976b5d87caea9598f0b40ec87746482073d58c0e3aa1987",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryOptionalLift",
+    "BinaryMatchingSeparator"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryOptionalLift",
+    "PSDBlockAllocation.BinaryMatchingSeparator"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryContextMaximum",
+   "source_module": "BinaryContextMaximum",
+   "source_sha256_lf": "14266db1ee29d2819421d22e9a0c85c19e693b3c6e73140e07bfb732d1f32c74",
+   "body_sha256_lf": "860fcf33544f3d7904538a09bbcf4b900bab015df2f049d8259add743ccc8f1a",
+   "shipped_sha256_lf": "fdfe7774a691d2ff26246f4136c68741d7b3ac5508251e9a4ec84246d20a1b84",
+   "body_identical": true,
+   "imports_old": [
+    "OAI.Combinatorics.KMedianRecovery.Encoding.OptionEncode"
+   ],
+   "imports_new": [
+    "OAI.Combinatorics.KMedianRecovery.Encoding.OptionEncode"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryCutCapacity",
+   "source_module": "BinaryCutCapacity",
+   "source_sha256_lf": "f2aba30a7f5f69fd766b0de242aa2b9bf0362ec7b742f551851d0231e12eac8c",
+   "body_sha256_lf": "7bfe96c7ac00d84ebf39b2514adf91306afe60719097c5f2a607d9ae84fe451b",
+   "shipped_sha256_lf": "2d68d0f944ef6e2b6991b088a33b61c11d03fd374c7aecb4a8fe8fd257b1dd56",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryMatrixTransform",
+    "BinaryGraphMask",
+    "BinaryCapacityScaling"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryMatrixTransform",
+    "PSDBlockAllocation.BinaryGraphMask",
+    "PSDBlockAllocation.BinaryCapacityScaling"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryCutContraction",
+   "source_module": "BinaryCutContraction",
+   "source_sha256_lf": "dbac2e828c603c4d79c12c52f453b08580443e3589be1322350b1f7ef486efeb",
+   "body_sha256_lf": "d9fd70c84c03e2b994c6d7b20ac61e9fd69998368c463a59e04b3dcf982cd19b",
+   "shipped_sha256_lf": "95354a857a9dcff69f82edd2f8e06c42bdb425ebca6ca9962ccc9891090bcca6",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryCutCapacity",
+    "BinaryGraphMaskOps"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryCutCapacity",
+    "PSDBlockAllocation.BinaryGraphMaskOps"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryFiniteBool",
+   "source_module": "BinaryFiniteBool",
+   "source_sha256_lf": "799d46b37d2e46637d98334118aa7eece14984122e409f0f0e4c720b54397ff9",
+   "body_sha256_lf": "c996ef93e9c777b8d38670422717a682e2a781899c89fbf3bfa2d76608dbc73d",
+   "shipped_sha256_lf": "ec323f67a84c5daac86088f1890620952da446cb0fe463eb3ae5655aa49ab645",
+   "body_identical": true,
+   "imports_old": [
+    "OAI.Combinatorics.KMedianRecovery.Encoding.OptionEncode"
+   ],
+   "imports_new": [
+    "OAI.Combinatorics.KMedianRecovery.Encoding.OptionEncode"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryFiniteMasks",
+   "source_module": "BinaryFiniteMasks",
+   "source_sha256_lf": "b6d1e5c334423cb5da2b2d5977e1fff78859daa100b9a341c8c2cb1cd27717f6",
+   "body_sha256_lf": "7f6449bc5f3ed4ba1dd5c54bab54dd5be2b16b1f6382ffd6689d66a07daf7804",
+   "shipped_sha256_lf": "a37bbe3c9645042e605246b62c7394ad58a4a6b5044545b1b58ad154ea3b8d9d",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryGraphMask",
+    "BinaryWordLists",
+    "Mathlib.Data.Finset.Sort"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryGraphMask",
+    "PSDBlockAllocation.BinaryWordLists",
+    "Mathlib.Data.Finset.Sort"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryFlowAugment",
+   "source_module": "BinaryFlowAugment",
+   "source_sha256_lf": "7bead0c959cb6f3b89d6a2b60da7a19e7401744df3f2ac984528ee13933c1930",
+   "body_sha256_lf": "35aac3571df7a2cb50af05595c124a6505bf10298b0d99b73c84381221de25bc",
+   "shipped_sha256_lf": "2cfcb33f50116fa8d9926d086c422445d3f2350637ad0e46e3d311c8646126f5",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryResidualIteration",
+    "BinaryPathFlow"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryResidualIteration",
+    "PSDBlockAllocation.BinaryPathFlow"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryFlowWarm",
+   "source_module": "BinaryFlowWarm",
+   "source_sha256_lf": "0afbba4ff1be068873b96473c5aaaa190a65a14739ca9595dd84f6c28b898e6b",
+   "body_sha256_lf": "df9e2ac30f0b5388381e2072506b1d3485e580937a8d856eed1b1d1ca3e71c54",
+   "shipped_sha256_lf": "4e06139a58441778dba7f1a44027e8faca882ecc8c4614cdbbbdceaf6f754d4e",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryFlowAugment",
+    "MaterializedFlowStorage"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryFlowAugment",
+    "PSDBlockAllocation.MaterializedFlowStorage"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryGlobalAllocation",
+   "source_module": "BinaryGlobalAllocation",
+   "source_sha256_lf": "977c043483afe02991bf2aa059fd9c74e18d0927facaa1e45a2e0d6cf8791c27",
+   "body_sha256_lf": "f599ad68dd20c8d993320e24e02efd45893c60e0396074cfdd9d645465ff64c3",
+   "shipped_sha256_lf": "c78f6c02c1cddf185ff96841ad7cdc4b9d18ac52ea56a245085f7eda06338c01",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryAllocationSquares",
+    "BinaryListSchedule",
+    "BookPaddedWeights"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryAllocationSquares",
+    "PSDBlockAllocation.BinaryListSchedule",
+    "PSDBlockAllocation.BookPaddedWeights"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryGraphClassRecognition",
+   "source_module": "BinaryGraphClassRecognition",
+   "source_sha256_lf": "a891fa0551d25017e709a76baf10a7fdb9e31a5efbc3f87c2ba25cecbd030563",
+   "body_sha256_lf": "7411fb70395f77a2779e2658ddb025f52a4e52fe4af97cfae83d3c7d45766621",
+   "shipped_sha256_lf": "6c34a30c4053f9c8006e226aac1b6b7144f57eabce213a5888369f24855fd5af",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryBlockEnumeration",
+    "BinaryGraphRecognition",
+    "GraphClassAlgorithm"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryBlockEnumeration",
+    "PSDBlockAllocation.BinaryGraphRecognition",
+    "PSDBlockAllocation.GraphClassAlgorithm"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryGraphConnectivity",
+   "source_module": "BinaryGraphConnectivity",
+   "source_sha256_lf": "ae1753a3c22bd33905d3f63cdeb8fd76618006c50761aa72738619cce63d69ec",
+   "body_sha256_lf": "0a5072ab987e2b43d14fcd4ea807c7b75ca71568bcbcf28d2cc4eff16b96fc47",
+   "shipped_sha256_lf": "080e7a0867a34b2e47e34b2d7027fb53c38a98b0a1059a2945f1c935080f1019",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryResidualIteration",
+    "GraphResidualConnectivity"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryResidualIteration",
+    "PSDBlockAllocation.GraphResidualConnectivity"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryGraphMask",
+   "source_module": "BinaryGraphMask",
+   "source_sha256_lf": "32389a4e8a89902e087cac737692859407e2f44dad953874d83a9d4feb8b30e1",
+   "body_sha256_lf": "50c9a335478540d78c478174109822af638e35dcc1d39833547a6f5e3c1b21bb",
+   "shipped_sha256_lf": "e8932629f0016006522c61a9023cc474bce19938dd10e1ac9065f1bc22c9d212",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryFiniteBool",
+    "GraphResidualConnectivity",
+    "GraphBlockGraphs"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryFiniteBool",
+    "PSDBlockAllocation.GraphResidualConnectivity",
+    "PSDBlockAllocation.GraphBlockGraphs"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryGraphMaskOps",
+   "source_module": "BinaryGraphMaskOps",
+   "source_sha256_lf": "f437c4ea5cd22cb80b74b4c2e1931bc6f0b9e062738812c6994031a6ff1c5e78",
+   "body_sha256_lf": "105814b5804cf1aefaa189d87a03298f9f136ea0933f5aee147693798a773384",
+   "shipped_sha256_lf": "6b49b34b187746aa06f8daee6bb2beb72434a2034ac0753b15394b61cd15b2ec",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryGraphMask",
+    "BinaryWordLists",
+    "BinaryOddMincut",
+    "OAI.Combinatorics.KMedianRecovery.Branching.CopyComputes"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryGraphMask",
+    "PSDBlockAllocation.BinaryWordLists",
+    "PSDBlockAllocation.BinaryOddMincut",
+    "OAI.Combinatorics.KMedianRecovery.Branching.CopyComputes"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryGraphOptimizer",
+   "source_module": "BinaryGraphOptimizer",
+   "source_sha256_lf": "565a3635030b72931b5fc1e3d2d93862d7f813809a770f2bf47c6a6cff01e4ce",
+   "body_sha256_lf": "b05773f11fac3501226cc5bb45c6f6a83a64592b7498996cf16af59a9ad160ee",
+   "shipped_sha256_lf": "287be6dc5c7a5a4f78ee43462fdf01919507bdd2268bc3ab9506450735f96280",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryGlobalAllocation",
+    "BinaryLocalSemantics",
+    "BinaryTriangleOracle",
+    "BinaryGraphClassRecognition"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryGlobalAllocation",
+    "PSDBlockAllocation.BinaryLocalSemantics",
+    "PSDBlockAllocation.BinaryTriangleOracle",
+    "PSDBlockAllocation.BinaryGraphClassRecognition"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryGraphQuery",
+   "source_module": "BinaryGraphQuery",
+   "source_sha256_lf": "35497ea3d25249f98ac389cec569b1a0c4292bad3671cc0486c115d5fc6524d8",
+   "body_sha256_lf": "f78a30297d1c174febe34b78b427475d816d15a70ea632f9d15f826ddc6e8e8b",
+   "shipped_sha256_lf": "bb51ef14c8c4be1d6cc528fd1613004a7c9d3254f91958da8c18957f4840b1a0",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryGraphMask",
+    "OAI.Combinatorics.KMedianRecovery.Encoding.Words"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryGraphMask",
+    "OAI.Combinatorics.KMedianRecovery.Encoding.Words"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryGraphRecognition",
+   "source_module": "BinaryGraphRecognition",
+   "source_sha256_lf": "f965ba7cbba26e219678edce5cfe3479d44761958274715adbadc32342e17e14",
+   "body_sha256_lf": "552711c981aaf94996e0ba5f159e737daf2cf79100c57c0f70f96c5816a77185",
+   "shipped_sha256_lf": "d5d44289ccda8c8ec3adf08cd012724147c37519c578aef0e44f57c894c4e1d3",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryGraphQuery",
+    "GraphLocalRecognition"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryGraphQuery",
+    "PSDBlockAllocation.GraphLocalRecognition"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryListSchedule",
+   "source_module": "BinaryListSchedule",
+   "source_sha256_lf": "4bee24898017e4d6cca692daca1794d6c41144b55dc3c157bff9bd4882da2c11",
+   "body_sha256_lf": "4bc2ad95c30891dd70993b801ffcc4f3d301608fbf793cf42adc132d257fff07",
+   "shipped_sha256_lf": "30821a2ee54d32962b904b7501b90a7b21429edb928e282e80bc72814bfa05a8",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryBlockEnumeration",
+    "BinaryResidualIteration"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryBlockEnumeration",
+    "PSDBlockAllocation.BinaryResidualIteration"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryLocalDispatch",
+   "source_module": "BinaryLocalDispatch",
+   "source_sha256_lf": "e0ab5ee0b4e5684acf80b19c78899ce0b84a8693529cbe78feb1c10792bc136f",
+   "body_sha256_lf": "7cacd9045670e0aca3f52a992b327f068a688c6a81c1414b33bd798e09a7704c",
+   "shipped_sha256_lf": "30a1c9d32e3f0c926dbce585bbbb6bc22d03fac8399536d6f92b1c4b42c119d4",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryBookHubs",
+    "BinaryBookSelection",
+    "BinaryBookOutput",
+    "BinaryAllocationSquares",
+    "BinaryPayloadDecode"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryBookHubs",
+    "PSDBlockAllocation.BinaryBookSelection",
+    "PSDBlockAllocation.BinaryBookOutput",
+    "PSDBlockAllocation.BinaryAllocationSquares",
+    "PSDBlockAllocation.BinaryPayloadDecode"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryLocalSemantics",
+   "source_module": "BinaryLocalSemantics",
+   "source_sha256_lf": "aff7f6cee4c8ffa2cfaea23084bb14c7179bed42af3ee56cfcda24b47c2e19a2",
+   "body_sha256_lf": "02857da2bf49fbd6aea2f8e87f050ac8630047f914194b44e574edb2e74bb1a8",
+   "shipped_sha256_lf": "3b222e386ab0db2e708463739168b33286e864b390f01e5756e26319ac738450",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryLocalDispatch",
+    "GraphClassAlgorithm"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryLocalDispatch",
+    "PSDBlockAllocation.GraphClassAlgorithm"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryMatchingBasicRows",
+   "source_module": "BinaryMatchingBasicRows",
+   "source_sha256_lf": "8bb35121851a33ce90770686e5e98bff835ccb41f574feb8bc356d7ca92e91f5",
+   "body_sha256_lf": "f1ccdac843ffaf40e62ede08cb40f074f7a32f97fa709b2fc44d345f0f1d31c3",
+   "shipped_sha256_lf": "8114af0973efeac32d2d4d38ff6aac46d10ed88f12d404bd843000da719aa99b",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryMatchingRows",
+    "BinaryWordLists"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryMatchingRows",
+    "PSDBlockAllocation.BinaryWordLists"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryMatchingContext",
+   "source_module": "BinaryMatchingContext",
+   "source_sha256_lf": "5c8490330277adac945f98c29c64022c9f91ee0f8410538237ed72e462848c73",
+   "body_sha256_lf": "3836cad7aadfcfb6e497c0952194e1333ddfc438d86c19ad3d7906524e1a92db",
+   "shipped_sha256_lf": "1fc3d7c818765fe9fbea87398789f79162a9199b7ee68aab133a199fb0a95b1c",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryPairCoordinates",
+    "MatchingSeparationRows"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryPairCoordinates",
+    "PSDBlockAllocation.MatchingSeparationRows"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryMatchingMask",
+   "source_module": "BinaryMatchingMask",
+   "source_sha256_lf": "3f26a5008751f200ed22d0c48618f7f7178fb498103e2a976e810a3898de88c6",
+   "body_sha256_lf": "375cf1dbf49cbc455abdd5ca8b80c2bb31467d00866f162679df2d17f98822fc",
+   "shipped_sha256_lf": "1bdc34acef1c904c94996072d126cdc0d1fd004cd57a78f3866b06aca79e6b13",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryOptionalEncoding",
+    "BinaryFiniteBool",
+    "BinaryMatrixTransform"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryOptionalEncoding",
+    "PSDBlockAllocation.BinaryFiniteBool",
+    "PSDBlockAllocation.BinaryMatrixTransform"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryMatchingRows",
+   "source_module": "BinaryMatchingRows",
+   "source_sha256_lf": "77ecebd62f9fde73794d9a2cec623d37a3f2ba95597527f0fbf208a7993a00f9",
+   "body_sha256_lf": "8dc4921cb563b4f2b398239cc012b48fedd609c54878c054706f781c440a843e",
+   "shipped_sha256_lf": "d729818c8f10d84f2e8d7d5b5ef2de5a896d8f425bf3f1b0633373b11fe81f5c",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryMatchingContext",
+    "BinaryGraphMask"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryMatchingContext",
+    "PSDBlockAllocation.BinaryGraphMask"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryMatchingSeparator",
+   "source_module": "BinaryMatchingSeparator",
+   "source_sha256_lf": "1df6b2002dff6a29d75c9227c372808f27ef239dc90af945edb35ef023768362",
+   "body_sha256_lf": "d4ac57624803b88a809603bf138a7bda4849770894fcce0447ccd6301413a3e6",
+   "shipped_sha256_lf": "f8a3f9fb858e45a44a59dec6e7e005f45017e020b828b91e0bda0667bb8730b4",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryMatchingBasicRows",
+    "BinaryPairMatrix",
+    "BinaryRationalOddSeparator"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryMatchingBasicRows",
+    "PSDBlockAllocation.BinaryPairMatrix",
+    "PSDBlockAllocation.BinaryRationalOddSeparator"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryMatrixIncidence",
+   "source_module": "BinaryMatrixIncidence",
+   "source_sha256_lf": "761f3a59ecc4ee8347685ce16ff4a731ee4cdfdb2851876f214b59a54fe65841",
+   "body_sha256_lf": "264f44632036c19f4428d5e60d23afaddf78fceefe6705e01f687c83f18ad848",
+   "shipped_sha256_lf": "49fd884f0e75f3661c1776ef0374c64bbc9dfdacd67cfb076c36840847c0ff30",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryMatrixTransform",
+    "BinaryFiniteMasks",
+    "OAI.Combinatorics.KMedianRecovery.Encoding.Words"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryMatrixTransform",
+    "PSDBlockAllocation.BinaryFiniteMasks",
+    "OAI.Combinatorics.KMedianRecovery.Encoding.Words"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryMatrixTransform",
+   "source_module": "BinaryMatrixTransform",
+   "source_sha256_lf": "9888416ffdb324d3e95ea88da351129420fb30861cb7d9d35bebd73afa2f749b",
+   "body_sha256_lf": "109ddc7ab11cab9eb6f7fab08de50e64d77eaa065b8b1482bcdbbd327965e84c",
+   "shipped_sha256_lf": "4948b61928f39b7b80fa67a506e9e67b6d36a95d36ab1383114e38fa1ad733d0",
+   "body_identical": true,
+   "imports_old": [
+    "OAI.Combinatorics.KMedianRecovery.Encoding.OptionEncode"
+   ],
+   "imports_new": [
+    "OAI.Combinatorics.KMedianRecovery.Encoding.OptionEncode"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryMinCut",
+   "source_module": "BinaryMinCut",
+   "source_sha256_lf": "b88f73cc376c31612484f449a6fad776e79fd3b5fe423307dceb739c66cf157c",
+   "body_sha256_lf": "2cd5e954b614a340c1b809366c882c09294404b284293e741280da928cd09508",
+   "shipped_sha256_lf": "944d7ac4a7065dd5c469c84a3c36311e4c3bd88953a7f1a8aef3a5aa57b7a1d4",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryScalingMachine",
+    "BinaryGraphMask"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryScalingMachine",
+    "PSDBlockAllocation.BinaryGraphMask"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryOddCallbacks",
+   "source_module": "BinaryOddCallbacks",
+   "source_sha256_lf": "24c4110dba07e274fedf8c0129c911bac6942fab60170493912e127b07ba219c",
+   "body_sha256_lf": "f057f5499c94d381ed370326935e4d94bdbca0a142ba77748b85733bc50f66db",
+   "shipped_sha256_lf": "3033e6fa5ab355803b041115f301be375b88074ef01113198a7438a771b3efc5",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryTerminalCutMachine",
+    "BinaryCutContraction",
+    "BinaryOddRecursion",
+    "BinaryRecursiveMachine"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryTerminalCutMachine",
+    "PSDBlockAllocation.BinaryCutContraction",
+    "PSDBlockAllocation.BinaryOddRecursion",
+    "PSDBlockAllocation.BinaryRecursiveMachine"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryOddMachine",
+   "source_module": "BinaryOddMachine",
+   "source_sha256_lf": "291203b89c54fcc35dbac8da026606de6b3b92225a5f3372bbf80932008bc349",
+   "body_sha256_lf": "48328d13096fa5fc6079a6a7efdd615b0d8fd37ba001184039a21122a6dcf66d",
+   "shipped_sha256_lf": "8d2ecb2ffaf8392e08b3511af7791471913797cb23b4d37418c37ac8cf5cb177",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryOddCallbacks"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryOddCallbacks"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryOddMincut",
+   "source_module": "BinaryOddMincut",
+   "source_sha256_lf": "ef27948617ad9daaeb819b3c7aa783111e1bb57f913a1982c991703edcfe2522",
+   "body_sha256_lf": "2b08e4a0d0d72d153217045ee1a474b03553ff657aef0bd39c368273af8f7ebe",
+   "shipped_sha256_lf": "5d45962ba1592fe01dd18bc91d30dbd28e1ef02c7deeaebd3fa72d2c471f61bd",
+   "body_identical": true,
+   "imports_old": [
+    "OAI.Computability.MatchingCount.OddCutUncross",
+    "BinaryTerminalMincut"
+   ],
+   "imports_new": [
+    "OAI.Computability.MatchingCount.OddCutUncross",
+    "PSDBlockAllocation.BinaryTerminalMincut"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryOddRecursion",
+   "source_module": "BinaryOddRecursion",
+   "source_sha256_lf": "98b31f7f5ece762ccc9210484e8c94736c95ee7a1537ce2b43d2c6e9ee792c05",
+   "body_sha256_lf": "2d4c1fb5a7fd995ce167ed86bcbafd4a6f53d854f56685db111e4bfe184f8088",
+   "shipped_sha256_lf": "483b1bf1ad0f5e20f7c0403ea0c429902b0e4d4b8a9e5861c214b61905a66531",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryRecursiveInvariant",
+    "BinaryOddMincut",
+    "MaterializedOddMincut"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryRecursiveInvariant",
+    "PSDBlockAllocation.BinaryOddMincut",
+    "PSDBlockAllocation.MaterializedOddMincut"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryOptionalEncoding",
+   "source_module": "BinaryOptionalEncoding",
+   "source_sha256_lf": "c18b4ff626311ef3eef58bac0b568896712d407d88f0e0888f9606b22ba529ed",
+   "body_sha256_lf": "e6642d6e13d6a51edbfe2ca6770a0e1f5eeff7f6749f89091185dbf9c7a7734c",
+   "shipped_sha256_lf": "18074b8cb3dca916c4464834a8d0fda3bd63b8ce1017588d50c9dea19cca34bf",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryPairCoordinates",
+    "OptionalMatchingAlgorithm",
+    "OAI.Combinatorics.KMedianRecovery.Encoding.Words"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryPairCoordinates",
+    "PSDBlockAllocation.OptionalMatchingAlgorithm",
+    "OAI.Combinatorics.KMedianRecovery.Encoding.Words"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryOptionalLift",
+   "source_module": "BinaryOptionalLift",
+   "source_sha256_lf": "b62ac11ff8af21a8afd263f37c85e1302942a4f70300b434229b81bece92d365",
+   "body_sha256_lf": "ed8f7b2762db53ebfdfbed40ebded37b618b2245573b5fd22ec4202e31f62f40",
+   "shipped_sha256_lf": "76f683973edf2334321ad472137d1dabb16c854e3c3e7a5fd7993c7bffa8737e",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryOptionalEncoding",
+    "BinaryPerfectParameters"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryOptionalEncoding",
+    "PSDBlockAllocation.BinaryPerfectParameters"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryOptionalRecovery",
+   "source_module": "BinaryOptionalRecovery",
+   "source_sha256_lf": "557be4aed17a4be1a34e914e9bcd0134508e2574d25977e9078c53c1b5fbd54b",
+   "body_sha256_lf": "2074be1efc90eb78c2f3c6e605801ebdccb2bc14c778a3d8b139687e78d9ad76",
+   "shipped_sha256_lf": "042a9f6a98ced8d0cbcd88bd72203e008e8daaa14343dd58ed05fb4ed383eab1",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryOptionalRecoveryStep"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryOptionalRecoveryStep"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryOptionalRecoveryStep",
+   "source_module": "BinaryOptionalRecoveryStep",
+   "source_sha256_lf": "0124bb65e20d8bde3886bbbafc33065660feee5f175210d55e252bb4ad0faf47",
+   "body_sha256_lf": "da7d43d4c35f72bb49fd592769a2369f03ed54d6bb69a6facd52d1afa3203737",
+   "shipped_sha256_lf": "d0aaacbe888baea887f3977290e3fe9b79a075151fa97c6b9fa435120dc3a1ed",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryOptionalValue",
+    "BinaryMatchingMask",
+    "ListMatchingRecovery"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryOptionalValue",
+    "PSDBlockAllocation.BinaryMatchingMask",
+    "PSDBlockAllocation.ListMatchingRecovery"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryOptionalValue",
+   "source_module": "BinaryOptionalValue",
+   "source_sha256_lf": "cc691b97f74ab3dbd8a44d2e3724ffbd370418980696c80f034709e4a4be1337",
+   "body_sha256_lf": "fc1334ba69897850fe4fbd14dde14c0a6d5a23e5b02f8039e1140639f898e3e7",
+   "shipped_sha256_lf": "0b84f12e0b8636b089f4f203fe19c7aac7923ed10410f8e17167637b734b26bb",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryOptionalEncoding",
+    "BinaryThresholdSearch",
+    "BinaryResidualIteration"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryOptionalEncoding",
+    "PSDBlockAllocation.BinaryThresholdSearch",
+    "PSDBlockAllocation.BinaryResidualIteration"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryOracleEllipsoidIteration",
+   "source_module": "BinaryOracleEllipsoidIteration",
+   "source_sha256_lf": "6e947fb217724b0d97315879f68b8b0ae1f0c7d30921fa8bd01ddb0af9e3deaf",
+   "body_sha256_lf": "d87121d698776940bc52f1896a39194826129729c2cb05b102ac9c4dc973b887",
+   "shipped_sha256_lf": "8d38e7582be81db67fc18f33a11ace41324e1a12ab2d663d0a7d66f18ae4057a",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryOracleEllipsoidStep",
+    "OracleEllipsoidHeight",
+    "OAI.Combinatorics.KMedianRecovery.Recovery.Pack7"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryOracleEllipsoidStep",
+    "PSDBlockAllocation.OracleEllipsoidHeight",
+    "OAI.Combinatorics.KMedianRecovery.Recovery.Pack7"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryOracleEllipsoidStep",
+   "source_module": "BinaryOracleEllipsoidStep",
+   "source_sha256_lf": "ae45930299062cc257954e77f0fba06d8aa08e7502ba27bac29c432d2495d382",
+   "body_sha256_lf": "e3cd0b256273f6c8f2eb2e789ec545169ac7378a44eefdc3f21d19536917810b",
+   "shipped_sha256_lf": "f66ddc661d748b89a791f9a77713355827f4b748d3616b005dce48f4b0644b73",
+   "body_identical": true,
+   "imports_old": [
+    "OracleEllipsoid",
+    "OAI.Combinatorics.KMedianRecovery.Encoding.OptionEncode"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.OracleEllipsoid",
+    "OAI.Combinatorics.KMedianRecovery.Encoding.OptionEncode"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryOracleWeakSolve",
+   "source_module": "BinaryOracleWeakSolve",
+   "source_sha256_lf": "247dc8c50f7797d02ba41d636758d2c17756905f1ceb40c58f8273bf9353556a",
+   "body_sha256_lf": "28de303826f60a92994ff7faec627b07633181bfcc59dde45faaccda2fec0041",
+   "shipped_sha256_lf": "efe047648347a1a12005946db2fabfb99660a9ef5c0f9b6508714c93cbf8ec4a",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryOracleEllipsoidIteration",
+    "MatchingEllipsoidHeight",
+    "OAI.Combinatorics.KMedianRecovery.Recovery.Pack8"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryOracleEllipsoidIteration",
+    "PSDBlockAllocation.MatchingEllipsoidHeight",
+    "OAI.Combinatorics.KMedianRecovery.Recovery.Pack8"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryPairCoordinates",
+   "source_module": "BinaryPairCoordinates",
+   "source_sha256_lf": "52c0e8b589d0e95ba8a7ee8a7be20c7972d723a273bfd5dc4343d607f276661d",
+   "body_sha256_lf": "08a4063be109f085028e8cb9fbd977353ad78feaf33765e15b11106807f68e94",
+   "shipped_sha256_lf": "4c0ad86983c98ce9cc7442e85f9c1b8498876f795ee1117c646cdd0978d55b14",
+   "body_identical": true,
+   "imports_old": [
+    "RationalMatchingCoordinates",
+    "BinaryWordLists",
+    "BinaryFiniteBool",
+    "OAI.Combinatorics.KMedianRecovery.Recovery.Pack7"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalMatchingCoordinates",
+    "PSDBlockAllocation.BinaryWordLists",
+    "PSDBlockAllocation.BinaryFiniteBool",
+    "OAI.Combinatorics.KMedianRecovery.Recovery.Pack7"
+   ]
+  },
+  {
    "module": "PSDBlockAllocation.BinaryPairCuts",
    "source_module": "BinaryPairCuts",
    "source_sha256_lf": "97b8e339098d110ac16124aa5ba54b90d2552d839c0b0eeec0a29ed999294d72",
@@ -138,6 +1167,484 @@
    ],
    "imports_new": [
     "PSDBlockAllocation.PairCapacityCuts"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryPairMatrix",
+   "source_module": "BinaryPairMatrix",
+   "source_sha256_lf": "af718fb7a3e8dee6a596f3c633830a0797775880be0430a5d42125c88b72142c",
+   "body_sha256_lf": "bd32562809c703e92b6f5efd9f4030355c7d692bf080ef1227e6e26db17176e3",
+   "shipped_sha256_lf": "77206d6dce16a5e4ec18c6df8b0cfd1c74a5d41d207f96701d5036ab481cefb6",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryMatchingContext",
+    "BinaryMatrixTransform",
+    "BinaryCutCapacity"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryMatchingContext",
+    "PSDBlockAllocation.BinaryMatrixTransform",
+    "PSDBlockAllocation.BinaryCutCapacity"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryPathFlow",
+   "source_module": "BinaryPathFlow",
+   "source_sha256_lf": "972c10f84431ec097099c427d75bdf17bc2edb05b5a0802b5826796f54751d5d",
+   "body_sha256_lf": "f1bab2f8151515bf288f0d27eb2579077221c4bc92ca3d886c2e60ae9a4b84ec",
+   "shipped_sha256_lf": "27bb05c3e0ca60233a79142b06c6427c41489d54aed4c639313621c751555311",
+   "body_identical": false,
+   "imports_old": [
+    "OAI.Combinatorics.KMedianRecovery.Encoding.Words",
+    "OAI.Computability.MatchingCount.UnitFlow"
+   ],
+   "imports_new": [
+    "OAI.Combinatorics.KMedianRecovery.Encoding.Words",
+    "OAI.Computability.MatchingCount.UnitFlow"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryPayloadDecode",
+   "source_module": "BinaryPayloadDecode",
+   "source_sha256_lf": "7c19cf713a4a11e4ffde395019f1dba6ed2571bcbb76f12a8211adf5677f8126",
+   "body_sha256_lf": "a7b07821ee07c11154109c3a9b42d005e7dea7f8ed0b1966953141c242c9bbcf",
+   "shipped_sha256_lf": "a1e8ce3fb635b7994b4f57d6d8c7b8f152510c32aa22d0f9f41f892d06fceb0b",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryGraphMask"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryGraphMask"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryPerfectParameters",
+   "source_module": "BinaryPerfectParameters",
+   "source_sha256_lf": "c2d87d6bffcfcd63caba53422af36fc70bc29c44d5dc20555939bd7232d98fc0",
+   "body_sha256_lf": "97b2a69f0e1f64ca4d96afbd413b892082380cc75b0704177e2aa6f0d578aed5",
+   "shipped_sha256_lf": "ecbbb7363e8676c0acfef0c68c7c9b220d0f4a9074585d94e3d17fbd7493833f",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryOracleWeakSolve",
+    "BinaryMatchingContext",
+    "BinaryResidualIteration",
+    "OAI.Combinatorics.KMedianRecovery.Encoding.Encode"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryOracleWeakSolve",
+    "PSDBlockAllocation.BinaryMatchingContext",
+    "PSDBlockAllocation.BinaryResidualIteration",
+    "OAI.Combinatorics.KMedianRecovery.Encoding.Encode"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryRationalArgmax",
+   "source_module": "BinaryRationalArgmax",
+   "source_sha256_lf": "34b5560787830e8ae4834cbdb7337bacf0a84574deee47093069755d0a274fd1",
+   "body_sha256_lf": "190712ab084d23fa06f1b433ffc5c5d2e8d429541d66862a706d28173bda0756",
+   "shipped_sha256_lf": "98bd81e3f55cdc1c363b222c64f00317d116be901bcffa94cb73f5d5b9fb7c28",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryContextMaximum",
+    "OAI.Combinatorics.KMedianRecovery.Encoding.Words",
+    "Mathlib.Data.List.MinMax"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryContextMaximum",
+    "OAI.Combinatorics.KMedianRecovery.Encoding.Words",
+    "Mathlib.Data.List.MinMax"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryRationalCapacity",
+   "source_module": "BinaryRationalCapacity",
+   "source_sha256_lf": "fe2c107221cf5fd6907aa0f3b84cf5fc3f283f1f02a87dce9a20727751a9ae6e",
+   "body_sha256_lf": "50d4dcb87b50cac479c0a1a9f9ce8c53b85f95fb5bd080f5a02ef5779a5f6095",
+   "shipped_sha256_lf": "3fcd25a573480bfc42c96761429b3d8fcfed098325013715812041627371f6ae",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryRationalDenominator",
+    "BinaryMatrixTransform",
+    "RationalOddSeparation"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryRationalDenominator",
+    "PSDBlockAllocation.BinaryMatrixTransform",
+    "PSDBlockAllocation.RationalOddSeparation"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryRationalDenominator",
+   "source_module": "BinaryRationalDenominator",
+   "source_sha256_lf": "9e0a9eaebdefd5c50d0d4f9057416bae0435bd2ecbf9f497a7f7e1ae62f220e0",
+   "body_sha256_lf": "6d67cfaba4ead5c2689fb75682a9a503bc6adbe6a8db3e11709f8658c373b433",
+   "shipped_sha256_lf": "8d03ade128b56cf09d0dc6081fb1241c7040d99a9edcde2b2830abb0b6202338",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryWordDedup",
+    "CommonDenominatorBounds",
+    "OAI.Combinatorics.KMedianRecovery.Encoding.Encode3"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryWordDedup",
+    "PSDBlockAllocation.CommonDenominatorBounds",
+    "OAI.Combinatorics.KMedianRecovery.Encoding.Encode3"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryRationalExpressions",
+   "source_module": "BinaryRationalExpressions",
+   "source_sha256_lf": "5d1750d60be703c8ad635b32b1569719197992d63b9433a3afc00111190862ed",
+   "body_sha256_lf": "1a7d7df1d14abdb004054966949a4e5d52650f33f6d7ed3d9d0a3d433e5f67d6",
+   "shipped_sha256_lf": "1337b55d9ffe97c0222cc279b1ecb3c53b4ae30756c4fe76891f4544e3596d98",
+   "body_identical": true,
+   "imports_old": [
+    "RationalOracleMachine",
+    "OAI.Combinatorics.KMedianRecovery.Encoding.Words",
+    "OAI.Combinatorics.KMedianRecovery.Encoding.OptionEncode"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalOracleMachine",
+    "OAI.Combinatorics.KMedianRecovery.Encoding.Words",
+    "OAI.Combinatorics.KMedianRecovery.Encoding.OptionEncode"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryRationalMatching",
+   "source_module": "BinaryRationalMatching",
+   "source_sha256_lf": "e0803ede36af80316401471a67edc3f51c8c1c24f2834f3a71415ed61fdd0377",
+   "body_sha256_lf": "50bd8c805e231afa843e34097d47821107715617c0aac9d92bfc424dba329411",
+   "shipped_sha256_lf": "1d3328b8404ed63eb2119158dbcd52c3cb8baf013f4cafbe84058ef151b9e3e7",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryOptionalRecovery",
+    "BinaryRationalDenominator",
+    "RationalOptionalMatching"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryOptionalRecovery",
+    "PSDBlockAllocation.BinaryRationalDenominator",
+    "PSDBlockAllocation.RationalOptionalMatching"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryRationalOddSeparator",
+   "source_module": "BinaryRationalOddSeparator",
+   "source_sha256_lf": "00981d27481e8cb33a23764868be6b8d213f22f6a6fe50edc6a96cd05225b891",
+   "body_sha256_lf": "eafb2e8c2b10e2e773437917eee2a60d8320809bbe7ee5454535c47ff9941910",
+   "shipped_sha256_lf": "c057a06c01996d1ff1d6c92f676389e0dee739d714a92e5a8e4c79b8c6bd4da3",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryOddMachine",
+    "BinaryRationalCapacity"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryOddMachine",
+    "PSDBlockAllocation.BinaryRationalCapacity"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryRecursiveEval",
+   "source_module": "BinaryRecursiveEval",
+   "source_sha256_lf": "c3548097a543c7d660169d94e1125f9aafc3714dcb6c1c8b8526c3d45679ff30",
+   "body_sha256_lf": "fc137836089e070e109436c499575fbb71ee7fe9cfe6fefe9c253312dfdd6a84",
+   "shipped_sha256_lf": "33c168e1b89ed5164f54e9ca591465cf3bba36e3281ca36ace396a28c9731dc4",
+   "body_identical": true,
+   "imports_old": [
+    "OAI.MatchingDependencies"
+   ],
+   "imports_new": [
+    "OAI.MatchingDependencies"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryRecursiveInvariant",
+   "source_module": "BinaryRecursiveInvariant",
+   "source_sha256_lf": "386fc52d11c17e9a3e0bbbe62eff822708f1a078a8947f0259675c9bd88b05a5",
+   "body_sha256_lf": "c1d70a6c947f4927f540384224815d41873d8cd749afa9467efa15773e16b125",
+   "shipped_sha256_lf": "a0fa6358f7ce1745a102073f9d5b6ba884ceda53ce1c70f0442496799de0ab79",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryRecursiveEval"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryRecursiveEval"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryRecursiveMachine",
+   "source_module": "BinaryRecursiveMachine",
+   "source_sha256_lf": "e0cf4d5efed30d025a5b128a0803174d8e2215e3aa4004d0239f25b3a1e9d674",
+   "body_sha256_lf": "3db611ec9490696468ce18320f840e9e8a0e3a1e13ef610f2dfbca64c93dc34d",
+   "shipped_sha256_lf": "68484c6fc38a9d345dcce7c39314e97a640b2e3f4e52d1634fc363b155120ce7",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryRecursiveInvariant",
+    "OAI.Combinatorics.KMedianRecovery.Encoding.OptionEncode"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryRecursiveInvariant",
+    "OAI.Combinatorics.KMedianRecovery.Encoding.OptionEncode"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryResidualIteration",
+   "source_module": "BinaryResidualIteration",
+   "source_sha256_lf": "b4b03b6768fd71c4abf07a0cdf59b3bc9cd54eb06efa9de4abbd1410a42767ba",
+   "body_sha256_lf": "5f33d48ec8a3b41e5bd06065022ad136fdf26a09648cf5a7cd16326fdc3afd52",
+   "shipped_sha256_lf": "b4477df4c3e86100eebba888452760526ca02cbbaf82be57bd20a9af17247b53",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryResidualTable",
+    "OAI.Combinatorics.KMedianRecovery.Recovery.Pack8"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryResidualTable",
+    "OAI.Combinatorics.KMedianRecovery.Recovery.Pack8"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryResidualTable",
+   "source_module": "BinaryResidualTable",
+   "source_sha256_lf": "5eef1842b5731285a3528dd96fad44627820c23a7b51eb2f4149504fd98b2e4a",
+   "body_sha256_lf": "25316e03ffad93a13ebac4f87cdee1f9682aa25d538409b56a09dfebad461920",
+   "shipped_sha256_lf": "da39483b9fca3592b1ac57a27b84f4a1b0ab63942a5bad1756f0192c72d56dc9",
+   "body_identical": true,
+   "imports_old": [
+    "OAI.Combinatorics.KMedianRecovery.Encoding.OptionEncode",
+    "MaterializedResidualSearch"
+   ],
+   "imports_new": [
+    "OAI.Combinatorics.KMedianRecovery.Encoding.OptionEncode",
+    "PSDBlockAllocation.MaterializedResidualSearch"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryScalingArithmetic",
+   "source_module": "BinaryScalingArithmetic",
+   "source_sha256_lf": "9dd28e24490362c55758632c5124cd2f34bb717c0b6530dc5d53264a04ead55a",
+   "body_sha256_lf": "5f66d67309fe69044fb17391f304d4528e11f75598eef9090269070f04a9f65a",
+   "shipped_sha256_lf": "e1c56ecf532c74b9903c700c3c3e3667a0bcb39709285ec79ed11629ce7cfcf9",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryMatrixTransform",
+    "OAI.Combinatorics.KMedianRecovery.Recovery.Pack8"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryMatrixTransform",
+    "OAI.Combinatorics.KMedianRecovery.Recovery.Pack8"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryScalingLevels",
+   "source_module": "BinaryScalingLevels",
+   "source_sha256_lf": "9b968efca64f58437a2ce980ba1a51d269aac81b17775d7c3657031e01a5d30f",
+   "body_sha256_lf": "b4531ff11d7af282c0c88fb9e4e096311162e174cec4028c1e899cabcde50c23",
+   "shipped_sha256_lf": "059de85163cdbc95f5cd7fb72ffdc26d1dd6b416f71c3cbd386d4c25f29508e9",
+   "body_identical": true,
+   "imports_old": [
+    "MaterializedFlowStorage"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.MaterializedFlowStorage"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryScalingMachine",
+   "source_module": "BinaryScalingMachine",
+   "source_sha256_lf": "da7609f5a30b61c4bc19bfcaae1d6dad91d0fd751d654bad8ee2cc3cfc137b3b",
+   "body_sha256_lf": "ff50c7ed113d6b14cfa68225bca24867554c0d30cce48663bef9435f2c82739c",
+   "shipped_sha256_lf": "9e8578d5d9559c23dff019c34fa41937ae078b6307852fbd868f9344ec553baf",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryScalingStep"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryScalingStep"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryScalingStep",
+   "source_module": "BinaryScalingStep",
+   "source_sha256_lf": "07e4d548e77ab7a90f77ddbb2496d80fa7f92e0f57e6d1346011bc31c51725b8",
+   "body_sha256_lf": "bb761986c2c205a84c345c2e6ddbeb012bccf161c6db77592393264074c92765",
+   "shipped_sha256_lf": "c9bc29473024395e3e57b046a0ac18ff297ca0a47cd66464feef39a04ec635c4",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryFlowWarm",
+    "BinaryScalingLevels",
+    "BinaryScalingArithmetic"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryFlowWarm",
+    "PSDBlockAllocation.BinaryScalingLevels",
+    "PSDBlockAllocation.BinaryScalingArithmetic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryTerminalCutMachine",
+   "source_module": "BinaryTerminalCutMachine",
+   "source_sha256_lf": "20b21ee40eea1f1001784cdf948c5a344c0ec027ad4f7d7fcde6ca67c8012321",
+   "body_sha256_lf": "a5847df9dd23605d0f27c1d7c507daf661705ca53e9b25cdd431b6e82bf9f6da",
+   "shipped_sha256_lf": "2abdb029a0c6333de6e744d7d3f4def9b70fef6f4e8e1673e0ca2015b2ff573a",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryMinCut",
+    "BinaryCutCapacity",
+    "BinaryRationalArgmax",
+    "BinaryWordLists",
+    "BinaryTerminalMincut"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryMinCut",
+    "PSDBlockAllocation.BinaryCutCapacity",
+    "PSDBlockAllocation.BinaryRationalArgmax",
+    "PSDBlockAllocation.BinaryWordLists",
+    "PSDBlockAllocation.BinaryTerminalMincut"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryTerminalMincut",
+   "source_module": "BinaryTerminalMincut",
+   "source_sha256_lf": "b943c78a8c977966dbd9812e4aee81e79bb70772a21be7e07d2c812dd47572f6",
+   "body_sha256_lf": "33b4324d7828b362a3a6361eeb88f31aaba1a14cb375ca531d985a577dbd30fb",
+   "shipped_sha256_lf": "e6b809d5c972792cf7c62c00042798ddbd6f04896484651563d0e6a314355987",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryCapacityScaling",
+    "OAI.Computability.MatchingCount.TerminalMincut"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryCapacityScaling",
+    "OAI.Computability.MatchingCount.TerminalMincut"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryThresholdSearch",
+   "source_module": "BinaryThresholdSearch",
+   "source_sha256_lf": "994582c007807ee25f474f30186d3a75458760640351f2035a8f4e39a8f6935c",
+   "body_sha256_lf": "220f37403b26ec4b3d66f658a0fce36a11bf52bd3d119b62dd6c8863bb0597a5",
+   "shipped_sha256_lf": "fd01abb13d23a068cad21837c98ba57a0fe9879e898def714a1fc8c69daa5f7c",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryFiniteBool",
+    "NatThresholdBisection"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryFiniteBool",
+    "PSDBlockAllocation.NatThresholdBisection"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryTriangleInput",
+   "source_module": "BinaryTriangleInput",
+   "source_sha256_lf": "cf3ab3498caad652347c5693b9c0968b2c84ac291858aebac361f46c0e5b16fd",
+   "body_sha256_lf": "321a64b22e9a33835fd46927e8b4bf4e6c7e2dd0a919659bc280bd63e6bffeb8",
+   "shipped_sha256_lf": "e76cb51dcbfadbd68659e91aee98b0e168d93ba8692d1a7f49596a5d3649308d",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryTriangleState",
+    "BinaryAllocationStep",
+    "BinaryMatrixIncidence"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryTriangleState",
+    "PSDBlockAllocation.BinaryAllocationStep",
+    "PSDBlockAllocation.BinaryMatrixIncidence"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryTriangleOracle",
+   "source_module": "BinaryTriangleOracle",
+   "source_sha256_lf": "6acda150ee29fe5fac546fc0e1d6fa2e63d99fe6a0464cc8c91147ab5c2f7d66",
+   "body_sha256_lf": "fd01e052b84690020aee543df0221c207b931d483f9f7ecfd585d3e5d4dfec0b",
+   "shipped_sha256_lf": "4cbe2ee1be29eda619f9ab23e8e3f78af51dcf379d9aea7f06092c897574594d",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryTriangleInput",
+    "BinaryAllocationSquares"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryTriangleInput",
+    "PSDBlockAllocation.BinaryAllocationSquares"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryTriangleState",
+   "source_module": "BinaryTriangleState",
+   "source_sha256_lf": "e39f92a149aeec7f769ce42243049dc178ade9b23d937afaf6d309203e25f004",
+   "body_sha256_lf": "f264241f186a8af5fb423109fa0471e7ca9db3d37721044b670eb545045429f8",
+   "shipped_sha256_lf": "fe14b83dc88f9e7f9f0ad20568bc51280d27c157d892e3aa814b5a67be69cdd7",
+   "body_identical": true,
+   "imports_old": [
+    "GraphMatchingMatrices",
+    "BinaryConcreteMatching",
+    "ConstructiveAllocationDP"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.GraphMatchingMatrices",
+    "PSDBlockAllocation.BinaryConcreteMatching",
+    "PSDBlockAllocation.ConstructiveAllocationDP"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryWordDedup",
+   "source_module": "BinaryWordDedup",
+   "source_sha256_lf": "057c48ef6a567f7714b79329e246b16d121a662fda70a53c1a5b694a08d1a15f",
+   "body_sha256_lf": "ec665a238f30206ed8640739a30887826af4fe4bc90f9256bec1a0d56be96c4d",
+   "shipped_sha256_lf": "80fe72a6c66b92489800d067949254fbed5732b65b6817455496d4aac86de76e",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryFiniteBool",
+    "BinaryWordLists"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryFiniteBool",
+    "PSDBlockAllocation.BinaryWordLists"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryWordFilter",
+   "source_module": "BinaryWordFilter",
+   "source_sha256_lf": "d84e8503cb3230befb247bfecb4a1684a33725e4931a185dfe3a9deea00c75fe",
+   "body_sha256_lf": "d024d5a06315b4fdb31a4238c73dbde4c6a963070a6b49b32f99e4a1c9d5b2a1",
+   "shipped_sha256_lf": "e950d702a765082219e73842e79a1a0a36238938c4e31e4dc6871249f7d6f96e",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryFiniteBool",
+    "BinaryWordLists"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryFiniteBool",
+    "PSDBlockAllocation.BinaryWordLists"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryWordLists",
+   "source_module": "BinaryWordLists",
+   "source_sha256_lf": "4cc2bd225d88f2155b4c946e54081b1e8edd9ea0472775c907d9af967a492995",
+   "body_sha256_lf": "58b36833f060a2f26edb3a2c6521b99305df1b10a4e3dcb3068e0b9bf80a266e",
+   "shipped_sha256_lf": "f58578956b793df80291edb4d8ea85de06803a4d402b48005eff10272386da92",
+   "body_identical": true,
+   "imports_old": [
+    "OAI.Combinatorics.KMedianRecovery.Encoding.OptionEncode"
+   ],
+   "imports_new": [
+    "OAI.Combinatorics.KMedianRecovery.Encoding.OptionEncode"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BinaryWordProduct",
+   "source_module": "BinaryWordProduct",
+   "source_sha256_lf": "1e74016a025bc19379caa45ea786687f6604ff4feeb654c6334bf9978e9d9177",
+   "body_sha256_lf": "c8c3c6545e5325d92e51769c42a7024370ca1ed2eca0e41eb6de47327a08c35b",
+   "shipped_sha256_lf": "87ebadae675a64e976d86d1dd32628739357a133f336c3405f55bc7ec373ab45",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryWordLists"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryWordLists"
    ]
   },
   {
@@ -259,6 +1766,40 @@
    ]
   },
   {
+   "module": "PSDBlockAllocation.BookDirect",
+   "source_module": "BookDirect",
+   "source_sha256_lf": "949e60a2c9a0591581fcf449f891af8797329bd3b1d69547a0a577c2ff5600f2",
+   "body_sha256_lf": "f7fdaff9b7a45bc503bd4f79645ca55918d3cbff390a8868c2e4c6b22735e2fe",
+   "shipped_sha256_lf": "9bfafff751f46f86c3bfe8ca33174ad20a2e220f7c8a91c552bf2de6b6aed301",
+   "body_identical": true,
+   "imports_old": [
+    "BookPairGraphMachine",
+    "RationalPairSelection",
+    "GraphRationalityRestriction",
+    "GraphRationalityAllocation"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookPairGraphMachine",
+    "PSDBlockAllocation.RationalPairSelection",
+    "PSDBlockAllocation.GraphRationalityRestriction",
+    "PSDBlockAllocation.GraphRationalityAllocation"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookDirectMatrix",
+   "source_module": "BookDirectMatrix",
+   "source_sha256_lf": "f67e8de37f70b3c7e55ee19d2ac4d06bcf69f77e5903a26badafe8fb8a6e2177",
+   "body_sha256_lf": "6119894aed032b69d7ef833261dde9c58e1becc406d1536e9108d3f731f70b6f",
+   "shipped_sha256_lf": "b579bdeb4545d1ff9f56283dbbd3e1f39b3dcfb24db5bb5ca06e5c308cb949f2",
+   "body_identical": true,
+   "imports_old": [
+    "BookDirect"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookDirect"
+   ]
+  },
+  {
    "module": "PSDBlockAllocation.BookEdges",
    "source_module": "BookEdges",
    "source_sha256_lf": "76b4d4a758b2caaae8dc25636b7e4f0e53ad22c644b3ba623cb4b27e9b168861",
@@ -377,6 +1918,20 @@
    ]
   },
   {
+   "module": "PSDBlockAllocation.BookMaximumRealization",
+   "source_module": "BookMaximumRealization",
+   "source_sha256_lf": "497ac7a710f3b0c914bc55a39d9b0f3530aa3b6bec64bed6084963d305c73c4e",
+   "body_sha256_lf": "e6009c9e203910c49e36a2fae2e9431bdadbb80d55159bca79c6adb1ba311c21",
+   "shipped_sha256_lf": "7c680ce6945c477150b2ad9ea6a9db7bca01abf3f9b18af66bbb31e3403d9cc1",
+   "body_identical": true,
+   "imports_old": [
+    "BookDirectMatrix"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookDirectMatrix"
+   ]
+  },
+  {
    "module": "PSDBlockAllocation.BookOracleEvaluation",
    "source_module": "BookOracleEvaluation",
    "source_sha256_lf": "9dcc3016e3ee0434ddce38d06f551d8cc6300600adb0bcd692a735d050aeaabe",
@@ -390,6 +1945,73 @@
    "imports_new": [
     "PSDBlockAllocation.BookRealOracle",
     "PSDBlockAllocation.PairRationalOracle"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookOutputTransport",
+   "source_module": "BookOutputTransport",
+   "source_sha256_lf": "7672a41ae18482a82613e9702e47bd2731cb6d50fd3a2367c5e4af2aa5af6ece",
+   "body_sha256_lf": "652db626bbe4a9b815bd1397bb9333a00517b52c1e16d26d5464737433299cdc",
+   "shipped_sha256_lf": "4d892e6b0baed25ac5d2d8040c79b2b782bcd4f3c227c8e15ddb14ca8f3425b0",
+   "body_identical": true,
+   "imports_old": [
+    "BookPaddedOptimizer"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookPaddedOptimizer"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookPaddedOptimizer",
+   "source_module": "BookPaddedOptimizer",
+   "source_sha256_lf": "0fe211a04a99cb35e654a5c5f2dc476fdcf918008d871df6d39d5b62d00c3015",
+   "body_sha256_lf": "71252a66f12f7532c5f05b5af42640d792345ad988f0bdae1b0ecbf7229fe8ce",
+   "shipped_sha256_lf": "6d601a5b11f9bbdb2751e6a0eb2ab12ec137f4102ea8dcde3ba523e48c7a6dfb",
+   "body_identical": true,
+   "imports_old": [
+    "BookDirectMatrix",
+    "BookStructure",
+    "GraphRationalityExtension",
+    "GraphSelectedValue"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookDirectMatrix",
+    "PSDBlockAllocation.BookStructure",
+    "PSDBlockAllocation.GraphRationalityExtension",
+    "PSDBlockAllocation.GraphSelectedValue"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookPaddedWeights",
+   "source_module": "BookPaddedWeights",
+   "source_sha256_lf": "127343550c29117efb20e180358e646d46d871ad42aee9815d8023a375e13eab",
+   "body_sha256_lf": "be4ccbac3006ecc11120750530b55a95bea5794a3e0079b6f5cd3985afd0cfed",
+   "shipped_sha256_lf": "1594c6d112020650785e58ba05fa9170ffbf0f82b9874abff53a3e3aeab7ac40",
+   "body_identical": true,
+   "imports_old": [
+    "BookPaddedOptimizer"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookPaddedOptimizer"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookPairGraphMachine",
+   "source_module": "BookPairGraphMachine",
+   "source_sha256_lf": "65add9b73f879d5e1c7c95dcac377a90edf1bb8174fd555891c654c3022eb734",
+   "body_sha256_lf": "4404dc6ab3173246a5ec3a356ad17af3802964f3e2faba2a171c2887fa1b7fda",
+   "shipped_sha256_lf": "8523fe447ea9c41a2a4743fba0adb71bbd2c2f10981d7e05e438f3e817e9dc29",
+   "body_identical": false,
+   "imports_old": [
+    "BookPairGlobalMachine",
+    "BookRationalOracle",
+    "Mathlib.Data.List.OfFn",
+    "Mathlib.Logic.Equiv.Fin.Basic"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookRationalOracle",
+    "Mathlib.Data.List.OfFn",
+    "Mathlib.Logic.Equiv.Fin.Basic"
    ]
   },
   {
@@ -590,6 +2212,26 @@
     "Mathlib.Combinatorics.SimpleGraph.Basic",
     "Mathlib.Data.Finset.Card",
     "Mathlib.Tactic.Tauto"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.BookValueScale",
+   "source_module": "BookValueScale",
+   "source_sha256_lf": "0537ab7a8e825e32bc8b6608e32ed3f4d2cd3bc7139355dea7ff94fe16614c3f",
+   "body_sha256_lf": "0f3515e5aceb06493f9d16d9f2124be67d1b37f533e60208530fc65d7dc4b42b",
+   "shipped_sha256_lf": "f0a68ac5f0cb14bad064611da2b92ff6b38b485e2702776bc02a1dc82cdbefb4",
+   "body_identical": true,
+   "imports_old": [
+    "BookPaddedOptimizer",
+    "BookCandidateEnumeration",
+    "SelectedValueScale",
+    "UniformMessageScale"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookPaddedOptimizer",
+    "PSDBlockAllocation.BookCandidateEnumeration",
+    "PSDBlockAllocation.SelectedValueScale",
+    "PSDBlockAllocation.UniformMessageScale"
    ]
   },
   {
@@ -1028,6 +2670,38 @@
    ]
   },
   {
+   "module": "PSDBlockAllocation.ComputedGraphRecovery",
+   "source_module": "ComputedGraphRecovery",
+   "source_sha256_lf": "83ebe775179970aa85c738df3ad0e2a2d54243eac3b2ab3ceca08314ac1848ce",
+   "body_sha256_lf": "7876b99d69545b32a429ea2d57bb85213d119679c53346f49a08e5fa9d45e234",
+   "shipped_sha256_lf": "9b15a1f03ca208d37266e0e61a595cabcd8438d99902d1604a2a9de3701ce3aa",
+   "body_identical": true,
+   "imports_old": [
+    "ConstructiveAllocationDP",
+    "ConcreteBookState",
+    "SortedGraphMatching"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.ConstructiveAllocationDP",
+    "PSDBlockAllocation.ConcreteBookState",
+    "PSDBlockAllocation.SortedGraphMatching"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.ConcreteAllocationUniformHeight",
+   "source_module": "ConcreteAllocationUniformHeight",
+   "source_sha256_lf": "47263bd9ff3cc477b1701412123d5ce0e2f7b24d9412d7eb6aa8b878336a7909",
+   "body_sha256_lf": "eaa5fda9f200608231d2f48d24da2c37884ecf10722225635ce9a2c94f43c988",
+   "shipped_sha256_lf": "e149879f06ef8b1096c19eed68f061be33841510a6fa9cdc47108b4866f7e4f4",
+   "body_identical": true,
+   "imports_old": [
+    "ConcreteGraphStateHeight"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.ConcreteGraphStateHeight"
+   ]
+  },
+  {
    "module": "PSDBlockAllocation.ConcreteBookState",
    "source_module": "ConcreteBookState",
    "source_sha256_lf": "617ff0f6f1868ffe299414ee67a511ec439c6c83f6bfcea7487fdf9d1713b93f",
@@ -1043,6 +2717,104 @@
     "PSDBlockAllocation.BookFastMessages",
     "Mathlib.Data.Finset.Sort",
     "Mathlib.Data.List.MinMax"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.ConcreteGraphExecutionScale",
+   "source_module": "ConcreteGraphExecutionScale",
+   "source_sha256_lf": "244742cdbb6326df20fcea3bc0cad1706254ec2fe6c803b8249b6c25d1f1e801",
+   "body_sha256_lf": "fd87eb8af4dc12ea1ab67eb0bacf6b0d457906bd05d4a808d39ff918ae600f05",
+   "shipped_sha256_lf": "f0ed295fe4098b9767c6c8c80b811fafc460d2b3ce8a98db6e7aba9944df14ff",
+   "body_identical": true,
+   "imports_old": [
+    "ConcreteGraphScale",
+    "ConstructiveAllocationTrace"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.ConcreteGraphScale",
+    "PSDBlockAllocation.ConstructiveAllocationTrace"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.ConcreteGraphMessageHeight",
+   "source_module": "ConcreteGraphMessageHeight",
+   "source_sha256_lf": "f28e00fff0a4c529dfe0b12ba8f45bea92790ef1fd955ed51fcd60aae17349ef",
+   "body_sha256_lf": "8ce94c35539544d44df6553056542c0dc806e1ad8524c1e996b9b1e9ac953491",
+   "shipped_sha256_lf": "818eca71d444482f735dc0b9444ce3b6cec5002fcaace63c876f3e17f83ecf70",
+   "body_identical": true,
+   "imports_old": [
+    "ConcreteGraphExecutionScale",
+    "GraphSelectedBounds"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.ConcreteGraphExecutionScale",
+    "PSDBlockAllocation.GraphSelectedBounds"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.ConcreteGraphOptimizer",
+   "source_module": "ConcreteGraphOptimizer",
+   "source_sha256_lf": "183d0b074b5881fcb7f20bd4f6e8c0bd2ddbc2ec42f576cb0cf8af4e22c48069",
+   "body_sha256_lf": "39b69139c583d129824722dd5741ca6ba005454f9bc5bfc05889cf2ba6c227f0",
+   "shipped_sha256_lf": "265a3c769f870f523c87d32d67f8248945198afe7f6d9e7d421561a4ed0fa7c0",
+   "body_identical": true,
+   "imports_old": [
+    "BookPaddedOptimizer",
+    "TriangleFreeConcreteOutput",
+    "ComputedGraphRecovery",
+    "GraphSelectedPayload"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BookPaddedOptimizer",
+    "PSDBlockAllocation.TriangleFreeConcreteOutput",
+    "PSDBlockAllocation.ComputedGraphRecovery",
+    "PSDBlockAllocation.GraphSelectedPayload"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.ConcreteGraphOutputHeight",
+   "source_module": "ConcreteGraphOutputHeight",
+   "source_sha256_lf": "1b475b9562368f14394c7c6e508449f566c1f3a2adf7177fd1ffdf9b0917133c",
+   "body_sha256_lf": "b8c2918ba3d4df0fbbdb44ebbbbd2255250044b68c7dbb11279e35909c1a7d0b",
+   "shipped_sha256_lf": "66e5b6901f1a3f096afdc9588bae2a9692bf7a366a6e114111cb732f7f617fc5",
+   "body_identical": true,
+   "imports_old": [
+    "ConcreteGraphMessageHeight"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.ConcreteGraphMessageHeight"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.ConcreteGraphScale",
+   "source_module": "ConcreteGraphScale",
+   "source_sha256_lf": "910fe8d4e9e30e8c55d09df885b83c35f6d9fa9d35992e88568bf4148c2c8eae",
+   "body_sha256_lf": "8377ed998c208758eef3c663d9eb9cef6ad5c52e0760200dfed27da8789ad1fc",
+   "shipped_sha256_lf": "a6b36eab459d1d6d50ec955070289e56a54b2f0c754694039473c036e2cc3a3e",
+   "body_identical": true,
+   "imports_old": [
+    "ConcreteGraphOptimizer",
+    "BookValueScale",
+    "GraphBlockEdgeBudget"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.ConcreteGraphOptimizer",
+    "PSDBlockAllocation.BookValueScale",
+    "PSDBlockAllocation.GraphBlockEdgeBudget"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.ConcreteGraphStateHeight",
+   "source_module": "ConcreteGraphStateHeight",
+   "source_sha256_lf": "f48703093ee768f68d4db8a2dcf487b8f0e2d3e1ca8df6d46c199b1a4d587f31",
+   "body_sha256_lf": "1723259cbd94039d6b499ed927d6b07d6bbb5ae6b017526b1a679b73b4c71745",
+   "shipped_sha256_lf": "603f0537608d17f20062a31480ad003c39b2afbf5f345da86c33ab15c26a2c77",
+   "body_identical": true,
+   "imports_old": [
+    "ConcreteGraphMessageHeight"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.ConcreteGraphMessageHeight"
    ]
   },
   {
@@ -2360,6 +4132,28 @@
    ]
   },
   {
+   "module": "PSDBlockAllocation.GraphMatchingMatrices",
+   "source_module": "GraphMatchingMatrices",
+   "source_sha256_lf": "a80604a2bd04b2c3dda32b3a68fa1da349a7075f3000cb743cffa4c0976f1dd2",
+   "body_sha256_lf": "60385a285187e81d461dcb60e2881a4c29ebd207086ad8472853a205eb6c5d72",
+   "shipped_sha256_lf": "7097bccb8f63afe1d307c4ca37cb7650ac80b23eec71eea0c45c6a1099aadaea",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryOptionalEncoding",
+    "SortedGraphMatching",
+    "BookPaddedWeights",
+    "TriangleFreeConcreteOutput",
+    "GraphResidualConnectivity"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryOptionalEncoding",
+    "PSDBlockAllocation.SortedGraphMatching",
+    "PSDBlockAllocation.BookPaddedWeights",
+    "PSDBlockAllocation.TriangleFreeConcreteOutput",
+    "PSDBlockAllocation.GraphResidualConnectivity"
+   ]
+  },
+  {
    "module": "PSDBlockAllocation.GraphMatchingPolytopeBridge",
    "source_module": "GraphMatchingPolytopeBridge",
    "source_sha256_lf": "190ded3e53819b39c7bb34f7e0c09aed9931bc6bb75f1a805b8b2b03128df91b",
@@ -2860,6 +4654,22 @@
    ]
   },
   {
+   "module": "PSDBlockAllocation.GraphResidualConnectivity",
+   "source_module": "GraphResidualConnectivity",
+   "source_sha256_lf": "17f48152bda4483b7b1262fe2d3fa0ab198fbf8c887b4e99b4736f1c6705952e",
+   "body_sha256_lf": "e13f7d2186df445c032a0d870a0f98d7383a8009e58d7376b61cf9801f30386c",
+   "shipped_sha256_lf": "6d933f1c902f3a44baa288edb38192ac99e3796525b60ff244010de5830364a8",
+   "body_identical": true,
+   "imports_old": [
+    "MaterializedResidualSearch",
+    "FiniteConnectivityAlgorithm"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.MaterializedResidualSearch",
+    "PSDBlockAllocation.FiniteConnectivityAlgorithm"
+   ]
+  },
+  {
    "module": "PSDBlockAllocation.GraphRetention",
    "source_module": "GraphRetention",
    "source_sha256_lf": "a858f428422f3cf6027f4281023dffaee2ce857988da092d8df56a03617bfcae",
@@ -3248,6 +5058,24 @@
    ]
   },
   {
+   "module": "PSDBlockAllocation.ListMatchingRecovery",
+   "source_module": "ListMatchingRecovery",
+   "source_sha256_lf": "2030a301e36602bc05e3f45c1a8c94133b9f657b2fe058f99d93e326540d71eb",
+   "body_sha256_lf": "7bf5ba20669328c0e2f15852dbffae011d8f82c337919d3b8e781f2b55ffaf58",
+   "shipped_sha256_lf": "ad23f7353a3e8c1a1e7a94cf884ffd2201480d96a7d4741c445f36083ebccda1",
+   "body_identical": true,
+   "imports_old": [
+    "WeightedMatchingRecovery",
+    "OptionalMatchingAlgorithm",
+    "RationalMatchingCoordinates"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.WeightedMatchingRecovery",
+    "PSDBlockAllocation.OptionalMatchingAlgorithm",
+    "PSDBlockAllocation.RationalMatchingCoordinates"
+   ]
+  },
+  {
    "module": "PSDBlockAllocation.LocalClockConditionalExpectation",
    "source_module": "LocalClockConditionalExpectation",
    "source_sha256_lf": "0aa6fd5f09014187559881da98006c6c98e4e1f595cfa8cc624021c9cdcd1998",
@@ -3396,6 +5224,38 @@
    ]
   },
   {
+   "module": "PSDBlockAllocation.MatchingEllipsoidHeight",
+   "source_module": "MatchingEllipsoidHeight",
+   "source_sha256_lf": "e16c5aa26e143850b0733fd3efdf5db18b90e9333601f1df4b7dcebd9d675236",
+   "body_sha256_lf": "a5f2e0e09394a9cd62cba285eee3a577b6a449134624f9df4325b41517eb3f59",
+   "shipped_sha256_lf": "616b1d25532f9cc3118e3b5c6cecd4d3373a318f85aba3f8476fe49cdac4997b",
+   "body_identical": true,
+   "imports_old": [
+    "OracleEllipsoidHeight",
+    "WeightedPerfectDecision"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.OracleEllipsoidHeight",
+    "PSDBlockAllocation.WeightedPerfectDecision"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.MatchingGeometryRows",
+   "source_module": "MatchingGeometryRows",
+   "source_sha256_lf": "78b2733f31456c55973e7a20e6b10fb10b628acdea12c2948f78be6769a191fb",
+   "body_sha256_lf": "32a2dab7fed225f9ae1618c00d4720e4f867f0dfa53230a9aa327265a96d6cfb",
+   "shipped_sha256_lf": "78c6c7aed8ae030c3620e299fe43048d155ee3813fb79ec06d7d4db3046f77fb",
+   "body_identical": true,
+   "imports_old": [
+    "MatchingSeparationRows",
+    "WeightedPerfectGeometry"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.MatchingSeparationRows",
+    "PSDBlockAllocation.WeightedPerfectGeometry"
+   ]
+  },
+  {
    "module": "PSDBlockAllocation.MatchingHomogeneous",
    "source_module": "MatchingHomogeneous",
    "source_sha256_lf": "49e4dbef5c7bd6495a5753bc9bb27c77687f171df6d3542ffeb3ca859e791945",
@@ -3412,6 +5272,22 @@
    ]
   },
   {
+   "module": "PSDBlockAllocation.MatchingOracleEllipsoid",
+   "source_module": "MatchingOracleEllipsoid",
+   "source_sha256_lf": "4fc7057eda65c3fda93ce0d3254bb01bd82a13d59880f09cc7435fa2e2e9fd7f",
+   "body_sha256_lf": "6ae5739806ea6680b10bceb9ed672c1d49821755cb6aa3e338067b17018b4927",
+   "shipped_sha256_lf": "cb1c54274b6a9db08e58bb4d5db4db1988d1675caa34299fac5bba50c440f17c",
+   "body_identical": true,
+   "imports_old": [
+    "MatchingSeparationRows",
+    "OracleEllipsoid"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.MatchingSeparationRows",
+    "PSDBlockAllocation.OracleEllipsoid"
+   ]
+  },
+  {
    "module": "PSDBlockAllocation.MatchingSelectedTransport",
    "source_module": "MatchingSelectedTransport",
    "source_sha256_lf": "ece9a373e3ee74cee55c01ecc6513b18be827c7427194f4d111714d3851d7dc2",
@@ -3425,6 +5301,38 @@
    "imports_new": [
     "PSDBlockAllocation.MatchingStateReduction",
     "PSDBlockAllocation.GraphSelectedValue"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.MatchingSeparationRows",
+   "source_module": "MatchingSeparationRows",
+   "source_sha256_lf": "6f42bd994e7688ae036c4ce07315b1a52fe11cf040dd6863ea9ae2065571fc55",
+   "body_sha256_lf": "d631d36273d556f596af2aee4c4ef69e33e605e134a6f3a73c784eac08434953",
+   "shipped_sha256_lf": "d6d0f6e83bfb6f466d2f101895e66fdd599a37259001ad891adb5fe8e0e64f1f",
+   "body_identical": true,
+   "imports_old": [
+    "RationalMatchingCoordinates",
+    "OAI.Combinatorics.KMedianRecovery.Recovery.Row"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalMatchingCoordinates",
+    "OAI.Combinatorics.KMedianRecovery.Recovery.Row"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.MatchingSeparatorComparisonBound",
+   "source_module": "MatchingSeparatorComparisonBound",
+   "source_sha256_lf": "a262733bcf53ddafd0ef903048119cfd430bb1169fe9facbd704af3699351c1d",
+   "body_sha256_lf": "1a18dd6c0765ef1a382dce1cf2c486608a97a086e4ef359d1340cc7c5d1e59fc",
+   "shipped_sha256_lf": "f5cfd714e62d6cdae0bcf6f002150039df9e1f1535170286c022afa51701fea6",
+   "body_identical": true,
+   "imports_old": [
+    "MaterializedRationalSeparator",
+    "MatchingEllipsoidHeight"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.MaterializedRationalSeparator",
+    "PSDBlockAllocation.MatchingEllipsoidHeight"
    ]
   },
   {
@@ -3489,6 +5397,84 @@
    ],
    "imports_new": [
     "PSDBlockAllocation.MaterializedAllocationDriver"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.MaterializedFlowStorage",
+   "source_module": "MaterializedFlowStorage",
+   "source_sha256_lf": "59b3c37e4e2ae41f167c83a6c912a6047f9adffaa474e305f53032aa35da405b",
+   "body_sha256_lf": "c8e33b1e59375232574e0dcfa7fed4d731a269655de54e08990a7f281581d333",
+   "shipped_sha256_lf": "9820d2c55558705fa77c31d8f087171fd580cfd8aa0d07905e4a07cf55bb9568",
+   "body_identical": true,
+   "imports_old": [
+    "MaterializedOddMincut"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.MaterializedOddMincut"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.MaterializedOddMincut",
+   "source_module": "MaterializedOddMincut",
+   "source_sha256_lf": "cc0cd67b022f6d6d6eab7cb9ded9ff80cf7166cdbbccb2c2d036f232fda26642",
+   "body_sha256_lf": "f6ac9867d6fbfd9e605980412fb0a3a5bbaad70be4c6b93ef059d0f53308d314",
+   "shipped_sha256_lf": "b0496ea323eaf25d84e248c1459166b22964be14bbc830661fa702bcfbf99fc6",
+   "body_identical": true,
+   "imports_old": [
+    "MaterializedScalingFlow",
+    "BinaryOddMincut"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.MaterializedScalingFlow",
+    "PSDBlockAllocation.BinaryOddMincut"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.MaterializedRationalSeparator",
+   "source_module": "MaterializedRationalSeparator",
+   "source_sha256_lf": "4e1c2c95ebda217e9b42b1d315416be6e472d2493ad0768700887537b3e2fe99",
+   "body_sha256_lf": "3c816bf7ce57f56f1928542e5dfecd70b1951fcd7901fc9f029d710e6197a849",
+   "shipped_sha256_lf": "8ef0b7cdbbef9031804b60878fa0d83b8e88422036ca1f43727ea13d3b936364",
+   "body_identical": true,
+   "imports_old": [
+    "MaterializedOddMincut",
+    "RationalOddSeparation"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.MaterializedOddMincut",
+    "PSDBlockAllocation.RationalOddSeparation"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.MaterializedResidualSearch",
+   "source_module": "MaterializedResidualSearch",
+   "source_sha256_lf": "10200d6f8d5663c507a23d95a5b2d1fc9fc55709a78d089a07208b2a0f5b10d2",
+   "body_sha256_lf": "eaa9ad65586a037e4c14ab285e6ee300efc40f6a0c48ed97d57696a9acafd5c7",
+   "shipped_sha256_lf": "6b4232591ab33c9a413c9ab59690505ba98d6467c644bea1ae6a3e7538652abc",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryCapacityScaling",
+    "Mathlib.Data.Vector.Basic"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryCapacityScaling",
+    "Mathlib.Data.Vector.Basic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.MaterializedScalingFlow",
+   "source_module": "MaterializedScalingFlow",
+   "source_sha256_lf": "36fae2a018788c41925986abfa70e3d6960cfad86f801bb5a7512284cce46a07",
+   "body_sha256_lf": "4cd4bc9563f70ebe747a22f177f12d15820c9e1705bed67701dbbd142fd0464d",
+   "shipped_sha256_lf": "7f51abc116739773a44b215524e91c3bc93b5a7e64ee6fc7db30c2b0ed13799d",
+   "body_identical": false,
+   "imports_old": [
+    "MaterializedResidualSearch",
+    "LeanPool.BeyondBethe.BeyondBethe.MachineRationalCompare",
+    "LeanPool.BeyondBethe.BeyondBethe.RawRationalBitBounds"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.MaterializedResidualSearch"
    ]
   },
   {
@@ -3562,6 +5548,72 @@
    ]
   },
   {
+   "module": "PSDBlockAllocation.OptionalMatchingAlgorithm",
+   "source_module": "OptionalMatchingAlgorithm",
+   "source_sha256_lf": "0ff9205e08ce2149fdad940e5f5d279256f5d64349a9256ff718404936073650",
+   "body_sha256_lf": "648a06c0791ff1c5a105cf1342acb9d1da1a6a3b24494b224d647b1855902ac1",
+   "shipped_sha256_lf": "90f84be16b05d7676b10f8fd5672c473dfd9d70afb3acb4068df175325095042",
+   "body_identical": true,
+   "imports_old": [
+    "OptionalMatchingValue",
+    "WeightedMatchingRecovery",
+    "Mathlib.Data.Prod.Lex"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.OptionalMatchingValue",
+    "PSDBlockAllocation.WeightedMatchingRecovery",
+    "Mathlib.Data.Prod.Lex"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.OptionalMatchingValue",
+   "source_module": "OptionalMatchingValue",
+   "source_sha256_lf": "e2aeaa0e3664ba00e49396c697b4c3bb1164044ac2680c985685a03784cecdd1",
+   "body_sha256_lf": "ca338ca4c7cf6ed00b075bd88ff11dfa4a2226b5e18e2b8e8ed64996351a2fa3",
+   "shipped_sha256_lf": "a7c0a0c14f5004729f40d1f4e9cfec864a8060de9c12a1e35d02ea9499cf503d",
+   "body_identical": true,
+   "imports_old": [
+    "WeightedPerfectDecision",
+    "SortedMatchingDoubling",
+    "NatThresholdBisection"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.WeightedPerfectDecision",
+    "PSDBlockAllocation.SortedMatchingDoubling",
+    "PSDBlockAllocation.NatThresholdBisection"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.OracleEllipsoid",
+   "source_module": "OracleEllipsoid",
+   "source_sha256_lf": "f4099779a06db8b33e833819e273177d08d6dfa5654d6d89a7717fc37a5bc905",
+   "body_sha256_lf": "827d1197047d9f75bcfbd8aeff2ee6d170d4a2d028f3e684a6c9a756e883607a",
+   "shipped_sha256_lf": "b92040d3e928c6d15fe6ee34e312d189dbe43ad0ed38903bce7b7f105de0d65f",
+   "body_identical": true,
+   "imports_old": [
+    "OAI.Combinatorics.KMedianRecovery.Recovery.InitialState"
+   ],
+   "imports_new": [
+    "OAI.Combinatorics.KMedianRecovery.Recovery.InitialState"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.OracleEllipsoidHeight",
+   "source_module": "OracleEllipsoidHeight",
+   "source_sha256_lf": "ba4e4aba7f22e241ba3b81f52d9c5d5fda3131ebeddb8d24ec9f0201ec031fd8",
+   "body_sha256_lf": "60f2fe0882c228b0009b65bb653be078cb51b7170dede49766ad2832ed975bda",
+   "shipped_sha256_lf": "3e275b1c0d206633829beed6e8adeddd9659e62b9f04446d7675fdd7657941ed",
+   "body_identical": true,
+   "imports_old": [
+    "OracleEllipsoid",
+    "OAI.Combinatorics.KMedianRecovery.Recovery.VectorHeight"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.OracleEllipsoid",
+    "OAI.Combinatorics.KMedianRecovery.Recovery.VectorHeight"
+   ]
+  },
+  {
    "module": "PSDBlockAllocation.PairCapacityCuts",
    "source_module": "PairCapacityCuts",
    "source_sha256_lf": "c9d2a64719d8a51d45c8157837cdcc6fb5fe1ff8cac84f5ef2fdf94541cf4532",
@@ -3609,6 +5661,22 @@
    "imports_new": [
     "PSDBlockAllocation.PairPackingDual",
     "PSDBlockAllocation.PentagonLaw"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.PairMatrixBridge",
+   "source_module": "PairMatrixBridge",
+   "source_sha256_lf": "065a7135edc4e907490696f7d3f6827dc7b1abdd24ca47c75272c66065d524c3",
+   "body_sha256_lf": "dac8610526d977e0770cc0c3da1a34242a7ce23e3ba7c9c534795510159bd9d3",
+   "shipped_sha256_lf": "68b416a53144ea9925fc3357c100429916ffeb866b2e628a774419360e0cc2bc",
+   "body_identical": true,
+   "imports_old": [
+    "RationalOddSeparation",
+    "OAI.Combinatorics.PerfectMatching.Model"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalOddSeparation",
+    "OAI.Combinatorics.PerfectMatching.Model"
    ]
   },
   {
@@ -3972,6 +6040,96 @@
    ]
   },
   {
+   "module": "PSDBlockAllocation.RationalComputedCompactLaw",
+   "source_module": "RationalComputedCompactLaw",
+   "source_sha256_lf": "84ffcac061f4e53d97aab5a9376aeada239c80bebfa27ac51d3940b3c9b13b5e",
+   "body_sha256_lf": "637bdcf8f3e9c0bc1ba29664176a976d92510c8b0e507fb6b99b1b7f94d9edaf",
+   "shipped_sha256_lf": "68873c24308d46c90b761e602f571d869bfba639f9e831bb644e2940162d13c5",
+   "body_identical": true,
+   "imports_old": [
+    "RationalComputedCompactTables",
+    "RationalCompactAssembly"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalComputedCompactTables",
+    "PSDBlockAllocation.RationalCompactAssembly"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalComputedCompactTables",
+   "source_module": "RationalComputedCompactTables",
+   "source_sha256_lf": "dbbee1415cecd5e1e1790a44c7d0da06d2f209fc5c8627020b2c7b53ea882bc7",
+   "body_sha256_lf": "9b10c88192e5b0b126d900ae1c96debf8d9e94a002c500a873f1b7f932be801f",
+   "shipped_sha256_lf": "e5f7cd68dd74a31562655b491e3624e8abf91a1370cb8f26ae11200a432a0d43",
+   "body_identical": true,
+   "imports_old": [
+    "RationalGraphPairProgram",
+    "RationalComputedBlockData",
+    "RationalRankTwoRecipe"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalGraphPairProgram",
+    "PSDBlockAllocation.RationalComputedBlockData",
+    "PSDBlockAllocation.RationalRankTwoRecipe"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalComputedFlow",
+   "source_module": "RationalComputedFlow",
+   "source_sha256_lf": "9120fd57e25ff101bddf44e6ce5ec85b28bbc0cc214928ba08d65288727a2252",
+   "body_sha256_lf": "acb19103e113bcb879a65c8616b713e0daa3f05a950a0be32e67d654880536dc",
+   "shipped_sha256_lf": "37cf3b9668ebeb0f95a45a99082cabc3b98f4bb71d849bc690cec607b363c789",
+   "body_identical": true,
+   "imports_old": [
+    "RationalOddSeparation",
+    "MaterializedScalingFlow",
+    "LeanPool.MaxFlowMinCut",
+    "Mathlib.Data.Finset.Sort"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalOddSeparation",
+    "PSDBlockAllocation.MaterializedScalingFlow",
+    "LeanPool.MaxFlowMinCut",
+    "Mathlib.Data.Finset.Sort"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalComputedPairLaws",
+   "source_module": "RationalComputedPairLaws",
+   "source_sha256_lf": "4d3c6d68336aebcb504f6bde8547b641d328e7003332b7155aa8f068d6715ce8",
+   "body_sha256_lf": "7a9e8cf77819dba0da3c6d2ad86295aa95f6a59af6430b7c36cd69cabbef4142",
+   "shipped_sha256_lf": "e1d41a718d5d145a00949c6f83df8d5a827a707b476792806907f8ea10488be5",
+   "body_identical": true,
+   "imports_old": [
+    "RationalOrderedFlow",
+    "RationalPairLaws",
+    "Mathlib.Data.Sum.Order",
+    "Mathlib.Order.WithBot"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalOrderedFlow",
+    "PSDBlockAllocation.RationalPairLaws",
+    "Mathlib.Data.Sum.Order",
+    "Mathlib.Order.WithBot"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalComputedSharpLaw",
+   "source_module": "RationalComputedSharpLaw",
+   "source_sha256_lf": "fa73e5a54cfac5ca1c382dd0a79baf3a2605a7580ba4963a06084e648f5d83bb",
+   "body_sha256_lf": "a1cdc7eb04b6266cf0abd27c6ceb28cfb65e520d9fcf3aef801a8d0f3c75ff34",
+   "shipped_sha256_lf": "5f9a84646f5fc0a56a8c4560218aa2b1b974be3ec372e7374cdcec35bd55b505",
+   "body_identical": true,
+   "imports_old": [
+    "RationalComputedCompactLaw",
+    "ComputableSharpBlockFactor"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalComputedCompactLaw",
+    "PSDBlockAllocation.ComputableSharpBlockFactor"
+   ]
+  },
+  {
    "module": "PSDBlockAllocation.RationalDiagonalMaximum",
    "source_module": "RationalDiagonalMaximum",
    "source_sha256_lf": "edc940bf394eccc09c980e52852036ca6c51fb02cbb1496876cf2da9416a7495",
@@ -3999,6 +6157,21 @@
    "imports_new": [
     "PSDBlockAllocation.RationalPivotDescent",
     "PSDBlockAllocation.GraphCutAdapter"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalExpressionMachine",
+   "source_module": "RationalExpressionMachine",
+   "source_sha256_lf": "b48b1c6ea9ed6d8f3413f72f1dd306705a27561531d794f6f1e612b759972157",
+   "body_sha256_lf": "3273a6871e5a8cc4206de5ca0ac1068b9bcdacc274e6cecc44e460d9efa35fcc",
+   "shipped_sha256_lf": "4a4fb35a117008a78cf2669309c053e34252c9a8f1c65459aee4c6bad869c507",
+   "body_identical": false,
+   "imports_old": [
+    "LeanPool.BeyondBethe.BeyondBethe.MachineRationalUnary",
+    "LeanPool.BeyondBethe.BeyondBethe.MachineRationalCompare"
+   ],
+   "imports_new": [
+    "Mathlib.Data.Rat.Cast.Order"
    ]
   },
   {
@@ -4038,6 +6211,28 @@
    ]
   },
   {
+   "module": "PSDBlockAllocation.RationalGraphPairProgram",
+   "source_module": "RationalGraphPairProgram",
+   "source_sha256_lf": "9ed2c7c2d5195749f0deb207ac56a1756b1f5be0b8ef1dd33d98d35cb761c2db",
+   "body_sha256_lf": "2460d898104e4f0930e6ebd5d790755e18650d1d421bd8534077f6c178db2660",
+   "shipped_sha256_lf": "2156579852cd894e71f4827978e9f67e4b1f88746b9ef675ffa68ac9f79177a4",
+   "body_identical": true,
+   "imports_old": [
+    "RationalComputedPairLaws",
+    "RationalNormalization",
+    "GraphPoissonAllocation",
+    "Mathlib.Data.Sym.Sym2.Order",
+    "Mathlib.Data.Prod.Lex"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalComputedPairLaws",
+    "PSDBlockAllocation.RationalNormalization",
+    "PSDBlockAllocation.GraphPoissonAllocation",
+    "Mathlib.Data.Sym.Sym2.Order",
+    "Mathlib.Data.Prod.Lex"
+   ]
+  },
+  {
    "module": "PSDBlockAllocation.RationalHeightBounds",
    "source_module": "RationalHeightBounds",
    "source_sha256_lf": "31b42aabd3c7309aba421c37405eac60a74e18c7c82d616c85382a1b510ca9e1",
@@ -4073,6 +6268,40 @@
     "Mathlib.LinearAlgebra.Matrix.ToLin",
     "Mathlib.Basic.Real.Basic",
     "Mathlib.Tactic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalMatchingCoordinates",
+   "source_module": "RationalMatchingCoordinates",
+   "source_sha256_lf": "17ec1dcb546575f378588f378ab6a345d006512f993b30a059114bd8e8bf6808",
+   "body_sha256_lf": "5cd4fd3b36edbfe2dc49bd5a486884f7b6da2e78b6a1458f4f306d29724f53da",
+   "shipped_sha256_lf": "b4ddb5773b504f2e3c937403079b69fc27e1f54ae3c07c327f99926071081fea",
+   "body_identical": true,
+   "imports_old": [
+    "RationalMatchingSeparation",
+    "Mathlib.Data.List.NodupEquivFin",
+    "Mathlib.Data.List.Dedup",
+    "Mathlib.Data.Fintype.Prod"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalMatchingSeparation",
+    "Mathlib.Data.List.NodupEquivFin",
+    "Mathlib.Data.List.Dedup",
+    "Mathlib.Data.Fintype.Prod"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalMatchingSeparation",
+   "source_module": "RationalMatchingSeparation",
+   "source_sha256_lf": "aa0951711c31a05bfc45c1f19369b9af29d90046677c9cadeb9b5b7ace04263f",
+   "body_sha256_lf": "cbbe3780b0750aae9d226b6d101be7824596f7716dcef2d63c5fbcc5efd6f338",
+   "shipped_sha256_lf": "7286dc7cd70dc219cb4c507322b333e2842b5aa5b7f246cfc9e80368d5786c9f",
+   "body_identical": true,
+   "imports_old": [
+    "PairMatrixBridge"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.PairMatrixBridge"
    ]
   },
   {
@@ -4152,6 +6381,38 @@
    ]
   },
   {
+   "module": "PSDBlockAllocation.RationalOddSeparation",
+   "source_module": "RationalOddSeparation",
+   "source_sha256_lf": "ede0bc76f8a5f983a990128676e2a8c9173d7228b318e007b943ee12377e6fe5",
+   "body_sha256_lf": "5cbf95273f0932387826d412057996c4a407a2d52042a37663c40fdab2c22384",
+   "shipped_sha256_lf": "a84b02b3b9a14da36c05c1ddc96d9fbfb2065f36e06bfd64ec3fc841b137be9e",
+   "body_identical": true,
+   "imports_old": [
+    "BinaryOddMincut",
+    "CommonDenominatorBounds"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.BinaryOddMincut",
+    "PSDBlockAllocation.CommonDenominatorBounds"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalOptionalMatching",
+   "source_module": "RationalOptionalMatching",
+   "source_sha256_lf": "daa21443a2e3b0f625248704060ddcdabf6067b3887d234dc79d3406a7563edc",
+   "body_sha256_lf": "d23a3d1a1e1b18281262d62d4536a6dbad4c90c08ca782fd121adf339957bbee",
+   "shipped_sha256_lf": "b6401ddf1b0eb4b43bc9bf37a26f48895e1a64bb2196c1a0bf48ec798fb544e1",
+   "body_identical": true,
+   "imports_old": [
+    "OptionalMatchingAlgorithm",
+    "CommonDenominatorBounds"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.OptionalMatchingAlgorithm",
+    "PSDBlockAllocation.CommonDenominatorBounds"
+   ]
+  },
+  {
    "module": "PSDBlockAllocation.RationalOracleBounds",
    "source_module": "RationalOracleBounds",
    "source_sha256_lf": "e7e7bd784a7489cf1ea43838f1dbdfda7fa0dda6b3252c4a9a906c61a42c4595",
@@ -4168,6 +6429,22 @@
    ]
   },
   {
+   "module": "PSDBlockAllocation.RationalOracleMachine",
+   "source_module": "RationalOracleMachine",
+   "source_sha256_lf": "f2463ce2bee3e6300d59289ea7b85e0e0d12b04232c236583104855079106c27",
+   "body_sha256_lf": "09e43d71bee1102fdc2f89a0b1b72e9ba68bbfbdd939e9baca3cdbf2a5ca80ca",
+   "shipped_sha256_lf": "2d2088c00c752c15198a37f6f46817075a466763909c83ab023e66d7ecaf3f83",
+   "body_identical": false,
+   "imports_old": [
+    "RationalExpressionMachine",
+    "PairRationalOracle"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalExpressionMachine",
+    "PSDBlockAllocation.PairRationalOracle"
+   ]
+  },
+  {
    "module": "PSDBlockAllocation.RationalOracleRealization",
    "source_module": "RationalOracleRealization",
    "source_sha256_lf": "54a2509d468e7eac0ab828419903e9f02d262170fb605a84e5a5da8b4e748c2b",
@@ -4179,6 +6456,20 @@
    ],
    "imports_new": [
     "PSDBlockAllocation.RationalOracleBounds"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.RationalOrderedFlow",
+   "source_module": "RationalOrderedFlow",
+   "source_sha256_lf": "bddaf0fbd08177462ba8f135ba36aaa752a62c269f5d3ef4ef109ba9fbcd4aa7",
+   "body_sha256_lf": "5dcbe5eb62109125f3c030ef5f1c4749e330eaa629402edfa5e1fb7c311a38cd",
+   "shipped_sha256_lf": "a446f6cf00c6bca2f4a9ea3f853b9dbdcf19e54ebdf662ac633c0fc7946cfafe",
+   "body_identical": true,
+   "imports_old": [
+    "RationalComputedFlow"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalComputedFlow"
    ]
   },
   {
@@ -4442,6 +6733,44 @@
    ]
   },
   {
+   "module": "PSDBlockAllocation.SortedGraphMatching",
+   "source_module": "SortedGraphMatching",
+   "source_sha256_lf": "75ff32413f8f9ce2d4e68f8ff08d7eb52e858941380436cf11c90608f842111f",
+   "body_sha256_lf": "e5826f0623fc55fb0891079b0287c15d8b92646bafe1739025d704f09342dd49",
+   "shipped_sha256_lf": "b1c9e98dddada911f4ea8d5f51a5d6c9b68eb49b0b5ac6663d147aa8deb2547e",
+   "body_identical": true,
+   "imports_old": [
+    "RationalOptionalMatching",
+    "TriangleFreeFastMessages",
+    "TriangleMatchingStateSelection",
+    "GraphComputedFastDP"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.RationalOptionalMatching",
+    "PSDBlockAllocation.TriangleFreeFastMessages",
+    "PSDBlockAllocation.TriangleMatchingStateSelection",
+    "PSDBlockAllocation.GraphComputedFastDP"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.SortedMatchingDoubling",
+   "source_module": "SortedMatchingDoubling",
+   "source_sha256_lf": "673e4c0ae3e7093184e84f490524ba009582109c2ae313a7dd27b02cf7592bd7",
+   "body_sha256_lf": "16227d99d7a4bd1d05186910f3bbade9e762b5391cebb87ce762c7f113cf5ef2",
+   "shipped_sha256_lf": "c36781b20e39bcb65c2be95db78bdc2adb5a29e8b28f57315eeea6c465d542b8",
+   "body_identical": true,
+   "imports_old": [
+    "OAI.Combinatorics.PerfectMatching.Model",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Tactic"
+   ],
+   "imports_new": [
+    "OAI.Combinatorics.PerfectMatching.Model",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Tactic"
+   ]
+  },
+  {
    "module": "PSDBlockAllocation.SquareBudgetFromKappa",
    "source_module": "SquareBudgetFromKappa",
    "source_sha256_lf": "195dbf155391c6deed4b34096f771634d9f3a93fde80217c2a241084d18d1784",
@@ -4561,6 +6890,24 @@
    "imports_new": [
     "PSDBlockAllocation.TriangleRationalOracle",
     "PSDBlockAllocation.GraphGramCut"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.TriangleFreeConcreteOutput",
+   "source_module": "TriangleFreeConcreteOutput",
+   "source_sha256_lf": "065fb6f364820e0701afe0cc87f543d213f8e085090c311c4097456e6bd5a5be",
+   "body_sha256_lf": "e79013f91022d3261f0d6f9722c3f257522ac2cdef8246f30c06d022fb0182f7",
+   "shipped_sha256_lf": "5732e1c8622e7ad2a214929fe2e12a2356cf30b577f26ca91172e2f63c5ed491",
+   "body_identical": true,
+   "imports_old": [
+    "SortedGraphMatching",
+    "GraphMatchingStateBridge",
+    "TriangleFreeSelectedReduction"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.SortedGraphMatching",
+    "PSDBlockAllocation.GraphMatchingStateBridge",
+    "PSDBlockAllocation.TriangleFreeSelectedReduction"
    ]
   },
   {
@@ -4978,6 +7325,38 @@
    ]
   },
   {
+   "module": "PSDBlockAllocation.WeightedPerfectDecision",
+   "source_module": "WeightedPerfectDecision",
+   "source_sha256_lf": "67f12e96262871f66b76f56a3442028f01e0365923fd211119c8a52d57c871fd",
+   "body_sha256_lf": "db2a5fbfa32f22aa714b1d4666756e1ffb6640f8697842e251270d234e92b6e7",
+   "shipped_sha256_lf": "2536729480290cdb5988fdcb1f80a9259f36aa53c3a185b2fd83d68ddc80b8bc",
+   "body_identical": true,
+   "imports_old": [
+    "MatchingOracleEllipsoid",
+    "MatchingGeometryRows",
+    "WeightedPerfectParameters"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.MatchingOracleEllipsoid",
+    "PSDBlockAllocation.MatchingGeometryRows",
+    "PSDBlockAllocation.WeightedPerfectParameters"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.WeightedPerfectGeometry",
+   "source_module": "WeightedPerfectGeometry",
+   "source_sha256_lf": "f6da894f8dc92ab689a7940b26d9f3c0e409a3a9d9df67d3a4bf4b3090ae0756",
+   "body_sha256_lf": "f32b68a59431fc94ba96821acbc65d9a6680fb535547d843543829e11043a36c",
+   "shipped_sha256_lf": "0102ad2206d4931253f59ab6260a4b272b5cb760b71d209a72e439f5d0e7e3bc",
+   "body_identical": true,
+   "imports_old": [
+    "OAI.Combinatorics.PerfectMatching.FeasibilityRepair"
+   ],
+   "imports_new": [
+    "OAI.Combinatorics.PerfectMatching.FeasibilityRepair"
+   ]
+  },
+  {
    "module": "PSDBlockAllocation.WeightedPerfectNumerics",
    "source_module": "WeightedPerfectNumerics",
    "source_sha256_lf": "3c9ec6c0b0fce53515a054f75167896ec0fcdfab756898a9be7a1a644252e0f7",
@@ -4993,6 +7372,22 @@
     "Mathlib.Basic.Real.Basic",
     "Mathlib.Data.Nat.Size",
     "Mathlib.Tactic"
+   ]
+  },
+  {
+   "module": "PSDBlockAllocation.WeightedPerfectParameters",
+   "source_module": "WeightedPerfectParameters",
+   "source_sha256_lf": "2ae3b5733172c3b6373b6d591392be1fea4dde750b3f2214926355c673f0467c",
+   "body_sha256_lf": "989400de3fecafa44e235e6221706170b9d0c3cef48cdd0ae6035f2e32eba9c2",
+   "shipped_sha256_lf": "7e82ded531ed554ec36ee23bb99c352b62cf2e241ace568795fb1da367f3b1dd",
+   "body_identical": true,
+   "imports_old": [
+    "WeightedPerfectGeometry",
+    "WeightedPerfectNumerics"
+   ],
+   "imports_new": [
+    "PSDBlockAllocation.WeightedPerfectGeometry",
+    "PSDBlockAllocation.WeightedPerfectNumerics"
    ]
   },
   {
@@ -5045,5 +7440,10 @@
     "PSDBlockAllocation.RetentionCertificates"
    ]
   }
+ ],
+ "new_modules": [
+  "AlgorithmStatements",
+  "BookFormulaStatement",
+  "CompactLawStatement"
  ]
 }

@@ -6,6 +6,7 @@ import PSDBlockAllocationSolution
 #print axioms BlockAllocation.retentionFactors_eq_Icc
 #print axioms BlockAllocation.exists_block_psd_decomposition
 #print axioms BlockAllocation.universallyRational_iff_induced_blocks
+#print axioms BlockAllocation.heterogeneous_retention_iff
 #print axioms BlockAllocation.kappa_eq_min_induced_blocks
 #print axioms BlockAllocation.kappa_eq_one_of_no_blocks
 #print axioms BlockAllocation.square_poissonAdmissible_not_convex
@@ -15,6 +16,12 @@ import PSDBlockAllocationSolution
 #print axioms BlockAllocation.house_integer_witness
 #print axioms BlockAllocation.house_not_universallyRational
 #print axioms BlockAllocation.complete_not_universallyRational
+#print axioms BlockAllocation.book_formula
+#print axioms BlockAllocation.exists_polynomialTime_book_oracle
+#print axioms BlockAllocation.exists_polynomialTime_block_optimizer
+#print axioms BlockAllocation.encodeSolution_ne_nil_and_injective
+#print axioms BlockAllocation.encodeInstance_injective
+#print axioms BlockAllocation.length_encodeInstance_le
 #print axioms BlockAllocation.graph_weighted_compatibility_bound
 #print axioms BlockAllocation.graph_poisson_iff_pair_capacities
 #print axioms BlockAllocation.kappa_book
@@ -35,6 +42,8 @@ import PSDBlockAllocationSolution
 #print axioms BlockAllocation.kappa_clique_transcendental_iff
 #print axioms BlockAllocation.kappa_eq_largest_clique
 #print axioms BlockAllocation.path_kappa_lt_one
+#print axioms BlockAllocation.exists_compact_rational_law
+#print axioms BlockAllocation.compact_table_size
 #print axioms BlockAllocation.gem_ternary_witness
 #print axioms BlockAllocation.gem_not_universallyRational
 #print axioms BlockAllocation.gemP_existsUnique_nonneg_root
