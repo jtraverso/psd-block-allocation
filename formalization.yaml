@@ -237,14 +237,6 @@ related_formalizations:
       with Samuel Schlesinger's complexitylib. The Paper IV release vendors a port of it for the
       second version of the book oracle described in status.scope; this package neither contains
       nor requires any of that code.
-related_formalizations:
-  - id: "PALOMAR-2026-08-29-000006"
-    relationship: "other"
-    note: >-
-      Nima Anari's Beyond Bethe permanent approximation (nimaanari/formalization-beyond-bethe),
-      with Samuel Schlesinger's complexitylib. The Paper IV release vendors a port of it for the
-      second version of the book oracle described in status.scope; this package neither contains
-      nor requires any of that code.
   - id: "PALOMAR-2026-12-11-000022"
     relationship: "builds-on"
     note: >-
